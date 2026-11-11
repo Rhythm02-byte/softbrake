@@ -1,0 +1,31 @@
+# Secrets: ELEVENLABS_API_KEY etc. Commit .env.example instead.
+.env
+.env.local
+.env.*.local
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Tests
+playwright-report/
+test-results/
+
+# Local data (ticket database)
+data/*.db
+data/*.db-*
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

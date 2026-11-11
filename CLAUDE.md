@@ -1,0 +1,66 @@
+# Rider Voice Support
+
+A hands-free voice support agent for motorcycle riders. The rider speaks a problem (German or English); a voice agent sorts it and escalates safety issues to a person within seconds. The app highlights the affected part on a 3D motorcycle while the rider talks. Support staff see a live ticket dashboard.
+
+The plan, phases and progress are in [plan.md](plan.md). Read it before starting work and tick off tasks as they are done.
+
+## The customer problem
+
+- A rider at the roadside can't type a support ticket, and often can't name the faulty part.
+- Safety problems (brakes, tyres, crash detection, emergency call) must reach a person fast. In `llm-ticket-triage`, both local models on their own missed one safety ticket each. The keyword safety net fixed that, and this project must keep it.
+- Success is measured, not claimed: time to escalation, safety tickets caught, whether the rider ever had to touch the screen.
+
+## Architecture
+
+```
+Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rider app (Next.js, browser)
+                                                               │  3D bike (React Three Fiber, bike.glb from Blender)
+                                                               ▼
+                                                 /api/triage (Next.js route, server side)
+                                                               ▼
+                                     llm-ticket-triage FastAPI (local, Ollama) ── category, urgency, safety_terms
+                                                               ▼
+                                                 Ticket store ──► Support dashboard (Next.js)
+```
+
+- **Voice:** ElevenLabs agent via `@elevenlabs/react` (`ConversationProvider`, `useConversation`, client tools). Client tools must be marked *blocking* in the ElevenLabs dashboard, otherwise the agent does not wait for their result. Tool names and parameters must match the dashboard exactly.
+- **Sorting:** the existing service in `../llm-ticket-triage` (`POST /triage {text}` returns `category`, `urgency`, `language`, `summary`, `safety_terms`, `model`, `latency_ms`; `GET /health`). It has no CORS, so the browser never calls it directly: always go through the Next.js route `/api/triage`.
+- **Routing rule:** same as `llm-ticket-triage/src/triage/routing.py`. `escalate` if category is `safety`, urgency is `high`, or `safety_terms` is non-empty; `product_backlog` for `feedback`; otherwise `support_queue`. Keep the TypeScript copy in sync, and keep a test that checks both agree.
+- **3D:** a stylised motorcycle modelled in Blender through the Blender MCP server, exported to `public/models/bike.glb`. Every part the app can highlight is a separate, named object (see the part map in plan.md).
+
+## Rules
+
+- **Fail safe.** If the triage service is down, slow (over 15 s) or returns an error, escalate to a person. Never drop a ticket and never route it to a queue by default.
+- **Invented brand.** No real manufacturer names, logos or app names (no BMW, ConnectedRide, etc.) anywhere in the UI, models or README. The brand is fictional, as in `llm-ticket-triage`.
+- **Secrets stay on the server.** `ELEVENLABS_API_KEY` lives only in `.env.local` (git-ignored) and is used only in server routes, for example to create a signed URL or conversation token. Never import it in client code. Commit `.env.example` with empty values.
+- **Privacy is stated.** Voice and transcripts go through ElevenLabs' cloud; sorting stays local. Say so in the UI before the microphone starts, and in the README. Use invented test data only.
+- **Rider safety.** The app must never require screen interaction after the conversation starts. The README says it is meant for use when stopped or through a helmet intercom, not for looking at while riding.
+- **Measure, then claim.** Numbers in the README come from a script or a written test log in the repo.
+
+## Working with Blender
+
+- Blender must be running with the MCP add-on server started (`localhost:9876`). Check with `lsof -nP -iTCP:9876 -sTCP:LISTEN`.
+- Build in a dedicated file, `blender/bike.blend`, not the user's other scenes. Name objects exactly as in the part map. Save after each step.
+- Export with the glTF exporter to `public/models/bike.glb`. Apply modifiers on export, keep object names.
+- The user is a Blender beginner and prefers to watch while Claude builds: explain each step in plain words and show a screenshot.
+
+## Commands
+
+Fill these in once the app is scaffolded (Phase 1).
+
+```bash
+# Triage service (in ../llm-ticket-triage)
+ollama serve                                               # if not already running
+PYTHONPATH=src uvicorn triage.app:app --port 8000          # conda env: triage
+
+# This app
+npm run dev        # http://localhost:3000
+npm test           # unit tests
+npm run lint
+```
+
+## Related work
+
+- `../llm-ticket-triage`: the sorting service, safety net and 30 labelled tickets (`eval/tickets.jsonl`) reused for evaluation.
+- `../in-car-assistant-eval`: rule-based scoring approach for the evaluation.
+- `~/Documents/Blender/`: earlier Blender practice files (bridge, cathedral).

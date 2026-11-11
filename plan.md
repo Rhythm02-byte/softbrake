@@ -1,0 +1,138 @@
+# Plan: hands-free voice support for motorcycle riders
+
+Started 2026-11-11. Estimated effort: 3 to 4 working days across the phases below.
+
+## 1. Problem brief
+
+**Who:** riders of a (fictional) connected motorcycle, with the brand's app on their phone.
+
+**Today's problem:** when something goes wrong on the road, the rider has to type a support ticket or wait in a phone queue. They often can't name the faulty part. Safety issues sit in the same queue as billing questions, and an AI sorter alone missed one safety ticket per model in our earlier tests.
+
+**Goal:** the rider describes the problem by voice, hands-free. Within seconds they hear what happens next, see the affected part, and safety issues reach a person straight away.
+
+**Success measures**
+
+| Measure | Target | How it is measured |
+|---|---|---|
+| Safety tickets escalated | 10 of 10 on the labelled set | Evaluation script over `llm-ticket-triage/eval/tickets.jsonl` through `/api/triage` |
+| Time to escalation (typed input) | under 10 s from submit to "connecting you to a person" | Logged timestamps in the evaluation script |
+| Time to escalation (voice) | measured and reported, no target yet | Manual test log, 10 spoken scenarios |
+| Correct part highlighted | at least 9 of 10 safety tickets | Evaluation script, using the part map below |
+| Screen touches after "Talk to support" | 0 | Manual test log |
+| Triage service down | ticket still escalated to a person | Unit test plus manual test |
+
+## 2. User flow
+
+1. Rider opens the app and taps **Talk to support**. A short notice explains that voice goes through ElevenLabs and asks for the microphone.
+2. The agent greets the rider in German or English and asks what happened.
+3. The agent calls `triage_issue` with the rider's description. The app sends it to `/api/triage` and returns category, urgency, safety terms, route and summary to the agent.
+4. The app calls `show_part` and the 3D bike highlights the affected part. A status card shows the route.
+5. If the route is `escalate`, the agent says a person is being connected and calls `escalate_to_human`. The ticket appears at the top of the support dashboard with the transcript.
+6. Otherwise the agent confirms the ticket and tells the rider what happens next.
+
+## 3. Agent tools (client tools)
+
+Names and parameters must match the ElevenLabs dashboard exactly. All three are **blocking**.
+
+| Tool | Parameters | What the app does | Returns to the agent |
+|---|---|---|---|
+| `triage_issue` | `description` (string) | `POST /api/triage`, creates a ticket | `category`, `urgency`, `safety_terms`, `route`, `summary`, `ticket_id` |
+| `show_part` | `part` (one of the part names below) | Highlights the part on the 3D bike | `ok` |
+| `escalate_to_human` | `ticket_id`, `reason` | Marks the ticket escalated, shows "connecting you to a person" | `ok`, position in queue |
+
+The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with the code, and is pasted into the ElevenLabs dashboard.
+
+## 4. Part map (3D highlights)
+
+| Triage result | Part object in `bike.glb` |
+|---|---|
+| safety term `tyres` | `tyre_front`, `tyre_rear` |
+| safety term `brakes` | `brake_front`, `brake_rear` |
+| safety term `crash or fall detection` | `sensor_unit` |
+| safety term `emergency call` or `accident` | `dashboard` |
+| category `connectivity` | `telematics_unit` |
+| category `navigation` | `dashboard` |
+| category `app_bug` | `phone_mount` |
+| `account`, `feedback` | no highlight |
+
+## 5. Tech stack
+
+- **App:** Next.js (App Router) with TypeScript and Tailwind CSS. Pin versions at setup and record them in the README.
+- **3D:** React Three Fiber and drei, loading `public/models/bike.glb`.
+- **Voice:** `@elevenlabs/react`. Public agent for local development; signed URL or conversation token from a server route before anything is shared.
+- **Tickets:** SQLite (Node's built-in `node:sqlite` if stable on Node 26, otherwise `better-sqlite3`). Dashboard updates by polling every 2 s first; Server-Sent Events later if needed.
+- **Tests:** Vitest for units and API routes; one Playwright smoke test of the typed flow.
+- **CI:** GitHub Actions: lint, type check, tests, build.
+- **Sorting:** `llm-ticket-triage` running locally on port 8000.
+
+## 6. Phases
+
+### Phase 0: context and plan (2026-11-11)
+- [x] Problem brief, success measures, user flow
+- [x] `CLAUDE.md` and `plan.md`
+- [ ] Choose the fictional brand name for the app
+- [ ] `git init`, `.gitignore`, first commit, GitHub repository
+
+### Phase 1: scaffold (half a day)
+- [ ] Update `llm-ticket-triage`: switch to `main` and pull (the local copy is still on the merged `safety-net` branch)
+- [ ] Create the Next.js app with TypeScript, Tailwind, ESLint
+- [ ] Add Vitest, a first passing test, and GitHub Actions CI
+- [ ] `.env.example` with `TRIAGE_URL`, `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY`
+- [ ] Fill in the Commands section of `CLAUDE.md`
+
+### Phase 2: the 3D bike (half a day, Blender via MCP)
+- [ ] Model a stylised motorcycle in `blender/bike.blend` with every part from the part map as a named object
+- [ ] Simple materials; check the polygon count stays web-friendly
+- [ ] Export `public/models/bike.glb`
+- [ ] `BikeViewer` component: orbit view, `highlight(parts)` with a glow or colour pulse, accessible fallback text
+- [ ] Test: every name in the part map exists in the `.glb`
+
+### Phase 3: rider screen with typed input (half a day)
+- [ ] `/api/triage` route: forwards to the triage service, 15 s timeout, fail-safe escalation on error
+- [ ] Routing rule in TypeScript plus a test that matches `routing.py` cases
+- [ ] Part map in code plus tests
+- [ ] Rider screen (mobile-first): text box, status card, 3D bike, route shown in plain words
+- [ ] Tickets saved to SQLite
+
+### Phase 4: voice agent (one day)
+- [ ] Create the agent in the ElevenLabs dashboard (needs your account): voice, German and English, prompt from `agent/prompt.md`
+- [ ] Define the three client tools as blocking, with the same names and parameters as section 3
+- [ ] `ConversationProvider` and `useConversation` in the rider screen; register the client tools
+- [ ] Microphone notice and consent before `startSession`
+- [ ] Typed fallback through the same agent (`sendUserMessage` or text-only mode)
+- [ ] Before sharing the app: switch to a signed URL or conversation token from a server route; check whether EU data residency is available on your plan
+
+### Phase 5: support dashboard (half a day)
+- [ ] `/dashboard`: live ticket list, escalated tickets first, then by urgency
+- [ ] Ticket detail: transcript, summary, category, urgency, safety terms, part, timestamps
+- [ ] Status changes: escalated → picked up → resolved
+
+### Phase 6: evaluation (half a day)
+- [ ] Script: send the 30 labelled tickets through `/api/triage`; record route, part and time per ticket; write `eval/results.md`
+- [ ] Manual voice log: 10 spoken scenarios (5 German, 5 English), including 4 safety cases; record time to escalation and screen touches
+- [ ] Test with the triage service stopped: tickets still escalate
+
+### Phase 7: demo and README (half a day)
+- [ ] README: problem, flow, screenshots or GIF, results table, privacy note, rider-safety note, limits
+- [ ] Short demo video: one safety call, one normal call
+- [ ] Add the project to `Scheduled_Projects.md`
+
+## 7. Decisions still open
+
+- **Brand name** for the fictional motorcycle and app.
+- **Agent language handling:** one agent detecting German or English, or one agent per language.
+- **Real phone calls** (for example via Twilio) are out of scope for now; possible later extension.
+
+## 8. Risks and limits
+
+- **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
+- **ElevenLabs costs:** free-tier limits apply. Keep test calls short; use typed mode for most development.
+- **Local model speed:** median 2.5 s per ticket on the triage service. The agent should say a short holding line ("one moment, I'm checking that") while waiting.
+- **Keyword safety net:** misses misspellings and unknown phrasings (documented in `llm-ticket-triage`). The manual voice log should include at least one unusual phrasing.
+- **Not for use while riding:** the app is for use when stopped or through a helmet intercom.
+
+## Sources
+
+- ElevenLabs React SDK: https://elevenlabs.io/docs/eleven-agents/libraries/react (checked 2026-11-11)
+- ElevenLabs client tools: https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools
+- Triage service and labelled tickets: `../llm-ticket-triage`
