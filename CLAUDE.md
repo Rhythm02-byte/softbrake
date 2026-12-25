@@ -46,17 +46,22 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 
 ## Commands
 
-Fill these in once the app is scaffolded (Phase 1).
-
 ```bash
 # Triage service (in ../llm-ticket-triage)
 ollama serve                                               # if not already running
 PYTHONPATH=src uvicorn triage.app:app --port 8000          # conda env: triage
 
 # This app
-npm run dev        # http://localhost:3000
-npm test           # unit tests
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
+npm test                     # unit tests (Vitest)
 npm run lint
+npm run typecheck
+npm run build
+
+# After any change to routing.py: refresh the cases the routing test checks against
+PYTHONPATH=../llm-ticket-triage/src python3 scripts/export_routing_cases.py
 ```
 
 ## Related work

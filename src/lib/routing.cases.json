@@ -1,0 +1,254 @@
+[
+  {
+    "category": "connectivity",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "connectivity",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "connectivity",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "connectivity",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "connectivity",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "connectivity",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "app_bug",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "navigation",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "navigation",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "navigation",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "navigation",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "navigation",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "navigation",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "account",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "account",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "account",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "account",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "account",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "support_queue"
+  },
+  {
+    "category": "account",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "safety",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "feedback",
+    "urgency": "high",
+    "safety_terms": [],
+    "route": "escalate"
+  },
+  {
+    "category": "feedback",
+    "urgency": "high",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "feedback",
+    "urgency": "medium",
+    "safety_terms": [],
+    "route": "product_backlog"
+  },
+  {
+    "category": "feedback",
+    "urgency": "medium",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  },
+  {
+    "category": "feedback",
+    "urgency": "low",
+    "safety_terms": [],
+    "route": "product_backlog"
+  },
+  {
+    "category": "feedback",
+    "urgency": "low",
+    "safety_terms": [
+      "brakes"
+    ],
+    "route": "escalate"
+  }
+]
