@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const parts = Object.keys(JSON.parse(read("../src/lib/parts.json")).labels);
 
+const partAreas = ["front_brake", "rear_brake", "front_wheel", "rear_wheel", "lights", "engine"];
+
 const clientTool = (name, description, properties) => ({
   type: "client",
   name,
@@ -43,6 +45,17 @@ export const tools = [
     "show_part",
     "Highlights one part on the 3D model in the app. Use it only when the rider named that exact part.",
     { part: { type: "string", description: "The part to highlight.", enum: parts } },
+  ),
+  clientTool(
+    "find_parts",
+    "Looks up which original parts fit the rider's bike and shows their numbers on the screen. Call set_vehicle first. Use it when the rider asks which part, model or number they need.",
+    {
+      area: {
+        type: "string",
+        description: "Where the part is. Front_wheel and rear_wheel cover axles, tyres and chain; engine covers the oil filter.",
+        enum: partAreas,
+      },
+    },
   ),
   clientTool(
     "escalate_to_human",

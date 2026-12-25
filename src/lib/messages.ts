@@ -29,6 +29,23 @@ const en = {
   kinds: { bike: "Motorcycle", car: "Car" },
   noPicture: "The 3D picture can't be shown on this device.",
   emergency: "Someone hurt or in danger? Call 112.",
+  parts: {
+    link: "Find parts for your bike",
+    title: "Parts that fit your motorcycle",
+    bikes: "Motorcycles",
+    back: "Back to support",
+    ebay: "Search on eBay",
+    source: "Catalogue page",
+    axle: "A motorcycle wheel usually sits on an axle, not on studs and lug nuts like a car wheel.",
+    otherYear: "These numbers may be from another model year than yours.",
+    catalogue: (market: string, years: string) =>
+      `Numbers from a parts catalogue (market: ${market}${years && `, model year ${years}`}).`,
+    check:
+      "Bikes sold in Germany can differ. Before you buy, ask a dealer to check the number with your VIN, and have a workshop fit brake and wheel parts.",
+    missing: "No number found yet",
+    independent: (date: string) =>
+      `Looked up on ${date}. This demo is independent of the manufacturers, the shops and eBay.`,
+  },
   demo: "Demo with an invented brand. No real support team reads these reports. Stop before you type.",
   escalate: {
     title: "A person is taking over",
@@ -76,6 +93,23 @@ export const MESSAGES: Record<Lang, typeof en> = {
     kinds: { bike: "Motorrad", car: "Auto" },
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
+    parts: {
+      link: "Teile für dein Motorrad finden",
+      title: "Teile, die an dein Motorrad passen",
+      bikes: "Motorräder",
+      back: "Zurück zum Support",
+      ebay: "Bei eBay suchen",
+      source: "Katalogseite",
+      axle: "Ein Motorradrad sitzt meist auf einer Achse, nicht auf Radbolzen und Muttern wie beim Auto.",
+      otherYear: "Diese Nummern sind vielleicht von einem anderen Modelljahr als deinem.",
+      catalogue: (market: string, years: string) =>
+        `Nummern aus einem Teilekatalog (Markt: ${market === "US" ? "USA" : market}${years && `, Modelljahr ${years}`}).`,
+      check:
+        "In Deutschland verkaufte Motorräder können abweichen. Lass die Nummer vor dem Kauf beim Händler mit deiner Fahrgestellnummer prüfen und Brems- und Radteile in der Werkstatt einbauen.",
+      missing: "Noch keine Nummer gefunden",
+      independent: (date: string) =>
+        `Nachgeschlagen am ${date}. Diese Demo ist unabhängig von den Herstellern, den Shops und eBay.`,
+    },
     demo: "Demo mit erfundener Marke. Kein echtes Support-Team liest diese Meldungen. Halte an, bevor du tippst.",
     escalate: {
       title: "Ein Mensch übernimmt",

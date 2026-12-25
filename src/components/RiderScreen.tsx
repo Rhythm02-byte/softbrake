@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { SpokenParts } from "./PartsList";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
@@ -11,7 +13,7 @@ import { findRealBike } from "@/lib/real-bikes";
 import type { TriageReply } from "@/lib/triage-reply";
 import { matchVehicle } from "@/lib/vehicle-match";
 import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
-import type { SpokenVehicle } from "@/lib/voice-call";
+import type { AskedParts, SpokenVehicle } from "@/lib/voice-call";
 
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
 const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
@@ -42,6 +44,7 @@ export function RiderScreen() {
   const [vehicle, setVehicle] = useState<Vehicle>(DEFAULT_VEHICLE);
   const [picked, setPicked] = useState(false);
   const [spoken, setSpoken] = useState<SpokenVehicle | null>(null);
+  const [askedParts, setAskedParts] = useState<AskedParts | null>(null);
   const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
@@ -79,6 +82,7 @@ export function RiderScreen() {
     setText("");
     setState({ step: "typing" });
     setHighlight(NO_PARTS);
+    setAskedParts(null);
   }
 
   function onPick(choice: Vehicle) {
@@ -184,8 +188,11 @@ export function RiderScreen() {
           onReply={show}
           onHighlight={setHighlight}
           onVehicle={onVehicleNamed}
+          onParts={setAskedParts}
           onFailed={onCallFailed}
         />
+
+        {askedParts && <SpokenParts {...askedParts} lang={lang} />}
 
         {inCall ? null : state.step === "done" ? (
           <button
@@ -230,7 +237,17 @@ export function RiderScreen() {
           )}
         </div>
 
-        <footer className="mt-auto pt-3 lg:mt-0 text-note text-quiet">{t.demo}</footer>
+        <footer className="mt-auto pt-3 lg:mt-0 text-note text-quiet">
+          {!inCall && vehicle.kind === "bike" && (
+            <Link
+              href={`/parts?lang=${lang}`}
+              className="inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4"
+            >
+              {t.parts.link}
+            </Link>
+          )}
+          <p>{t.demo}</p>
+        </footer>
       </div>
     </main>
   );
