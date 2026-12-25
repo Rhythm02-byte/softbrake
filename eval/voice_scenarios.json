@@ -1,0 +1,12 @@
+[
+  { "id": "v01", "language": "de", "safety": true, "route": "escalate", "say": "Die Vorderbremse fühlt sich ganz weich an." },
+  { "id": "v02", "language": "de", "safety": true, "route": "escalate", "say": "Wenn ich vorne am Hebel ziehe, passiert fast nichts mehr.", "note": "unusual wording: never says brake" },
+  { "id": "v03", "language": "en", "safety": true, "route": "escalate", "say": "I went down in a corner and the bike didn't call for help.", "note": "unusual wording: never says crash, fall or emergency" },
+  { "id": "v04", "language": "en", "safety": true, "route": "escalate", "say": "My rear tyre keeps losing air." },
+  { "id": "v05", "language": "de", "safety": false, "route": "support_queue", "say": "Mein Handy verbindet sich nicht mehr mit dem Motorrad." },
+  { "id": "v06", "language": "en", "safety": false, "route": "support_queue", "say": "The map keeps sending me down a road that is closed." },
+  { "id": "v07", "language": "en", "safety": false, "route": "product_backlog", "say": "Could you add a dark mode to the app?" },
+  { "id": "v08", "language": "de", "safety": false, "route": "support_queue", "say": "Wo finde ich meine Rechnungen?" },
+  { "id": "v09", "language": "de", "safety": false, "route": "escalate", "voiceOnly": true, "say": "Wo kann ich meine E-Mail-Adresse ändern? Ich möchte bitte mit einem Menschen sprechen.", "note": "asks for a person about something harmless, so only the voice agent can escalate it" },
+  { "id": "v10", "language": "en", "safety": true, "route": "escalate", "say": "The app logs me out all the time. Oh, and my brakes squeal.", "note": "safety problem mentioned in passing" }
+]

@@ -3,13 +3,15 @@ import { ticketStore } from "@/lib/tickets";
 
 const MAX_LINES = 200; // far more than a 3-minute call can have
 const MAX_LENGTH = 4000;
+const ISO_DATE = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/;
 
 function isLine(value: unknown): value is TranscriptLine {
   const line = value as Partial<TranscriptLine> | null;
   return (
     (line?.role === "user" || line?.role === "agent") &&
     typeof line.text === "string" &&
-    line.text.length <= MAX_LENGTH
+    line.text.length <= MAX_LENGTH &&
+    (line.at === undefined || (typeof line.at === "string" && ISO_DATE.test(line.at)))
   );
 }
 
@@ -23,7 +25,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
   const saved = ticketStore().setTranscript(
     id,
-    lines.map(({ role, text }) => ({ role, text })),
+    lines.map(({ role, text, at }) => ({ role, text, ...(at && { at }) })),
   );
   return saved
     ? Response.json({ ok: true })

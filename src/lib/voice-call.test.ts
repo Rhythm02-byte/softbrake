@@ -130,10 +130,11 @@ describe("transcript", () => {
     await call.tools.triage_issue({ description: "the app freezes" });
     call.hear("Support has your report.", "agent");
     await vi.waitFor(() => expect(app.saveTranscript).toHaveBeenCalledTimes(2));
+    const at = expect.stringMatching(/^\d{4}-\d\d-\d\dT.*Z$/);
     expect(app.saveTranscript).toHaveBeenLastCalledWith("t1", [
-      { role: "agent", text: "What happened?" },
-      { role: "user", text: "the app freezes" },
-      { role: "agent", text: "Support has your report." },
+      { role: "agent", text: "What happened?", at },
+      { role: "user", text: "the app freezes", at },
+      { role: "agent", text: "Support has your report.", at },
     ]);
   });
 

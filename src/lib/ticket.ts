@@ -3,7 +3,12 @@ import type { Part } from "./parts";
 import type { TriageOutcome } from "./triage";
 
 export type Status = "open" | "picked_up" | "resolved";
-export type TranscriptLine = { role: "user" | "agent"; text: string };
+export type TranscriptLine = {
+  role: "user" | "agent";
+  text: string;
+  /** When the sentence was finished, as an ISO date. Used to measure how long a call takes. */
+  at?: string;
+};
 
 export type NewTicket = TriageOutcome & { text: string; parts: Part[] };
 

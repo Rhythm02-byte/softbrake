@@ -9,6 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "eval": "next build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate.mjs",
+    "voice:times": "node --env-file-if-exists=.env.local scripts/voice_times.mjs",
     "agent:setup": "node --env-file=.env.local scripts/setup_agent.mjs"
   },
   "dependencies": {

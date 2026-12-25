@@ -125,7 +125,7 @@ export function createCall({
       const said = text.trim();
       if (!said) return;
       if (role === "user") heard.push(said);
-      transcript.push({ role, text: said });
+      transcript.push({ role, text: said, at: new Date().toISOString() });
       shareTranscript();
     },
     /** Call when the call is over, for any reason. Files the rider's words if nothing was filed. */
