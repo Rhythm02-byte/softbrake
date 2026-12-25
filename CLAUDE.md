@@ -47,6 +47,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `eval/`: hand-written expectations, scoring, `results.md` (written by `npm run eval`, never by hand) and `voice-log.md` (filled in by hand after real calls).
 - `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
 - `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
+- `src/lib/vehicles.ts`: the motorcycles and cars the picture can show, chosen in `VehiclePicker.tsx`. Sources, licences and how to add one: `blender/vehicles.md`.
 
 ## Working with Blender
 

@@ -9,6 +9,12 @@
     "dashboard": { "en": "Dashboard", "de": "Display" },
     "phone_mount": { "en": "Phone", "de": "Handy" }
   },
+  "carLabels": {
+    "tyre_front": { "en": "Front tyres", "de": "Vorderreifen" },
+    "tyre_rear": { "en": "Rear tyres", "de": "Hinterreifen" },
+    "brake_front": { "en": "Front brakes", "de": "Vorderradbremsen" },
+    "brake_rear": { "en": "Rear brakes", "de": "Hinterradbremsen" }
+  },
   "pairs": [
     { "parts": ["tyre_front", "tyre_rear"], "en": "Tyres", "de": "Reifen" },
     { "parts": ["brake_front", "brake_rear"], "en": "Brakes", "de": "Bremsen" }

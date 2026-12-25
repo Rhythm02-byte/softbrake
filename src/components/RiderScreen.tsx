@@ -2,11 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { sendReport } from "@/lib/client-api";
-import { MESSAGES, type Lang } from "@/lib/messages";
+import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
+import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
 
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
 const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
@@ -34,7 +36,8 @@ export function RiderScreen() {
   const browserLang = useBrowserLang();
   const [chosenLang, setChosenLang] = useState<Lang | null>(null);
   const lang = chosenLang ?? browserLang;
-  const t = MESSAGES[lang];
+  const [vehicle, setVehicle] = useState<Vehicle>(DEFAULT_VEHICLE);
+  const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
   const [state, setState] = useState<State>({ step: "typing" });
@@ -105,7 +108,15 @@ export function RiderScreen() {
         ))}
       </div>
 
-      <BikeViewer highlight={highlight} lang={lang} sideLabel={sideLabel} />
+      <div className="relative">
+        {/* Only before a report: during a call the rider must not need the screen. */}
+        {!inCall && (state.step === "typing" || state.step === "failed") && (
+          <div className="absolute inset-x-0 top-0 z-20">
+            <VehiclePicker vehicle={vehicle} lang={lang} onChange={setVehicle} />
+          </div>
+        )}
+        <BikeViewer vehicle={vehicle} highlight={highlight} lang={lang} sideLabel={sideLabel} />
+      </div>
 
       <div className="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
         {state.step === "typing" && !inCall && (
@@ -180,7 +191,7 @@ export function RiderScreen() {
               ref={sideLabel}
               className="w-fit font-display text-[1.75rem] leading-tight font-semibold text-alert"
             >
-              {`${t.affected}: ${describeParts(highlight, lang)}`}
+              {`${t.affected}: ${describeParts(highlight, lang, vehicle.kind)}`}
             </p>
           )}
         </div>

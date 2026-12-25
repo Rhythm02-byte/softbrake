@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { BikeViewer } from "@/components/BikeViewer";
+import { VehiclePicker } from "@/components/VehiclePicker";
 import { PARTS, PART_LABELS, partsFor, type Part } from "@/lib/parts";
+import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
 
 const CHOICES: { label: string; parts: Part[] }[] = [
   { label: "None", parts: [] },
@@ -13,9 +15,11 @@ const CHOICES: { label: string; parts: Part[] }[] = [
 
 export function PartsPreview() {
   const [selected, setSelected] = useState(CHOICES[0]);
+  const [vehicle, setVehicle] = useState<Vehicle>(DEFAULT_VEHICLE);
   return (
     <>
-      <BikeViewer highlight={selected.parts} lang="en" />
+      <VehiclePicker vehicle={vehicle} lang="en" onChange={setVehicle} />
+      <BikeViewer vehicle={vehicle} highlight={selected.parts} lang="en" />
       <div className="flex flex-wrap justify-center gap-2">
         {CHOICES.map((choice) => (
           <button

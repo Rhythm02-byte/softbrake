@@ -131,6 +131,12 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Test with the triage service stopped, and with it hanging: tickets still escalate and are saved
 - Result (2026-12-25, Llama 3.1 8B): all 10 urgent tickets reached a person (slowest 5.2 s), and all 10 had the right parts, 3 of them correctly none. Route correct for 27 of 30; the 3 others went to a person without need. Same routes and parts in two runs. Details: `eval/results.md`. The spoken calls are still open.
 
+### Phase 6b: motorcycles and cars (2026-12-25)
+- [x] Seven more vehicles with the same part names (`blender/build_vehicles.py`, sources in `blender/vehicles.md`)
+- [x] Switch between motorcycle and car, with car texts, labels and camera angles
+- [ ] Save the chosen vehicle on the ticket and tell the voice agent (branch `voice-name-bike`)
+- [ ] Safety words for cars in `llm-ticket-triage`: the list was written for motorcycles, so words such as airbag, seat belt or steering are not in it
+
 ### Phase 7: demo and README (half a day)
 - [ ] README: problem, flow, screenshots or GIF, results table, privacy note, rider-safety note, limits
 - [ ] Short demo video: one safety call, one normal call

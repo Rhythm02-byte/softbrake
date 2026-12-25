@@ -94,7 +94,11 @@ With `prefers-reduced-motion`: the camera jumps, the line appears at once, and t
 
 ## Images and 3D
 
-Style: the existing Blender bike (`public/models/bike.glb`), in its own colors. No stock photos.
+Style: the existing Blender bike (`public/models/bike.glb`), in its own colors. No stock photos. The other motorcycles and the cars wear the same teal, so they read as one brand.
+
+Choosing a vehicle: "Motorcycle" and "Car" as plain underlined words, like the language switch, with the type in a list beside them. They lie over the top of the picture and disappear during a call and once a report is sent.
+
+Cars: the rims come off to show the brakes, and the windows to show the dashboard, as in a manual's cutaway drawing.
 
 Lighting and camera angle: soft, even studio light with one quiet contact shadow. Starting view is front three-quarter, showing the exhaust side.
 

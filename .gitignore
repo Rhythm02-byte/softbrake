@@ -29,3 +29,7 @@ data/*.db-*
 .DS_Store
 .vscode/
 .idea/
+
+# Downloaded vehicle models (build_vehicles.py fetches them)
+blender/sources/
+__pycache__/
