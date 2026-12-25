@@ -2,7 +2,7 @@
 //
 // Safety does not depend on the voice agent: tickets, highlights and escalation come from
 // /api/triage, and if a call ends before the agent filed a report, the app files it.
-import { AREAS, otherYear, partsBike, PARTS_BIKES, partsIn, type Area, type PartsBike } from "./bike-parts";
+import { otherYear, partsAt, partsBike, PARTS_BIKES, SPOTS, type PartsBike, type Spot } from "./bike-parts";
 import { PARTS, type Part } from "./parts";
 import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
@@ -13,7 +13,7 @@ type Params = Record<string, unknown>;
 export type SpokenVehicle = { name: string; year: string };
 
 /** The parts list the rider asked for. */
-export type AskedParts = { bike: PartsBike; area: Area; year: string };
+export type AskedParts = { bike: PartsBike; spot: Spot };
 
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
@@ -138,9 +138,9 @@ export function createCall({
     },
 
     // Only looks numbers up. It never decides that a part is worn, or that a bike is fine.
-    find_parts({ area }: Params) {
-      if (!(AREAS as readonly unknown[]).includes(area)) {
-        return answer({ error: `Unknown area. Use one of: ${AREAS.join(", ")}` });
+    find_parts({ part }: Params) {
+      if (!(SPOTS as readonly unknown[]).includes(part)) {
+        return answer({ error: `Unknown part. Use one of: ${SPOTS.join(", ")}` });
       }
       if (!vehicle) return answer({ error: "Ask which bike it is, call set_vehicle, then try again." });
       const bike = partsBike(vehicle.name);
@@ -149,19 +149,20 @@ export function createCall({
           error: `No parts list for this bike, only for: ${PARTS_BIKES.map(({ name }) => name).join(", ")}. Say so and name a dealer as the place to ask. Never guess a part or a number.`,
         });
       }
-      const asked = { bike, area: area as Area, year: vehicle.year };
-      if (partsIn(bike, asked.area).length === 0) {
+      const spot = part as Spot;
+      const parts = partsAt(bike, spot);
+      if (parts.length === 0) {
         return answer({
-          error: "We have no numbers for this area of this bike yet. Say so and name a dealer as the place to ask. Never guess.",
+          error: "We have no numbers for this part of this bike yet. Say so and name a dealer as the place to ask. Never guess.",
         });
       }
-      onParts(asked);
+      onParts({ bike, spot });
       return answer({
         bike: bike.name,
-        parts: partsIn(bike, asked.area).map(({ name, number, note }) => ({ name, number, note })),
+        parts: parts.map(({ name, number, note }) => ({ name, number, note })),
         instructions:
           "Name the parts in one sentence and say the numbers are on the screen. Read a number out only if asked. " +
-          (otherYear(bike, asked.year)
+          (otherYear(bike, vehicle.year)
             ? "Say the list may be for another model year. "
             : "") +
           "Say a dealer should check the number with the VIN before buying, and a workshop should fit brake and wheel parts.",

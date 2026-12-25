@@ -1,15 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { SpokenParts } from "./PartsList";
+import { PartsPanel } from "./PartsPanel";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
+import { partsBike, type PartsBike, type Spot } from "@/lib/bike-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
-import { findRealBike } from "@/lib/real-bikes";
 import type { TriageReply } from "@/lib/triage-reply";
 import { matchVehicle } from "@/lib/vehicle-match";
 import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
@@ -44,7 +43,9 @@ export function RiderScreen() {
   const [vehicle, setVehicle] = useState<Vehicle>(DEFAULT_VEHICLE);
   const [picked, setPicked] = useState(false);
   const [spoken, setSpoken] = useState<SpokenVehicle | null>(null);
-  const [askedParts, setAskedParts] = useState<AskedParts | null>(null);
+  // The part the rider looks up, by clicking or by asking Nico.
+  const [spot, setSpot] = useState<Spot | null>(null);
+  const bike = spoken && partsBike(spoken.name);
   const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
@@ -57,6 +58,7 @@ export function RiderScreen() {
   function show(reply: TriageReply) {
     setState({ step: "done", reply });
     setHighlight(reply.parts);
+    setSpot(null); // what is wrong matters more than what to buy
   }
 
   async function send(event: FormEvent) {
@@ -68,7 +70,7 @@ export function RiderScreen() {
       show(reply);
       // Only a real choice is saved: the picture the page starts with says nothing about the rider.
       if (picked) {
-        saveVehicle(reply.ticket_id, vehicle.name.en).catch((error) =>
+        saveVehicle(reply.ticket_id, spoken?.name ?? vehicle.name.en).catch((error) =>
           console.error("Vehicle not saved:", error),
         );
       }
@@ -82,19 +84,30 @@ export function RiderScreen() {
     setText("");
     setState({ step: "typing" });
     setHighlight(NO_PARTS);
-    setAskedParts(null);
+    setSpot(null);
   }
 
   function onPick(choice: Vehicle) {
     setVehicle(choice);
     setPicked(true);
     setSpoken(null);
+    setSpot(null);
+  }
+
+  function onBike(choice: PartsBike) {
+    setVehicle((current) => matchVehicle(choice.name, current));
+    setPicked(true);
+    setSpoken({ name: choice.name, year: "" });
+  }
+
+  function onAskedParts(asked: AskedParts) {
+    setSpot(asked.spot);
   }
 
   // The picture changes only for a name we know. Any other name is shown and saved as it is.
   function onVehicleNamed(named: SpokenVehicle) {
-    const bike = findRealBike(named.name);
-    setSpoken(bike ? { ...named, name: bike.name } : named);
+    const known = partsBike(named.name);
+    setSpoken(known ? { ...named, name: known.name } : named);
     setVehicle((current) => matchVehicle(named.name, current));
   }
 
@@ -120,7 +133,7 @@ export function RiderScreen() {
   return (
     <main
       lang={lang}
-      className="mx-auto grid w-full max-w-[1360px] flex-1 content-start gap-x-6 px-5 pb-5 lg:grid-cols-[minmax(0,2fr)_minmax(22rem,1fr)] lg:grid-rows-[auto_1fr] lg:content-stretch lg:px-12 lg:pb-8"
+      className="mx-auto grid w-full max-w-[1360px] flex-1 content-start gap-x-6 px-5 pb-5 lg:grid-cols-[minmax(0,2fr)_minmax(22rem,1fr)] lg:grid-rows-[auto_auto_1fr] lg:px-12 lg:pb-8"
     >
       <div className="flex items-center gap-1 py-2 lg:col-span-2 lg:py-5">
         <p className="mr-auto text-note font-semibold">{t.emergency}</p>
@@ -140,7 +153,7 @@ export function RiderScreen() {
         ))}
       </div>
 
-      <div className="relative">
+      <div className="relative lg:h-[68svh] lg:min-h-120">
         {/* Only before a report: during a call the rider must not need the screen. */}
         {!inCall && (state.step === "typing" || state.step === "failed") && (
           <div className="absolute inset-x-0 top-0 z-20">
@@ -152,10 +165,17 @@ export function RiderScreen() {
             {[spoken.name, spoken.year].filter(Boolean).join(", ")}
           </p>
         )}
-        <BikeViewer vehicle={vehicle} highlight={highlight} lang={lang} sideLabel={sideLabel} />
+        <BikeViewer
+          vehicle={vehicle}
+          highlight={highlight}
+          chosen={spot}
+          onSpot={setSpot}
+          lang={lang}
+          sideLabel={sideLabel}
+        />
       </div>
 
-      <div className="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
+      <div className="flex flex-col gap-5 lg:row-span-2 lg:border-l lg:border-line lg:pl-8">
         {state.step === "typing" && !inCall && (
           <div className="flex flex-col gap-3 pb-5">
             <h1 className="font-display text-headline font-semibold text-balance lg:text-headline-wide">
@@ -188,11 +208,9 @@ export function RiderScreen() {
           onReply={show}
           onHighlight={setHighlight}
           onVehicle={onVehicleNamed}
-          onParts={setAskedParts}
+          onParts={onAskedParts}
           onFailed={onCallFailed}
         />
-
-        {askedParts && <SpokenParts {...askedParts} lang={lang} />}
 
         {inCall ? null : state.step === "done" ? (
           <button
@@ -227,7 +245,7 @@ export function RiderScreen() {
 
         {/* On wide screens the red line from the bike ends here. */}
         <div aria-live="polite" className="mt-auto hidden pt-3 lg:block">
-          {highlight.length > 0 && (
+          {!spot && highlight.length > 0 && (
             <p
               ref={sideLabel}
               className="w-fit font-display text-[1.75rem] leading-tight font-semibold text-alert"
@@ -238,17 +256,23 @@ export function RiderScreen() {
         </div>
 
         <footer className="mt-auto pt-3 lg:mt-0 text-note text-quiet">
-          {!inCall && vehicle.kind === "bike" && (
-            <Link
-              href={`/parts?lang=${lang}`}
-              className="inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4"
-            >
-              {t.parts.link}
-            </Link>
-          )}
-          <p>{t.demo}</p>
+          {t.demo}
         </footer>
       </div>
+
+      {/* During a call only what the rider asked Nico for: they must not need the screen. */}
+      {vehicle.kind === "bike" && (!inCall || spot) && (
+        <div className="pt-8 lg:pt-0 lg:pr-8">
+          <PartsPanel
+            bike={bike}
+            year={spoken?.year ?? ""}
+            spot={spot}
+            lang={lang}
+            onBike={onBike}
+            onSpot={setSpot}
+          />
+        </div>
+      )}
     </main>
   );
 }

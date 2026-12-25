@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agent, tools as agentTools } from "../../agent/config.mjs";
 import { MESSAGES } from "./messages";
-import { AREAS } from "./bike-parts";
+import { SPOTS } from "./bike-parts";
 import type { Part } from "./parts";
 import type { TriageReply } from "./triage-reply";
 import { createCall, type CallHandlers } from "./voice-call";
@@ -118,30 +118,30 @@ describe("set_vehicle", () => {
 });
 
 describe("find_parts", () => {
-  it("offers the agent the same areas as the app", () => {
+  it("offers the agent the same parts as the app", () => {
     const tool = agentTools.find(({ name }) => name === "find_parts")!;
-    expect(tool.parameters.properties.area.enum).toEqual([...AREAS]);
+    expect(tool.parameters.properties.part.enum).toEqual([...SPOTS]);
   });
 
   it("shows the parts for the bike the rider named", () => {
     const { app, call } = setup();
     call.tools.set_vehicle({ name: "BMW R1300GS", year: "2025" });
-    const result = JSON.parse(call.tools.find_parts({ area: "front_wheel" }));
+    const result = JSON.parse(call.tools.find_parts({ part: "axle_front" }));
     expect(result.parts.map((part: { number: string }) => part.number)).toContain("36317107642");
     expect(result.instructions).toContain("another model year");
     expect(app.onParts).toHaveBeenCalledWith(
-      expect.objectContaining({ area: "front_wheel", year: "2025" }),
+      expect.objectContaining({ spot: "axle_front" }),
     );
   });
 
-  it("gives no numbers without a known bike and area", () => {
+  it("gives no numbers without a known bike and part", () => {
     const { app, call } = setup();
-    expect(JSON.parse(call.tools.find_parts({ area: "lights" })).error).toContain("which bike");
+    expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which bike");
     call.tools.set_vehicle({ name: "BMW R 1300 GS" });
-    expect(JSON.parse(call.tools.find_parts({ area: "rear_wheel" })).error).toContain("no numbers");
+    expect(JSON.parse(call.tools.find_parts({ part: "axle_rear" })).error).toContain("no numbers");
     call.tools.set_vehicle({ name: "Yamaha MT-07" });
-    expect(JSON.parse(call.tools.find_parts({ area: "lights" })).error).toContain("Never guess");
-    expect(JSON.parse(call.tools.find_parts({ area: "wing" })).error).toContain("Unknown area");
+    expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("Never guess");
+    expect(JSON.parse(call.tools.find_parts({ part: "wing" })).error).toContain("Unknown part");
     expect(app.onParts).not.toHaveBeenCalled();
   });
 });

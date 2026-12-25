@@ -21,7 +21,7 @@ type Props = Pick<CallHandlers, "onReply" | "onHighlight" | "onFailed"> & {
   lang: Lang;
   /** The rider named their vehicle during the call. */
   onVehicle?: CallHandlers["onVehicle"];
-  /** The rider asked which parts fit. */
+  /** The rider asked which part fits. */
   onParts?: CallHandlers["onParts"];
   /** Hide the start button, for example while a result is on screen. */
   hidden: boolean;

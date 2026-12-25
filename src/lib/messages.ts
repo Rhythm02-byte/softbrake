@@ -30,10 +30,11 @@ const en = {
   noPicture: "The 3D picture can't be shown on this device.",
   emergency: "Someone hurt or in danger? Call 112.",
   parts: {
-    link: "Find parts for your bike",
-    title: "Parts that fit your motorcycle",
+    title: "Find the part that fits",
     bikes: "Motorcycles",
-    back: "Back to support",
+    spots: "Parts of the motorcycle",
+    choose: "Choose your motorcycle. Then tap a part on the picture or in the list to see its number.",
+    all: "All parts",
     ebay: "Search on eBay",
     source: "Catalogue page",
     axle: "A motorcycle wheel usually sits on an axle, not on studs and lug nuts like a car wheel.",
@@ -42,7 +43,7 @@ const en = {
       `Numbers from a parts catalogue (market: ${market}${years && `, model year ${years}`}).`,
     check:
       "Bikes sold in Germany can differ. Before you buy, ask a dealer to check the number with your VIN, and have a workshop fit brake and wheel parts.",
-    missing: "No number found yet",
+    missing: "We have no number for this part yet. A dealer can look it up with your VIN.",
     independent: (date: string) =>
       `Looked up on ${date}. This demo is independent of the manufacturers, the shops and eBay.`,
   },
@@ -94,10 +95,11 @@ export const MESSAGES: Record<Lang, typeof en> = {
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
     parts: {
-      link: "Teile für dein Motorrad finden",
-      title: "Teile, die an dein Motorrad passen",
+      title: "Finde das passende Teil",
       bikes: "Motorräder",
-      back: "Zurück zum Support",
+      spots: "Teile des Motorrads",
+      choose: "Wähle dein Motorrad. Tippe dann auf ein Teil im Bild oder in der Liste, um die Nummer zu sehen.",
+      all: "Alle Teile",
       ebay: "Bei eBay suchen",
       source: "Katalogseite",
       axle: "Ein Motorradrad sitzt meist auf einer Achse, nicht auf Radbolzen und Muttern wie beim Auto.",
@@ -106,7 +108,7 @@ export const MESSAGES: Record<Lang, typeof en> = {
         `Nummern aus einem Teilekatalog (Markt: ${market === "US" ? "USA" : market}${years && `, Modelljahr ${years}`}).`,
       check:
         "In Deutschland verkaufte Motorräder können abweichen. Lass die Nummer vor dem Kauf beim Händler mit deiner Fahrgestellnummer prüfen und Brems- und Radteile in der Werkstatt einbauen.",
-      missing: "Noch keine Nummer gefunden",
+      missing: "Für dieses Teil haben wir noch keine Nummer. Ein Händler findet sie mit deiner Fahrgestellnummer.",
       independent: (date: string) =>
         `Nachgeschlagen am ${date}. Diese Demo ist unabhängig von den Herstellern, den Shops und eBay.`,
     },

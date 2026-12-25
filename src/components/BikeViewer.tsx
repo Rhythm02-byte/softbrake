@@ -1,13 +1,14 @@
 "use client";
 
-import { CameraControls, ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/drei";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { CameraControls, ContactShadows, Environment, Lightformer, useCursor, useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
   Component,
   Suspense,
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -22,6 +23,7 @@ import {
 } from "three";
 import { fitCamera } from "@/lib/framing";
 import { messagesFor, type Lang } from "@/lib/messages";
+import { SPOT_NAMES, spotOf, type Spot } from "@/lib/bike-parts";
 import { describeParts, type Part } from "@/lib/parts";
 import type { Kind, Vehicle } from "@/lib/vehicles";
 
@@ -29,8 +31,11 @@ import type { Kind, Vehicle } from "@/lib/vehicles";
 // The distance is worked out from the picture's shape, so the vehicle is never cut off.
 const WHOLE = new Vector3(2.2, 0.88, 2.75);
 
+/** An object of the model that can be marked: a part a report is about, or one the rider looks up. */
+type Mark = Part | Spot;
+
 // The camera moves by itself, because the rider should not have to touch the screen.
-const BIKE_VIEWS: Record<Part, Vector3> = {
+const BIKE_VIEWS: Record<Mark, Vector3> = {
   tyre_front: new Vector3(1.6, 0.45, 1.9),
   tyre_rear: new Vector3(-1.6, 0.45, -1.9),
   brake_front: new Vector3(1.05, 0.25, 1.6),
@@ -39,8 +44,13 @@ const BIKE_VIEWS: Record<Part, Vector3> = {
   telematics_unit: new Vector3(-1.3, 0.75, 1.1),
   dashboard: new Vector3(-1.2, 0.9, 0.8),
   phone_mount: new Vector3(-1.1, 0.8, 0.9),
+  headlight: new Vector3(2.2, 0.5, 1.3),
+  axle_front: new Vector3(1.05, 0.25, 1.6),
+  axle_rear: new Vector3(-0.7, 0.35, -1.9),
+  chain: new Vector3(-0.4, 0.3, -2),
+  oil_filter: new Vector3(1.2, 0.2, 1.5),
 };
-const CAR_VIEWS: Record<Part, Vector3> = {
+const CAR_VIEWS: Partial<Record<Mark, Vector3>> = {
   tyre_front: new Vector3(1.6, 0.45, 1.9),
   tyre_rear: new Vector3(-1.6, 0.45, -1.9),
   brake_front: new Vector3(0.7, 0.3, 2),
@@ -51,7 +61,7 @@ const CAR_VIEWS: Record<Part, Vector3> = {
   phone_mount: new Vector3(2.2, 1.5, 0.8),
 };
 // What hides a part on a car. It is taken off while the part is highlighted.
-const CAR_COVERS: Partial<Record<Part, string>> = {
+const CAR_COVERS: Partial<Record<Mark, string>> = {
   brake_front: "rims_front",
   brake_rear: "rims_rear",
   dashboard: "windows",
@@ -61,14 +71,15 @@ const CAR_COVERS: Partial<Record<Part, string>> = {
 // rear brake on the right.
 const SEVERAL_PARTS = new Vector3(0.3, 0.35, -4.3);
 
-function viewFrom(parts: readonly Part[], kind: Kind): Vector3 {
+function viewFrom(parts: readonly Mark[], kind: Kind): Vector3 {
   if (parts.length === 0) return WHOLE;
   if (parts.length > 1) return SEVERAL_PARTS;
-  return (kind === "car" ? CAR_VIEWS : BIKE_VIEWS)[parts[0]];
+  return (kind === "car" && CAR_VIEWS[parts[0]]) || BIKE_VIEWS[parts[0]];
 }
 
 const PULSE_MS = 250 * 2 * Math.PI * 3; // three beats, then a steady glow
-const GLOW = new Color("#c4281b"); // Alert in DESIGN.md
+const ALERT = new Color("#c4281b"); // Alert in DESIGN.md: the part a report is about
+const CHOSEN = new Color("#12a594"); // Accent, lighter so that it shows on black parts
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,6 +92,15 @@ function copyWithOwnMaterials(scene: Object3D) {
     if (object instanceof Mesh) object.material = object.material.clone();
   });
   return copy;
+}
+
+/** A part with several materials is a group of meshes, so its name can be on the parent. */
+function clickedSpot(object: Object3D | null): Spot | null {
+  for (let o = object; o; o = o.parent) {
+    const spot = spotOf(o.name);
+    if (spot) return spot;
+  }
+  return null;
 }
 
 /** The corners of every object's box: a close fit around the bike, and quick to check. */
@@ -106,14 +126,16 @@ type Overlay = {
 function Scene({
   vehicle,
   highlight,
+  glow,
+  onSpot,
   ...overlay
-}: { vehicle: Vehicle; highlight: readonly Part[] } & Overlay) {
+}: { vehicle: Vehicle; highlight: readonly Mark[]; glow: Color; onSpot?: (spot: Spot) => void } & Overlay) {
   const { scene } = useGLTF(vehicle.model, false, false);
   const { kind } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
   return (
     <>
-      <Bike bike={bike} kind={kind} highlight={highlight} />
+      <Bike bike={bike} kind={kind} highlight={highlight} glow={glow} onSpot={onSpot} />
       <Camera bike={bike} kind={kind} highlight={highlight} lines={overlay.lines} />
       <Lines bike={bike} kind={kind} highlight={highlight} {...overlay} />
     </>
@@ -124,11 +146,17 @@ function Bike({
   bike,
   kind,
   highlight,
+  glow,
+  onSpot,
 }: {
   bike: Object3D;
   kind: Kind;
-  highlight: readonly Part[];
+  highlight: readonly Mark[];
+  glow: Color;
+  onSpot?: (spot: Spot) => void;
 }) {
+  const [over, setOver] = useState(false);
+  useCursor(over);
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
@@ -144,8 +172,8 @@ function Bike({
         if (object instanceof Mesh && object.material instanceof MeshStandardMaterial) {
           const material = object.material;
           changed.push({ material, color: material.color.clone() });
-          material.color.lerp(GLOW, 0.6);
-          material.emissive.copy(GLOW);
+          material.color.lerp(glow, 0.6);
+          material.emissive.copy(glow);
           material.emissiveIntensity = 0.6;
         }
       });
@@ -172,9 +200,25 @@ function Bike({
       }
       invalidate();
     };
-  }, [bike, kind, highlight, invalidate]);
+  }, [bike, kind, highlight, glow, invalidate]);
 
-  return <primitive object={bike} />;
+  if (!onSpot || kind !== "bike") return <primitive object={bike} />;
+  // The buttons under the picture do the same, for keyboards and screen readers.
+  return (
+    <primitive
+      object={bike}
+      onClick={(event: ThreeEvent<MouseEvent>) => {
+        event.stopPropagation(); // only the part in front, not those behind it
+        const spot = clickedSpot(event.object);
+        if (spot && event.delta < 6) onSpot(spot); // more than that was turning the bike
+      }}
+      onPointerMove={(event: ThreeEvent<PointerEvent>) => {
+        event.stopPropagation();
+        setOver(clickedSpot(event.object) !== null);
+      }}
+      onPointerOut={() => setOver(false)}
+    />
+  );
 }
 
 function Camera({
@@ -185,11 +229,11 @@ function Camera({
 }: {
   bike: Object3D;
   kind: Kind;
-  highlight: readonly Part[];
+  highlight: readonly Mark[];
   lines: Overlay["lines"];
 }) {
   const controls = useRef<CameraControls>(null);
-  const shown = useRef<readonly Part[] | null>(null);
+  const shown = useRef<readonly Mark[] | null>(null);
   const points = useMemo(() => outline(bike), [bike]);
   const invalidate = useThree((state) => state.invalidate);
   const fov = useThree((state) => (state.camera as PerspectiveCamera).fov);
@@ -243,7 +287,7 @@ function Camera({
 }
 
 /** Where the line starts. A tyre's middle is the brake, so tyres are marked where they touch the road. */
-function anchorOf(bike: Object3D, part: Part, kind: Kind, view: Vector3): Vector3 {
+function anchorOf(bike: Object3D, part: Mark, kind: Kind, view: Vector3): Vector3 {
   const object = bike.getObjectByName(part);
   if (!object) return new Vector3();
   const box = new Box3().setFromObject(object);
@@ -274,7 +318,7 @@ function Lines({
   highlight,
   lines,
   labels,
-}: { bike: Object3D; kind: Kind; highlight: readonly Part[] } & Overlay) {
+}: { bike: Object3D; kind: Kind; highlight: readonly Mark[] } & Overlay) {
   const invalidate = useThree((state) => state.invalidate);
   const anchors = useMemo(
     () => highlight.map((part) => anchorOf(bike, part, kind, viewFrom(highlight, kind))),
@@ -340,18 +384,26 @@ class PictureBoundary extends Component<
 export function BikeViewer({
   vehicle,
   highlight,
+  chosen = null,
+  onSpot,
   lang,
   sideLabel,
 }: {
   vehicle: Vehicle;
   highlight: readonly Part[];
+  /** The part the rider looks up. It is marked instead of the affected ones, in teal. */
+  chosen?: Spot | null;
+  /** The rider clicked a part of a motorcycle. Turns clicking on. */
+  onSpot?: (spot: Spot) => void;
   lang: Lang;
   sideLabel?: RefObject<HTMLElement | null>;
 }) {
   const t = messagesFor(lang, vehicle.kind);
   const lines = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLSpanElement>(null);
-  const labels = useMemo(() => (sideLabel ? [sideLabel, caption] : [caption]), [sideLabel]);
+  const beside = chosen ? undefined : sideLabel;
+  const labels = useMemo(() => (beside ? [beside, caption] : [caption]), [beside]);
+  const marked = useMemo<readonly Mark[]>(() => (chosen ? [chosen] : highlight), [chosen, highlight]);
   return (
     <figure className="relative flex w-full flex-col gap-2 lg:h-full">
       <div
@@ -369,7 +421,14 @@ export function BikeViewer({
           >
             {/* The key starts each vehicle with its own camera and shadow. */}
             <Suspense key={vehicle.id} fallback={null}>
-              <Scene vehicle={vehicle} highlight={highlight} lines={lines} labels={labels} />
+              <Scene
+                vehicle={vehicle}
+                highlight={marked}
+                glow={chosen ? CHOSEN : ALERT}
+                onSpot={onSpot}
+                lines={lines}
+                labels={labels}
+              />
               <ContactShadows
                 frames={1}
                 position={[0, 0, 0]}
@@ -392,9 +451,16 @@ export function BikeViewer({
       </div>
       <figcaption
         aria-live="polite"
-        className={`min-h-8 pb-5 text-center font-display text-2xl font-semibold text-alert ${sideLabel ? "lg:hidden" : ""}`}
+        className={`min-h-8 pb-5 text-center font-display text-2xl font-semibold ${chosen ? "text-accent" : "text-alert"} ${beside ? "lg:hidden" : ""}`}
       >
-        {highlight.length > 0 && (
+        {chosen && (
+          <span ref={caption}>
+            <a href="#parts" className="underline decoration-1 underline-offset-4 lg:no-underline">
+              {SPOT_NAMES[chosen][lang]}
+            </a>
+          </span>
+        )}
+        {!chosen && highlight.length > 0 && (
           <span ref={caption}>{`${t.affected}: ${describeParts(highlight, lang, vehicle.kind)}`}</span>
         )}
       </figcaption>
@@ -404,12 +470,12 @@ export function BikeViewer({
         className="part-lines pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
       >
         <g className="stroke-background" strokeWidth={6}>
-          {highlight.map((part) => (
+          {marked.map((part) => (
             <path key={part} pathLength={1} />
           ))}
         </g>
-        <g className="stroke-alert" strokeWidth={2}>
-          {highlight.map((part) => (
+        <g className={chosen ? "stroke-accent" : "stroke-alert"} strokeWidth={2}>
+          {marked.map((part) => (
             <path key={part} pathLength={1} />
           ))}
         </g>

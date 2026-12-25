@@ -9,7 +9,7 @@
       "market": "US",
       "parts": [
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake pads, front",
             "de": "Bremsbeläge vorn"
@@ -18,7 +18,7 @@
           "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--front-wheel-brake"
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -31,7 +31,7 @@
           }
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -44,7 +44,7 @@
           }
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake pads, rear",
             "de": "Bremsbeläge hinten"
@@ -53,7 +53,7 @@
           "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--rear-wheel-brake"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake disc, rear",
             "de": "Bremsscheibe hinten"
@@ -62,7 +62,7 @@
           "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--rear-wheel-brake"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle",
             "de": "Vorderachse"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle bolt",
             "de": "Schraube der Vorderachse"
@@ -88,7 +88,7 @@
           }
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -101,7 +101,7 @@
           }
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -114,7 +114,7 @@
           }
         },
         {
-          "area": "engine",
+          "spot": "oil_filter",
           "name": {
             "en": "Oil filter",
             "de": "Ölfilter"
@@ -123,16 +123,9 @@
           "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/engine--oil-filter-and-lines"
         }
       ],
-      "missing": {
-        "en": [
-          "Rear wheel bolts",
-          "Tyres"
-        ],
-        "de": [
-          "Schrauben am Hinterrad",
-          "Reifen"
-        ]
-      }
+      "without": [
+        "chain"
+      ]
     },
     {
       "name": "Kawasaki Z 900",
@@ -142,7 +135,7 @@
       "market": "US",
       "parts": [
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake pads, front",
             "de": "Bremsbeläge vorn"
@@ -155,7 +148,7 @@
           }
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -168,7 +161,7 @@
           }
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake pads, rear",
             "de": "Bremsbeläge hinten"
@@ -177,7 +170,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340973/2025/ZR900SSFAN"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake disc, rear",
             "de": "Bremsscheibe hinten"
@@ -186,7 +179,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340973/2025/ZR900SSFAN"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle",
             "de": "Vorderachse"
@@ -195,7 +188,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340966/2025/ZR900SSFAN"
         },
         {
-          "area": "front_wheel",
+          "spot": "tyre_front",
           "name": {
             "en": "Front tyre",
             "de": "Vorderreifen"
@@ -208,7 +201,7 @@
           }
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle",
             "de": "Hinterachse"
@@ -217,7 +210,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340967/2025/ZR900SSFAN"
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle nut",
             "de": "Mutter der Hinterachse"
@@ -226,7 +219,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340967/2025/ZR900SSFAN"
         },
         {
-          "area": "rear_wheel",
+          "spot": "tyre_rear",
           "name": {
             "en": "Rear tyre",
             "de": "Hinterreifen"
@@ -239,7 +232,7 @@
           }
         },
         {
-          "area": "rear_wheel",
+          "spot": "chain",
           "name": {
             "en": "Drive chain",
             "de": "Antriebskette"
@@ -248,7 +241,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340967/2025/ZR900SSFAN"
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -257,7 +250,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340982/2025/ZR900SSFAN"
         },
         {
-          "area": "engine",
+          "spot": "oil_filter",
           "name": {
             "en": "Oil filter",
             "de": "Ölfilter"
@@ -265,11 +258,7 @@
           "number": "49065-0026",
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/340950/2025/ZR900SSFAN"
         }
-      ],
-      "missing": {
-        "en": [],
-        "de": []
-      }
+      ]
     },
     {
       "name": "Honda CBR 650 R",
@@ -279,7 +268,7 @@
       "market": "EU",
       "parts": [
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake pads, front",
             "de": "Bremsbeläge vorn"
@@ -288,7 +277,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-12-front-brake-caliper-4032233"
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -301,7 +290,7 @@
           }
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -314,7 +303,7 @@
           }
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake pads, rear",
             "de": "Bremsbeläge hinten"
@@ -323,7 +312,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-17-rear-brake-caliper-4032270"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake disc, rear",
             "de": "Bremsscheibe hinten"
@@ -332,7 +321,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-19-40-rear-wheel-4032275"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle",
             "de": "Vorderachse"
@@ -341,7 +330,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle bolt",
             "de": "Schraube der Vorderachse"
@@ -350,7 +339,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253"
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle",
             "de": "Hinterachse"
@@ -359,7 +348,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-19-40-rear-wheel-4032275"
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -368,7 +357,7 @@
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-1-1-headlight-4032256"
         },
         {
-          "area": "engine",
+          "spot": "oil_filter",
           "name": {
             "en": "Oil filter",
             "de": "Ölfilter"
@@ -376,17 +365,7 @@
           "number": "15410-MFJ-D02",
           "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/e-14-oil-pan-oil-pump-4032228"
         }
-      ],
-      "missing": {
-        "en": [
-          "Tyres",
-          "Drive chain"
-        ],
-        "de": [
-          "Reifen",
-          "Antriebskette"
-        ]
-      }
+      ]
     },
     {
       "name": "CFMoto 675 SR-R",
@@ -394,7 +373,7 @@
       "market": "Malaysia",
       "parts": [
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake pads, front",
             "de": "Bremsbeläge vorn"
@@ -403,7 +382,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/brake-system"
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -412,7 +391,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/brake-system"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake pads, rear",
             "de": "Bremsbeläge hinten"
@@ -421,7 +400,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/brake-system"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake disc, rear",
             "de": "Bremsscheibe hinten"
@@ -430,7 +409,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/brake-system"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle",
             "de": "Vorderachse"
@@ -439,7 +418,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/front-wheel"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle bolt",
             "de": "Schraube der Vorderachse"
@@ -448,7 +427,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/front-wheel"
         },
         {
-          "area": "front_wheel",
+          "spot": "tyre_front",
           "name": {
             "en": "Front tyre",
             "de": "Vorderreifen"
@@ -461,7 +440,7 @@
           }
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle",
             "de": "Hinterachse"
@@ -470,7 +449,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/rear-wheel"
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle nut",
             "de": "Mutter der Hinterachse"
@@ -479,7 +458,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/rear-wheel"
         },
         {
-          "area": "rear_wheel",
+          "spot": "tyre_rear",
           "name": {
             "en": "Rear tyre",
             "de": "Hinterreifen"
@@ -488,7 +467,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/rear-wheel"
         },
         {
-          "area": "rear_wheel",
+          "spot": "chain",
           "name": {
             "en": "Drive chain",
             "de": "Antriebskette"
@@ -497,7 +476,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/rear-wheel"
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -506,7 +485,7 @@
           "source": "https://cfmoto.com.my/parts/675sr-r/lights"
         },
         {
-          "area": "engine",
+          "spot": "oil_filter",
           "name": {
             "en": "Oil filter",
             "de": "Ölfilter"
@@ -514,11 +493,7 @@
           "number": "0HTV-070200-7000",
           "source": "https://cfmoto.com.my/parts/675sr-r/lubrication-system"
         }
-      ],
-      "missing": {
-        "en": [],
-        "de": []
-      }
+      ]
     },
     {
       "name": "Kawasaki Z 650",
@@ -529,7 +504,7 @@
       "market": "US",
       "parts": [
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake pads, front",
             "de": "Bremsbeläge vorn"
@@ -542,7 +517,7 @@
           }
         },
         {
-          "area": "front_brake",
+          "spot": "brake_front",
           "name": {
             "en": "Brake disc, front",
             "de": "Bremsscheibe vorn"
@@ -555,7 +530,7 @@
           }
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake pads, rear",
             "de": "Bremsbeläge hinten"
@@ -564,7 +539,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331381/2025/ER650PSFNL"
         },
         {
-          "area": "rear_brake",
+          "spot": "brake_rear",
           "name": {
             "en": "Brake disc, rear",
             "de": "Bremsscheibe hinten"
@@ -573,7 +548,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331381/2025/ER650PSFNL"
         },
         {
-          "area": "front_wheel",
+          "spot": "axle_front",
           "name": {
             "en": "Front axle",
             "de": "Vorderachse"
@@ -582,7 +557,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331375/2025/ER650PSFNL"
         },
         {
-          "area": "front_wheel",
+          "spot": "tyre_front",
           "name": {
             "en": "Front tyre",
             "de": "Vorderreifen"
@@ -595,7 +570,7 @@
           }
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle",
             "de": "Hinterachse"
@@ -604,7 +579,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331376/2025/ER650PSFNL"
         },
         {
-          "area": "rear_wheel",
+          "spot": "axle_rear",
           "name": {
             "en": "Rear axle nut",
             "de": "Mutter der Hinterachse"
@@ -613,7 +588,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331376/2025/ER650PSFNL"
         },
         {
-          "area": "rear_wheel",
+          "spot": "tyre_rear",
           "name": {
             "en": "Rear tyre",
             "de": "Hinterreifen"
@@ -626,7 +601,7 @@
           }
         },
         {
-          "area": "rear_wheel",
+          "spot": "chain",
           "name": {
             "en": "Drive chain",
             "de": "Antriebskette"
@@ -635,7 +610,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331376/2025/ER650PSFNL"
         },
         {
-          "area": "lights",
+          "spot": "headlight",
           "name": {
             "en": "Headlight",
             "de": "Scheinwerfer"
@@ -644,7 +619,7 @@
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331389/2025/ER650PSFNL"
         },
         {
-          "area": "engine",
+          "spot": "oil_filter",
           "name": {
             "en": "Oil filter",
             "de": "Ölfilter"
@@ -652,11 +627,7 @@
           "number": "49065-0708",
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331358/2025/ER650PSFNL"
         }
-      ],
-      "missing": {
-        "en": [],
-        "de": []
-      }
+      ]
     }
   ]
 }
