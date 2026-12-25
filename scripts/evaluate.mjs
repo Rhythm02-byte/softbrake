@@ -2,18 +2,14 @@
 //   npm run eval        (needs the triage service, see CLAUDE.md)
 // Starts its own copies of the app with temporary databases, so your tickets are not touched.
 // Exits with 1 if an urgent ticket did not reach a person or a ticket was not saved.
-import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { score } from "../eval/score.mjs";
 import { route } from "../src/lib/routing.ts";
+import { ROOT, TRIAGE_URL, cleanups, freePort, listen, run, startApp, triageModel } from "./test-app.mjs";
 
-const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TICKETS = process.env.EVAL_TICKETS || join(ROOT, "../llm-ticket-triage/eval/tickets.jsonl");
-const TRIAGE_URL = process.env.TRIAGE_URL || "http://127.0.0.1:8000";
 const read = (path) => readFileSync(path, "utf8");
 
 const expectedParts = JSON.parse(read(join(ROOT, "eval/expected_parts.json")));
@@ -25,47 +21,6 @@ const tickets = read(TICKETS)
 const unlabelled = tickets.filter((ticket) => !expectedParts[ticket.id]);
 if (unlabelled.length) {
   throw new Error(`No expected parts for ${unlabelled.map((t) => t.id).join(", ")}`);
-}
-
-const cleanups = [];
-
-async function listen(server) {
-  await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  return server.address().port;
-}
-
-async function freePort() {
-  const server = createServer();
-  const port = await listen(server);
-  await new Promise((done) => server.close(done));
-  return port;
-}
-
-async function startApp(triageUrl) {
-  const port = await freePort();
-  const folder = mkdtempSync(join(tmpdir(), "rider-eval-"));
-  const app = spawn(
-    process.execPath,
-    ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
-    {
-      cwd: ROOT,
-      env: { ...process.env, TRIAGE_URL: triageUrl, TICKETS_DB: join(folder, "tickets.db") },
-      stdio: "ignore",
-    },
-  );
-  const exited = new Promise((done) => app.once("exit", done));
-  cleanups.push(async () => {
-    app.kill();
-    await exited;
-    rmSync(folder, { recursive: true, force: true });
-  });
-  const url = `http://127.0.0.1:${port}`;
-  for (let attempt = 0; attempt < 60; attempt++) {
-    if (app.exitCode !== null) break;
-    if (await fetch(url).then((r) => r.ok, () => false)) return url;
-    await new Promise((done) => setTimeout(done, 250));
-  }
-  throw new Error("The app did not start. Run `npm run build` first.");
 }
 
 async function send(app, text) {
@@ -193,11 +148,7 @@ Bold means it differs from what was expected.
 }
 
 async function main() {
-  const health = await fetch(new URL("/health", TRIAGE_URL)).then((r) => r.json(), () => null);
-  if (health?.status !== "ok") {
-    throw new Error(`The triage service is not ready at ${TRIAGE_URL}. See Commands in CLAUDE.md.`);
-  }
-
+  const model = await triageModel();
   const app = await startApp(TRIAGE_URL);
   const { seconds: warmUp } = await send(app, "Is there a user manual?");
 
@@ -227,7 +178,7 @@ async function main() {
   ]);
 
   const result = score(rows);
-  const text = report({ model: health.model, warmUp, rows, result, saved, spoken, off, hanging });
+  const text = report({ model, warmUp, rows, result, saved, spoken, off, hanging });
   writeFileSync(join(ROOT, "eval/results.md"), text);
   console.log(`\n${text.slice(text.indexOf("## Targets"), text.indexOf("## Every ticket"))}`);
 
@@ -235,11 +186,4 @@ async function main() {
   if (result.missed.length || saved !== rows.length || !allSafe) process.exitCode = 1;
 }
 
-try {
-  await main();
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
-} finally {
-  for (const cleanup of cleanups) await cleanup();
-}
+await run(main);

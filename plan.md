@@ -61,7 +61,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - **3D:** React Three Fiber and drei, loading `public/models/bike.glb`.
 - **Voice:** `@elevenlabs/react`. Public agent for local development; signed URL or conversation token from a server route before anything is shared.
 - **Tickets:** SQLite (Node's built-in `node:sqlite` if stable on Node 26, otherwise `better-sqlite3`). Dashboard updates by polling every 2 s first; Server-Sent Events later if needed.
-- **Tests:** Vitest for units and API routes; one Playwright smoke test of the typed flow.
+- **Tests:** Vitest for units and API routes; the typed flow in a real browser is covered by `npm run demo`, which stops if a step fails (not in CI, it needs the local model).
 - **CI:** GitHub Actions: lint, type check, tests, build.
 - **Sorting:** `llm-ticket-triage` running locally on port 8000.
 
@@ -142,10 +142,12 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [ ] Safety words for cars in `llm-ticket-triage`: the list was written for motorcycles, so words such as airbag, seat belt or steering are not in it
 
 ### Phase 7: demo and README (half a day)
-- [ ] README: problem, flow, screenshots or GIF, results table, privacy note, rider-safety note, limits
+- [x] README: problem, flow, GIF, results table, privacy note, rider-safety note, limits
+- [x] Recording of the typed flow, made by a script so it can be redone after a design change (`npm run demo`)
 - [ ] Short demo video: one safety call, one normal call
 - [ ] Optional: Higgsfield clips for the demo video and landing visuals (see section 7)
-- [ ] Add the project to `Scheduled_Projects.md`
+- [x] Add the project to `Scheduled_Projects.md`
+- [ ] After the first real calls: fill in `eval/voice-log.md`, then update the status, results and limits in the README
 
 ## 7. Decisions still open
 
