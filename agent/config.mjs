@@ -35,7 +35,7 @@ export const tools = [
     "set_vehicle",
     "Notes which motorcycle or car the caller has. Call it as soon as they have named it, and again if they correct it.",
     {
-      name: { type: "string", description: "Make and model, as the rider said them." },
+      name: { type: "string", description: "Make and model in their usual spelling, with digits, for example 'Kawasaki Z 900'. Only what the rider said: never add or guess a part of the name." },
       year: { type: "string", description: "The model year with four digits, or 'unknown'." },
     },
   ),

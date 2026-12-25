@@ -31,7 +31,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 ## Rules
 
 - **Fail safe.** If the triage service is down, slow (over 15 s) or returns an error, escalate to a person. Never drop a ticket and never route it to a queue by default.
-- **Invented brand.** No real manufacturer names, logos or app names (no BMW, ConnectedRide, etc.) anywhere in the UI, models or README. The brand is fictional, as in `llm-ticket-triage`.
+- **Brands.** The support brand and its app are invented, as in `llm-ticket-triage`. Real motorcycle and car names are allowed only as plain text that says which vehicle the rider has, for example "BMW R 1300 GS" (decided 2026-12-25). Never use real logos, real app names or copies of a real design, and never suggest that a manufacturer is involved: the 3D models are our own designs, by type.
 - **Secrets stay on the server.** `ELEVENLABS_API_KEY` lives only in `.env.local` (git-ignored) and is used only in server routes, for example to create a signed URL or conversation token. Never import it in client code. Commit `.env.example` with empty values.
 - **Privacy is stated.** Voice and transcripts go through ElevenLabs' cloud; sorting stays local. Say so in the UI before the microphone starts, and in the README. Use invented test data only.
 - **Rider safety.** The app must never require screen interaction after the conversation starts. The README says it is meant for use when stopped or through a helmet intercom, not for looking at while riding.

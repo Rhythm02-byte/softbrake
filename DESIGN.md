@@ -123,7 +123,7 @@ Escalated without a known part: show the red status and the whole bike. Never gu
 
 ## Never on this site
 
-- Real manufacturers' names, logos or signature looks
+- Real manufacturers' logos or signature looks. Their vehicle names appear only as plain text, in our own typeface
 - Aged paper, coffee stains, blueprint grids, fake part numbers or invented measurements
 - Carbon fibre, chrome, flames, speed lines or neon
 - Red used as decoration

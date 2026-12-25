@@ -114,6 +114,9 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Real call in German (2026-12-25): a soft front brake reached a person 3.0 s after the sentence, and a hard seat was filed as feedback in the same call. 67 s, 1,062 credits.
 - [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
 - [x] The assistant is called Mika and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
+- [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
+- [ ] Models for the types adventure and sport; naked can use the roadster
+- [ ] The picture switches when the rider names the bike
 - [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)
