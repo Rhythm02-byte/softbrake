@@ -117,7 +117,8 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
 - [ ] Models for the types adventure and sport; naked can use the roadster
 - [x] When the rider names a bike, the name appears over the picture. The picture switches to the closest of our eight models, for motorcycles and cars (`src/lib/vehicle-match.ts`); an unknown name changes nothing
-- [x] Parts database for the five bikes (`src/lib/bike-parts.json`), the page `/parts`, and the voice tool `find_parts`. Every number has its catalogue page. Not covered: BMW rear wheel bolts and tyres, Honda tyres and chain
+- [x] Parts database for the five bikes (`src/lib/bike-parts.json`), shown under the 3D bike, and the voice tool `find_parts`. Every number has its catalogue page. Not covered: BMW rear wheel bolts and tyres, Honda tyres and chain
+- [x] A 3D model for each of the five bikes (`blender/build_top_bikes.py`). Clicking a part on it shows its number and an eBay search
 - [ ] Try a parts question in a real call
 - [ ] Later: a full 360° view, so the rider can turn the vehicle freely as in Blender, not only zoom
 - [ ] One more real call that asks for a person. Listen for the goodbye too.

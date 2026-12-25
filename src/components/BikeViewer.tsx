@@ -60,12 +60,15 @@ const CAR_VIEWS: Partial<Record<Mark, Vector3>> = {
   dashboard: new Vector3(2.2, 1.5, 0.6),
   phone_mount: new Vector3(2.2, 1.5, 0.8),
 };
-// What hides a part on a car. It is taken off while the part is highlighted.
-const CAR_COVERS: Partial<Record<Mark, string>> = {
-  brake_front: "rims_front",
-  brake_rear: "rims_rear",
-  dashboard: "windows",
-  phone_mount: "windows",
+// What hides a part. It is taken off while the part is highlighted. Not every bike has all of them.
+const COVERS: Record<Kind, Partial<Record<Mark, string[]>>> = {
+  car: {
+    brake_front: ["rims_front"],
+    brake_rear: ["rims_rear"],
+    dashboard: ["windows"],
+    phone_mount: ["windows"],
+  },
+  bike: { oil_filter: ["fairing", "headers", "skid_plate"] },
 };
 // Two parts at once (both tyres, both brakes): the left side, because the exhaust hides the
 // rear brake on the right.
@@ -163,8 +166,9 @@ function Bike({
     const changed: { material: MeshStandardMaterial; color: Color }[] = [];
     const covers: Object3D[] = [];
     for (const part of highlight) {
-      const cover = kind === "car" && CAR_COVERS[part] && bike.getObjectByName(CAR_COVERS[part]);
-      if (cover) {
+      for (const name of COVERS[kind][part] ?? []) {
+        const cover = bike.getObjectByName(name);
+        if (!cover) continue;
         cover.visible = false;
         covers.push(cover);
       }

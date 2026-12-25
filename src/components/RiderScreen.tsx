@@ -88,9 +88,10 @@ export function RiderScreen() {
   }
 
   function onPick(choice: Vehicle) {
+    const known = partsBike(choice.name.en);
     setVehicle(choice);
     setPicked(true);
-    setSpoken(null);
+    setSpoken(known && { name: known.name, year: "" });
     setSpot(null);
   }
 
@@ -98,6 +99,7 @@ export function RiderScreen() {
     setVehicle((current) => matchVehicle(choice.name, current));
     setPicked(true);
     setSpoken({ name: choice.name, year: "" });
+    if (spot && choice.without?.includes(spot)) setSpot(null);
   }
 
   function onAskedParts(asked: AskedParts) {

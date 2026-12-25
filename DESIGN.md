@@ -50,7 +50,7 @@ Status, Headline, Part label and Action use Barlow Condensed. Body and Note use 
 | Background | `#F3F5F2` | The page, and the area behind the bike |
 | Text | `#16211F` | Text and part drawing lines |
 | Quiet text | `#4A5753` | Notes |
-| Accent | `#0E625A` | The talk button, focus ring, normal "with support" status. Matches the bike's teal |
+| Accent | `#0E625A` | The talk button, focus ring, normal "with support" status. Matches the bike's teal. Also the part a rider looks up, with its line and name; red stays for the part a report is about |
 | Alert | `#C4281B` | Only the affected part, its line and label, escalation, and a failed send |
 | Border | `#C9D0CC` | Decorative dividing lines |
 | Control border | `#6F7C78` | Text field outline |
@@ -95,6 +95,8 @@ With `prefers-reduced-motion`: the camera jumps, the line appears at once, and t
 ## Images and 3D
 
 Style: the existing Blender bike (`public/models/bike.glb`), in its own colors. No stock photos. The other motorcycles and the cars wear the same teal, so they read as one brand.
+
+Clicking a part of a motorcycle looks it up. The bike choice, the part choice and the list of numbers sit under the picture, or under the conversation on phones, and do the same as a click. What hides a part (fairing, exhaust pipes) comes off while it is looked up.
 
 Choosing a vehicle: "Motorcycle" and "Car" as plain underlined words, like the language switch, with the type in a list beside them. They lie over the top of the picture and disappear during a call and once a report is sent.
 
