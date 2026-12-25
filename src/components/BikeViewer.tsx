@@ -32,6 +32,7 @@ function viewFor(parts: readonly Part[]): View {
   return parts.length === 1 ? VIEWS[parts[0]] : SEVERAL_PARTS;
 }
 
+const PULSE_MS = 250 * 2 * Math.PI * 3; // three beats, then a steady glow
 const GLOW = new Color("#c4281b") // Alert in DESIGN.md;
 
 function prefersReducedMotion() {
@@ -50,6 +51,7 @@ function copyWithOwnMaterials(scene: Object3D) {
 function Bike({ highlight }: { highlight: readonly Part[] }) {
   const { scene } = useGLTF("/models/bike.glb", false, false);
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
+  const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     const changed: { material: MeshStandardMaterial; color: Color }[] = [];
@@ -66,12 +68,16 @@ function Bike({ highlight }: { highlight: readonly Part[] }) {
     }
 
     let frame = 0;
+    const start = performance.now();
     const pulse = (time: number) => {
-      const intensity = 0.55 + 0.35 * Math.sin(time / 250);
+      const elapsed = Math.max(0, time - start);
+      const intensity = 0.55 + 0.35 * Math.sin(Math.min(elapsed, PULSE_MS) / 250);
       for (const { material } of changed) material.emissiveIntensity = intensity;
-      frame = requestAnimationFrame(pulse);
+      invalidate();
+      if (elapsed < PULSE_MS) frame = requestAnimationFrame(pulse);
     };
     if (changed.length > 0 && !prefersReducedMotion()) frame = requestAnimationFrame(pulse);
+    invalidate();
 
     return () => {
       cancelAnimationFrame(frame);
@@ -79,8 +85,9 @@ function Bike({ highlight }: { highlight: readonly Part[] }) {
         material.color.copy(color);
         material.emissive.set(0);
       }
+      invalidate();
     };
-  }, [bike, highlight]);
+  }, [bike, highlight, invalidate]);
 
   return <primitive object={bike} />;
 }
@@ -91,6 +98,7 @@ const FRAMED_ASPECT = 1.15;
 function Camera({ highlight }: { highlight: readonly Part[] }) {
   const controls = useRef<CameraControls>(null);
   const shown = useRef(highlight);
+  const invalidate = useThree((state) => state.invalidate);
   const aspect = useThree(({ size }) => size.width / size.height);
   useEffect(() => {
     const { position, target } = viewFor(highlight);
@@ -101,7 +109,8 @@ function Camera({ highlight }: { highlight: readonly Part[] }) {
     const turn = shown.current !== highlight && !prefersReducedMotion();
     shown.current = highlight;
     controls.current?.setLookAt(x, y, z, ...target, turn);
-  }, [highlight, aspect]);
+    invalidate();
+  }, [highlight, aspect, invalidate]);
   return (
     <CameraControls ref={controls} minDistance={1.2} maxDistance={6} maxPolarAngle={Math.PI / 2} />
   );
@@ -135,7 +144,8 @@ export function BikeViewer({ highlight, lang }: { highlight: readonly Part[]; la
         className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-120 lg:flex-1"
       >
         <PictureBoundary message={t.noPicture}>
-          <Canvas className="!absolute inset-0" camera={{ position: WHOLE_BIKE.position, fov: 32 }} dpr={[1, 2]}>
+          {/* "demand": draw only when something changes, not 60 times a second. */}
+          <Canvas frameloop="demand" className="!absolute inset-0" camera={{ position: WHOLE_BIKE.position, fov: 32 }} dpr={[1, 2]}>
             <Suspense fallback={null}>
               <Bike highlight={highlight} />
               <ContactShadows frames={1} position={[0, 0, 0]} scale={4} far={1} blur={2.2} opacity={0.45} color="#16211f" />

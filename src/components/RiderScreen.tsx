@@ -1,12 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { BikeViewer } from "./BikeViewer";
 import { VoiceCall } from "./VoiceCall";
 import { sendReport } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import type { Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
+
+// The 3D code is large, so it loads after the page itself. The empty box keeps its space.
+const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
+  ssr: false,
+  loading: () => <div className="mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120" />,
+});
 
 type State =
   | { step: "typing" | "sending" | "failed" }
