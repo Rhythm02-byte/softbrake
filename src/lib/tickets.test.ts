@@ -115,7 +115,7 @@ it("opens a ticket file from before the dashboard, and opens it again", () => {
     old.close();
     new TicketStore(path);
     expect(new TicketStore(path).list()).toMatchObject([
-      { id: "a", text: "old", status: "open", transcript: [], triage: null },
+      { id: "a", text: "old", status: "open", transcript: [], triage: null, vehicle: null },
     ]);
   } finally {
     rmSync(folder, { recursive: true });

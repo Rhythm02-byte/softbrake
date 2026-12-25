@@ -6,7 +6,8 @@ import {
   useConversationMode,
 } from "@elevenlabs/react";
 import { useEffect, useRef, useState } from "react";
-import { escalateTicket, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
+import { LevelLine } from "./LevelLine";
+import { escalateTicket, saveVehicle, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { createCall, type CallHandlers } from "@/lib/voice-call";
 
@@ -18,6 +19,8 @@ const CONNECT_TIMEOUT_MS = 15_000;
 
 type Props = Pick<CallHandlers, "onReply" | "onHighlight" | "onFailed"> & {
   lang: Lang;
+  /** The rider named their vehicle during the call. */
+  onVehicle?: CallHandlers["onVehicle"];
   /** Hide the start button, for example while a result is on screen. */
   hidden: boolean;
   onActiveChange: (active: boolean) => void;
@@ -41,9 +44,9 @@ async function microphoneAllowed(): Promise<boolean> {
   }
 }
 
-function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFailed }: Props) {
+function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVehicle, onFailed }: Props) {
   const t = MESSAGES[lang];
-  const { startSession, endSession } = useConversationControls();
+  const { startSession, endSession, getInputVolume, getOutputVolume } = useConversationControls();
   const { isSpeaking } = useConversationMode();
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<Problem>(null);
@@ -58,8 +61,10 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
       send: sendReport,
       escalate: escalateTicket,
       saveTranscript,
+      saveVehicle,
       onReply,
       onHighlight,
+      onVehicle: (vehicle) => onVehicle?.(vehicle),
       onFailed,
     });
     let over = false;
@@ -120,6 +125,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
         <p aria-live="polite" className="font-display text-status font-semibold text-balance lg:text-status-wide">
           {status === "connecting" ? t.connecting : isSpeaking ? t.speaking : t.listening}
         </p>
+        {status === "talking" && <LevelLine getLevel={isSpeaking ? getOutputVolume : getInputVolume} />}
         <button
           type="button"
           onClick={() => finish.current?.()}

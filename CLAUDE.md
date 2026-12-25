@@ -31,7 +31,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 ## Rules
 
 - **Fail safe.** If the triage service is down, slow (over 15 s) or returns an error, escalate to a person. Never drop a ticket and never route it to a queue by default.
-- **Invented brand.** No real manufacturer names, logos or app names (no BMW, ConnectedRide, etc.) anywhere in the UI, models or README. The brand is fictional, as in `llm-ticket-triage`.
+- **Brands.** The support brand and its app are invented, as in `llm-ticket-triage`. Real motorcycle and car names are allowed only as plain text that says which vehicle the rider has, for example "BMW R 1300 GS" (decided 2026-12-25). Never use real logos, real app names or copies of a real design, and never suggest that a manufacturer is involved: the 3D models are our own designs, by type.
 - **Secrets stay on the server.** `ELEVENLABS_API_KEY` lives only in `.env.local` (git-ignored) and is used only in server routes, for example to create a signed URL or conversation token. Never import it in client code. Commit `.env.example` with empty values.
 - **Privacy is stated.** Voice and transcripts go through ElevenLabs' cloud; sorting stays local. Say so in the UI before the microphone starts, and in the README. Use invented test data only.
 - **Rider safety.** The app must never require screen interaction after the conversation starts. The README says it is meant for use when stopped or through a helmet intercom, not for looking at while riding.
@@ -43,11 +43,14 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `src/lib/tickets.ts`: SQLite store (`data/tickets.db`, git-ignored; override with `TICKETS_DB`).
 - `agent/`: the voice agent's prompt and settings. After any change run `npm run agent:setup`; don't edit the agent in the ElevenLabs dashboard, the next run overwrites it.
 - `src/lib/voice-call.ts`: what a call can do in the app, and the fail-safe that files a report if the agent didn't. `src/components/VoiceCall.tsx` connects it to ElevenLabs.
+- The assistant is called Mika. Its greeting must keep saying it is an AI (a test checks this).
 - `src/app/dashboard/`: the support dashboard, in English only, refreshed every 2 s. `src/lib/ticket.ts` holds the ticket type and the allowed status changes.
 - `eval/`: hand-written expectations, scoring, `results.md` (written by `npm run eval`, never by hand) and `voice-log.md` (filled in by hand after real calls).
 - `README.md`: for visitors. Its numbers come from `eval/results.md`; update both together. After a change to the look, run `npm run demo`.
 - `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
 - `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
+- `src/lib/vehicles.ts`: the motorcycles and cars the picture can show, chosen in `VehiclePicker.tsx`. Sources, licences and how to add one: `blender/vehicles.md`.
+- `src/lib/vehicle-match.ts`: which of them to show for a real name the rider says, such as "VW Golf". After adding a model, point its names to it here.
 
 ## Working with Blender
 

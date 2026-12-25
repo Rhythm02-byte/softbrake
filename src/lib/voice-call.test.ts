@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agent, tools as agentTools } from "../../agent/config.mjs";
 import { MESSAGES } from "./messages";
+import type { Part } from "./parts";
 import type { TriageReply } from "./triage-reply";
-import { createCall } from "./voice-call";
+import { createCall, type CallHandlers } from "./voice-call";
 
 const reply = (over: Partial<TriageReply> = {}): TriageReply => ({
   ticket_id: "t1",
@@ -15,16 +16,18 @@ const reply = (over: Partial<TriageReply> = {}): TriageReply => ({
   ...over,
 });
 
-function setup() {
+function setup(over: Partial<CallHandlers> = {}) {
   const app = {
     send: vi.fn(async () => reply()),
     escalate: vi.fn(async () => ({ ok: true })),
     saveTranscript: vi.fn(async () => ({ ok: true })),
+    saveVehicle: vi.fn(async () => ({ ok: true })),
     onReply: vi.fn(),
     onHighlight: vi.fn(),
+    onVehicle: vi.fn(),
     onFailed: vi.fn(),
   };
-  return { app, call: createCall(app) };
+  return { app, call: createCall({ ...app, ...over }) };
 }
 
 beforeEach(() => void vi.spyOn(console, "error").mockImplementation(() => {}));
@@ -84,12 +87,66 @@ describe("triage_issue", () => {
   });
 });
 
+describe("set_vehicle", () => {
+  it("shows the bike and saves it with a report made later", async () => {
+    const { app, call } = setup();
+    call.tools.set_vehicle({ name: " Adventure 1300 ", year: "2025" });
+    expect(app.onVehicle).toHaveBeenCalledWith({ name: "Adventure 1300", year: "2025" });
+    expect(app.saveVehicle).not.toHaveBeenCalled();
+    await call.tools.triage_issue({ description: "x" });
+    expect(app.saveVehicle).toHaveBeenCalledWith("t1", "Adventure 1300, 2025");
+  });
+
+  it("adds the bike to a report that was filed first", async () => {
+    const { app, call } = setup();
+    await call.tools.triage_issue({ description: "brakes failed" });
+    call.tools.set_vehicle({ name: "Adventure 1300", year: "unknown" });
+    expect(app.saveVehicle).toHaveBeenCalledWith("t1", "Adventure 1300");
+  });
+
+  it("never stops a report when the bike is missing or can't be saved", async () => {
+    const { app, call } = setup({ saveVehicle: vi.fn(async () => Promise.reject(new Error("down"))) });
+    expect(JSON.parse(call.tools.set_vehicle({})).error).toContain("carry on");
+    expect(app.onVehicle).not.toHaveBeenCalled();
+    call.tools.set_vehicle({ name: "Adventure 1300" });
+    const result = JSON.parse(await call.tools.triage_issue({ description: "x" }));
+    expect(result.ticket_id).toBe("t1");
+    expect(app.onFailed).not.toHaveBeenCalled();
+  });
+});
+
+describe("the assistant", () => {
+  it("says in every greeting that it is an AI", () => {
+    const { agent: main, language_presets } = agent([]).conversation_config;
+    expect(main.first_message).toMatch(/Mika.*\bAI\b/);
+    expect(language_presets.de.overrides.agent.first_message).toMatch(/Mika.*\bKI\b/);
+  });
+});
+
 describe("show_part", () => {
   it("highlights a known part and rejects anything else", () => {
     const { app, call } = setup();
     expect(JSON.parse(call.tools.show_part({ part: "brake_front" }))).toEqual({ ok: true });
     expect(app.onHighlight).toHaveBeenCalledWith(["brake_front"]);
     expect(JSON.parse(call.tools.show_part({ part: "wing" })).error).toContain("Unknown part");
+    expect(app.onHighlight).toHaveBeenCalledTimes(1);
+  });
+
+  // In the first real call the agent used both tools at once, and triage answered last.
+  it("keeps the part the rider named when triage answers later with both", async () => {
+    const parts: Part[] = ["brake_front", "brake_rear"];
+    const { app, call } = setup({ send: vi.fn(async () => reply({ parts })) });
+    const filed = call.tools.triage_issue({ description: "front brake feels soft" });
+    call.tools.show_part({ part: "brake_front" });
+    await filed;
+    expect(app.onReply).toHaveBeenCalledWith(reply({ parts }));
+    expect(app.onHighlight).toHaveBeenLastCalledWith(["brake_front"]);
+  });
+
+  it("does not let a named part hide what triage found", async () => {
+    const { app, call } = setup({ send: vi.fn(async () => reply({ parts: ["tyre_front", "tyre_rear"] })) });
+    call.tools.show_part({ part: "phone_mount" });
+    await call.tools.triage_issue({ description: "my tyre is flat" });
     expect(app.onHighlight).toHaveBeenCalledTimes(1);
   });
 });

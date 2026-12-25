@@ -21,7 +21,7 @@ const STATUS: Record<Status, string> = {
 const ROUTE = {
   escalate: "Needs a person",
   support_queue: "Support queue",
-  product_backlog: "Feedback for the app team",
+  product_backlog: "Feedback for the product team",
 } as const;
 
 const NOT_SORTED = "Not sorted: the triage service did not answer";
@@ -186,6 +186,7 @@ function Detail({
     ["Category", triage ? CATEGORY[triage.category] : NOT_SORTED],
     ["Urgency", triage && triage.urgency],
     ["Safety words found", triage && (triage.safety_terms.join(", ") || "none")],
+    ["Vehicle", ticket.vehicle],
     ["Affected part", describeParts(ticket.parts, "en") || "not known"],
     ["Language", triage && (triage.language === "de" ? "German" : "English")],
     ["Reported", clock(ticket.created_at)],

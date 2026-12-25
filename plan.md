@@ -107,8 +107,17 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] If a call ends before the agent filed a report, the app files the rider's words itself
 - [x] Typed fallback: the text box from Phase 3. It skips the agent, so it works without ElevenLabs and uses no minutes.
 - [x] EU data residency: Enterprise plans only, so not available here
-- [ ] Create the ElevenLabs account and API key, add the key to `.env.local`, run `npm run agent:setup`
-- [ ] First real calls: one German, one English, one that asks for a person. Not done yet, so the voice part is untested end to end.
+- [x] Create the ElevenLabs account and API key, add the key to `.env.local`, run `npm run agent:setup`
+- [x] First real call, in English (2026-12-25): "My front brakes feel soft" reached a person 4.1 s after the sentence was finished. The call took 53 s and 799 credits.
+- [x] Fixed after that call: the agent refused a complaint about a hard seat instead of filing it, and the part the rider named was replaced by both brakes when triage answered
+- [x] A line that moves with the rider's and the assistant's voice, so the rider sees the call is alive
+- [x] Real call in German (2026-12-25): a soft front brake reached a person 3.0 s after the sentence, and a hard seat was filed as feedback in the same call. 67 s, 1,062 credits.
+- [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
+- [x] The assistant is called Mika and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
+- [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
+- [ ] Models for the types adventure and sport; naked can use the roadster
+- [x] When the rider names a bike, the name appears over the picture. The picture switches to the closest of our eight models, for motorcycles and cars (`src/lib/vehicle-match.ts`); an unknown name changes nothing
+- [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)
 - [x] `/dashboard`: live ticket list, escalated tickets first, then by urgency
@@ -125,6 +134,12 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [ ] Manual voice log: 10 spoken scenarios (5 German, 5 English), including 4 safety cases; record time to escalation and screen touches
 - [x] Test with the triage service stopped, and with it hanging: tickets still escalate and are saved
 - Result (2026-12-25, Llama 3.1 8B): all 10 urgent tickets reached a person (slowest 5.2 s), and all 10 had the right parts, 3 of them correctly none. Route correct for 27 of 30; the 3 others went to a person without need. Same routes and parts in two runs. Details: `eval/results.md`. The spoken calls are still open.
+
+### Phase 6b: motorcycles and cars (2026-12-25)
+- [x] Seven more vehicles with the same part names (`blender/build_vehicles.py`, sources in `blender/vehicles.md`)
+- [x] Switch between motorcycle and car, with car texts, labels and camera angles
+- [ ] Save the chosen vehicle on the ticket and tell the voice agent (branch `voice-name-bike`)
+- [ ] Safety words for cars in `llm-ticket-triage`: the list was written for motorcycles, so words such as airbag, seat belt or steering are not in it
 
 ### Phase 7: demo and README (half a day)
 - [x] README: problem, flow, GIF, results table, privacy note, rider-safety note, limits

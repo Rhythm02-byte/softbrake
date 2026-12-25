@@ -1,5 +1,7 @@
 // Everything the rider reads, in both languages.
 
+import type { Kind } from "./vehicles";
+
 export type Lang = "en" | "de";
 
 const en = {
@@ -7,13 +9,13 @@ const en = {
   intro: "Describe it in your own words, in German or English.",
   placeholder: "For example: the front brake feels soft",
   inputLabel: "Your problem",
-  talk: "Talk to support",
+  talk: "Talk to Mika",
   voiceNotice:
-    "Voice calls go through ElevenLabs, a cloud service: it processes what you say and the transcript. Tap only if that's fine with you. The call is with an AI assistant.",
+    "Voice calls go through ElevenLabs, a cloud service: it processes what you say and the transcript. Tap only if that's fine with you. You talk to Mika, an AI assistant.",
   orType: "Or type it",
   connecting: "Connecting…",
   listening: "I'm listening",
-  speaking: "Assistant is speaking",
+  speaking: "Mika is speaking",
   endCall: "End call",
   micBlocked: "The app can't use your microphone. Allow it in your browser, or type your problem below.",
   voiceOff: "Voice isn't available right now. Please type your problem below.",
@@ -21,7 +23,10 @@ const en = {
   sending: "One moment, I'm checking that…",
   another: "Report another problem",
   affected: "Affected",
-  bikePicture: "3D model of the motorcycle",
+  picture: "3D model of the motorcycle",
+  vehicle: "Your vehicle",
+  vehicleType: "Type",
+  kinds: { bike: "Motorcycle", car: "Car" },
   noPicture: "The 3D picture can't be shown on this device.",
   emergency: "Someone hurt or in danger? Call 112.",
   demo: "Demo with an invented brand. No real support team reads these reports. Stop before you type.",
@@ -35,7 +40,7 @@ const en = {
   },
   product_backlog: {
     title: "Thanks for your feedback",
-    body: "It goes to the team that develops the app.",
+    body: "It goes to the product team.",
   },
   failed: {
     title: "Your report was not sent",
@@ -50,13 +55,13 @@ export const MESSAGES: Record<Lang, typeof en> = {
     intro: "Beschreib es mit deinen Worten, auf Deutsch oder Englisch.",
     placeholder: "Zum Beispiel: Die Vorderbremse fühlt sich weich an",
     inputLabel: "Dein Problem",
-    talk: "Mit dem Support sprechen",
+    talk: "Mit Mika sprechen",
     voiceNotice:
-      "Anrufe laufen über ElevenLabs, einen Cloud-Dienst: Er verarbeitet, was du sagst, und das Transkript. Tippe nur, wenn das für dich in Ordnung ist. Du sprichst mit einem KI-Assistenten.",
+      "Anrufe laufen über ElevenLabs, einen Cloud-Dienst: Er verarbeitet, was du sagst, und das Transkript. Tippe nur, wenn das für dich in Ordnung ist. Du sprichst mit Mika, einer KI-Assistenz.",
     orType: "Oder schreib es",
     connecting: "Verbinde…",
     listening: "Ich höre zu",
-    speaking: "Der Assistent spricht",
+    speaking: "Mika spricht",
     endCall: "Anruf beenden",
     micBlocked:
       "Die App kann dein Mikrofon nicht nutzen. Erlaube es im Browser oder schreib dein Problem unten.",
@@ -65,7 +70,10 @@ export const MESSAGES: Record<Lang, typeof en> = {
     sending: "Einen Moment, ich prüfe das…",
     another: "Weiteres Problem melden",
     affected: "Betroffen",
-    bikePicture: "3D-Modell des Motorrads",
+    picture: "3D-Modell des Motorrads",
+    vehicle: "Dein Fahrzeug",
+    vehicleType: "Typ",
+    kinds: { bike: "Motorrad", car: "Auto" },
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
     demo: "Demo mit erfundener Marke. Kein echtes Support-Team liest diese Meldungen. Halte an, bevor du tippst.",
@@ -79,7 +87,7 @@ export const MESSAGES: Record<Lang, typeof en> = {
     },
     product_backlog: {
       title: "Danke für dein Feedback",
-      body: "Es geht an das Team, das die App entwickelt.",
+      body: "Es geht an das Produktteam.",
     },
     failed: {
       title: "Deine Meldung wurde nicht gesendet",
@@ -87,3 +95,28 @@ export const MESSAGES: Record<Lang, typeof en> = {
     },
   },
 };
+
+/** What reads differently for a car. Everything else is the same for both. */
+const CAR: Record<Lang, Pick<typeof en, "title" | "placeholder" | "picture" | "escalate">> = {
+  en: {
+    title: "What's wrong with your car?",
+    placeholder: "For example: the brakes feel soft",
+    picture: "3D model of the car",
+    escalate: {
+      title: en.escalate.title,
+      body: "Your report goes to the front of the line. If you're not sure the car is safe, don't drive on.",
+    },
+  },
+  de: {
+    title: "Was stimmt mit deinem Auto nicht?",
+    placeholder: "Zum Beispiel: Die Bremsen fühlen sich weich an",
+    picture: "3D-Modell des Autos",
+    escalate: {
+      title: MESSAGES.de.escalate.title,
+      body: "Deine Meldung kommt ganz nach vorn. Wenn du nicht sicher bist, ob das Auto sicher ist, fahr nicht weiter.",
+    },
+  },
+};
+
+export const messagesFor = (lang: Lang, kind: Kind): typeof en =>
+  kind === "car" ? { ...MESSAGES[lang], ...CAR[lang] } : MESSAGES[lang];

@@ -21,15 +21,16 @@ import {
   type PerspectiveCamera,
 } from "three";
 import { fitCamera } from "@/lib/framing";
-import { MESSAGES, type Lang } from "@/lib/messages";
+import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
+import type { Kind, Vehicle } from "@/lib/vehicles";
 
-// Directions to look from. The bike faces +x and its right side (exhaust) is +z.
-// The distance is worked out from the picture's shape, so the bike is never cut off.
-const WHOLE_BIKE = new Vector3(2.2, 0.88, 2.75);
+// Directions to look from. Every vehicle faces +x and its right side is +z.
+// The distance is worked out from the picture's shape, so the vehicle is never cut off.
+const WHOLE = new Vector3(2.2, 0.88, 2.75);
 
 // The camera moves by itself, because the rider should not have to touch the screen.
-const VIEWS: Record<Part, Vector3> = {
+const BIKE_VIEWS: Record<Part, Vector3> = {
   tyre_front: new Vector3(1.6, 0.45, 1.9),
   tyre_rear: new Vector3(-1.6, 0.45, -1.9),
   brake_front: new Vector3(1.05, 0.25, 1.6),
@@ -39,17 +40,35 @@ const VIEWS: Record<Part, Vector3> = {
   dashboard: new Vector3(-1.2, 0.9, 0.8),
   phone_mount: new Vector3(-1.1, 0.8, 0.9),
 };
+const CAR_VIEWS: Record<Part, Vector3> = {
+  tyre_front: new Vector3(1.6, 0.45, 1.9),
+  tyre_rear: new Vector3(-1.6, 0.45, -1.9),
+  brake_front: new Vector3(0.7, 0.3, 2),
+  brake_rear: new Vector3(-0.7, 0.3, -2),
+  sensor_unit: new Vector3(2.2, 0.6, 1.2),
+  telematics_unit: new Vector3(-1.3, 1.1, 1.4),
+  dashboard: new Vector3(2.2, 1.5, 0.6),
+  phone_mount: new Vector3(2.2, 1.5, 0.8),
+};
+// What hides a part on a car. It is taken off while the part is highlighted.
+const CAR_COVERS: Partial<Record<Part, string>> = {
+  brake_front: "rims_front",
+  brake_rear: "rims_rear",
+  dashboard: "windows",
+  phone_mount: "windows",
+};
 // Two parts at once (both tyres, both brakes): the left side, because the exhaust hides the
 // rear brake on the right.
 const SEVERAL_PARTS = new Vector3(0.3, 0.35, -4.3);
 
-function viewFrom(parts: readonly Part[]): Vector3 {
-  if (parts.length === 0) return WHOLE_BIKE;
-  return parts.length === 1 ? VIEWS[parts[0]] : SEVERAL_PARTS;
+function viewFrom(parts: readonly Part[], kind: Kind): Vector3 {
+  if (parts.length === 0) return WHOLE;
+  if (parts.length > 1) return SEVERAL_PARTS;
+  return (kind === "car" ? CAR_VIEWS : BIKE_VIEWS)[parts[0]];
 }
 
 const PULSE_MS = 250 * 2 * Math.PI * 3; // three beats, then a steady glow
-const GLOW = new Color("#c4281b") // Alert in DESIGN.md;
+const GLOW = new Color("#c4281b"); // Alert in DESIGN.md
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,24 +103,43 @@ type Overlay = {
   labels: readonly RefObject<HTMLElement | null>[];
 };
 
-function Scene({ highlight, ...overlay }: { highlight: readonly Part[] } & Overlay) {
-  const { scene } = useGLTF("/models/bike.glb", false, false);
+function Scene({
+  vehicle,
+  highlight,
+  ...overlay
+}: { vehicle: Vehicle; highlight: readonly Part[] } & Overlay) {
+  const { scene } = useGLTF(vehicle.model, false, false);
+  const { kind } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
   return (
     <>
-      <Bike bike={bike} highlight={highlight} />
-      <Camera bike={bike} highlight={highlight} lines={overlay.lines} />
-      <Lines bike={bike} highlight={highlight} {...overlay} />
+      <Bike bike={bike} kind={kind} highlight={highlight} />
+      <Camera bike={bike} kind={kind} highlight={highlight} lines={overlay.lines} />
+      <Lines bike={bike} kind={kind} highlight={highlight} {...overlay} />
     </>
   );
 }
 
-function Bike({ bike, highlight }: { bike: Object3D; highlight: readonly Part[] }) {
+function Bike({
+  bike,
+  kind,
+  highlight,
+}: {
+  bike: Object3D;
+  kind: Kind;
+  highlight: readonly Part[];
+}) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     const changed: { material: MeshStandardMaterial; color: Color }[] = [];
+    const covers: Object3D[] = [];
     for (const part of highlight) {
+      const cover = kind === "car" && CAR_COVERS[part] && bike.getObjectByName(CAR_COVERS[part]);
+      if (cover) {
+        cover.visible = false;
+        covers.push(cover);
+      }
       bike.getObjectByName(part)?.traverse((object) => {
         if (object instanceof Mesh && object.material instanceof MeshStandardMaterial) {
           const material = object.material;
@@ -127,23 +165,26 @@ function Bike({ bike, highlight }: { bike: Object3D; highlight: readonly Part[] 
 
     return () => {
       cancelAnimationFrame(frame);
+      for (const cover of covers) cover.visible = true;
       for (const { material, color } of changed) {
         material.color.copy(color);
         material.emissive.set(0);
       }
       invalidate();
     };
-  }, [bike, highlight, invalidate]);
+  }, [bike, kind, highlight, invalidate]);
 
   return <primitive object={bike} />;
 }
 
 function Camera({
   bike,
+  kind,
   highlight,
   lines,
 }: {
   bike: Object3D;
+  kind: Kind;
   highlight: readonly Part[];
   lines: Overlay["lines"];
 }) {
@@ -155,7 +196,7 @@ function Camera({
   const aspect = useThree(({ size }) => size.width / size.height);
 
   useEffect(() => {
-    const { position, target } = fitCamera(points, viewFrom(highlight), fov, aspect);
+    const { position, target } = fitCamera(points, viewFrom(highlight, kind), fov, aspect);
     // Turn smoothly to a new part, but don't drift on load or when the window changes size.
     const isNew = shown.current !== highlight;
     const turn = isNew && shown.current !== null && !prefersReducedMotion();
@@ -188,26 +229,30 @@ function Camera({
       current = false;
       cancelAnimationFrame(wait);
     };
-  }, [points, highlight, fov, aspect, lines, invalidate]);
+  }, [points, kind, highlight, fov, aspect, lines, invalidate]);
 
   return (
     <CameraControls
       ref={controls}
       smoothTime={0.18}
       minDistance={1.2}
-      maxDistance={12}
+      maxDistance={25}
       maxPolarAngle={Math.PI / 2}
     />
   );
 }
 
 /** Where the line starts. A tyre's middle is the brake, so tyres are marked where they touch the road. */
-function anchorOf(bike: Object3D, part: Part): Vector3 {
+function anchorOf(bike: Object3D, part: Part, kind: Kind, view: Vector3): Vector3 {
   const object = bike.getObjectByName(part);
   if (!object) return new Vector3();
   const box = new Box3().setFromObject(object);
   const anchor = box.getCenter(new Vector3());
   if (part === "tyre_front" || part === "tyre_rear") anchor.y = box.min.y + 0.05;
+  // On a car these are a left and a right one, with nothing in the middle: take the side we see.
+  if (kind === "car" && (part.startsWith("tyre_") || part.startsWith("brake_"))) {
+    anchor.z = view.z > 0 ? box.max.z : box.min.z;
+  }
   return anchor;
 }
 
@@ -225,14 +270,15 @@ function pathTo(label: DOMRect, x: number, y: number): string {
 /** Keeps the lines attached to the parts whenever the picture is drawn. */
 function Lines({
   bike,
+  kind,
   highlight,
   lines,
   labels,
-}: { bike: Object3D; highlight: readonly Part[] } & Overlay) {
+}: { bike: Object3D; kind: Kind; highlight: readonly Part[] } & Overlay) {
   const invalidate = useThree((state) => state.invalidate);
   const anchors = useMemo(
-    () => highlight.map((part) => anchorOf(bike, part)),
-    [bike, highlight],
+    () => highlight.map((part) => anchorOf(bike, part, kind, viewFrom(highlight, kind))),
+    [bike, kind, highlight],
   );
 
   // The label can move without the picture changing, for example with the language.
@@ -270,15 +316,16 @@ function Lines({
 
 /** Without WebGL, or if the model fails to load, the text below the picture still works. */
 class PictureBoundary extends Component<
-  { children: ReactNode; message: string },
-  { failed: boolean }
+  { children: ReactNode; message: string; model: string },
+  { failed: string | null }
 > {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
+  state = { failed: null };
+  componentDidCatch() {
+    this.setState({ failed: this.props.model });
   }
   render() {
-    if (this.state.failed) {
+    // Choosing another vehicle tries again.
+    if (this.state.failed === this.props.model) {
       return <p className="p-6 text-center">{this.props.message}</p>;
     }
     return this.props.children;
@@ -286,20 +333,22 @@ class PictureBoundary extends Component<
 }
 
 /**
- * The 3D bike. `highlight` lists the affected parts; pass a stable array, not a new one per render.
- * `sideLabel` is an element beside the bike that names the part on wide screens. Without it, the
- * name is always below the bike.
+ * The 3D vehicle. `highlight` lists the affected parts; pass a stable array, not a new one per render.
+ * `sideLabel` is an element beside the picture that names the part on wide screens. Without it, the
+ * name is always below the picture.
  */
 export function BikeViewer({
+  vehicle,
   highlight,
   lang,
   sideLabel,
 }: {
+  vehicle: Vehicle;
   highlight: readonly Part[];
   lang: Lang;
   sideLabel?: RefObject<HTMLElement | null>;
 }) {
-  const t = MESSAGES[lang];
+  const t = messagesFor(lang, vehicle.kind);
   const lines = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLSpanElement>(null);
   const labels = useMemo(() => (sideLabel ? [sideLabel, caption] : [caption]), [sideLabel]);
@@ -307,23 +356,24 @@ export function BikeViewer({
     <figure className="relative flex w-full flex-col gap-2 lg:h-full">
       <div
         role="img"
-        aria-label={t.bikePicture}
+        aria-label={t.picture}
         className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-120 lg:flex-1"
       >
-        <PictureBoundary message={t.noPicture}>
+        <PictureBoundary message={t.noPicture} model={vehicle.model}>
           {/* "demand": draw only when something changes, not 60 times a second. */}
           <Canvas
             frameloop="demand"
             className="!absolute inset-0"
-            camera={{ position: WHOLE_BIKE.toArray(), fov: 32 }}
+            camera={{ position: WHOLE.toArray(), fov: 32 }}
             dpr={[1, 2]}
           >
-            <Suspense fallback={null}>
-              <Scene highlight={highlight} lines={lines} labels={labels} />
+            {/* The key starts each vehicle with its own camera and shadow. */}
+            <Suspense key={vehicle.id} fallback={null}>
+              <Scene vehicle={vehicle} highlight={highlight} lines={lines} labels={labels} />
               <ContactShadows
                 frames={1}
                 position={[0, 0, 0]}
-                scale={4}
+                scale={vehicle.kind === "car" ? 8 : 4}
                 far={1}
                 blur={2.2}
                 opacity={0.45}
@@ -345,7 +395,7 @@ export function BikeViewer({
         className={`min-h-8 pb-5 text-center font-display text-2xl font-semibold text-alert ${sideLabel ? "lg:hidden" : ""}`}
       >
         {highlight.length > 0 && (
-          <span ref={caption}>{`${t.affected}: ${describeParts(highlight, lang)}`}</span>
+          <span ref={caption}>{`${t.affected}: ${describeParts(highlight, lang, vehicle.kind)}`}</span>
         )}
       </figcaption>
       <svg

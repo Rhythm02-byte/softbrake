@@ -2,11 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
-import { sendReport } from "@/lib/client-api";
-import { MESSAGES, type Lang } from "@/lib/messages";
+import { saveVehicle, sendReport } from "@/lib/client-api";
+import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
+import { findRealBike } from "@/lib/real-bikes";
 import type { TriageReply } from "@/lib/triage-reply";
+import { matchVehicle } from "@/lib/vehicle-match";
+import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
+import type { SpokenVehicle } from "@/lib/voice-call";
 
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
 const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
@@ -34,7 +39,10 @@ export function RiderScreen() {
   const browserLang = useBrowserLang();
   const [chosenLang, setChosenLang] = useState<Lang | null>(null);
   const lang = chosenLang ?? browserLang;
-  const t = MESSAGES[lang];
+  const [vehicle, setVehicle] = useState<Vehicle>(DEFAULT_VEHICLE);
+  const [picked, setPicked] = useState(false);
+  const [spoken, setSpoken] = useState<SpokenVehicle | null>(null);
+  const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
   const [state, setState] = useState<State>({ step: "typing" });
@@ -53,7 +61,14 @@ export function RiderScreen() {
     if (sending || !text.trim()) return;
     setState({ step: "sending" });
     try {
-      show(await sendReport(text));
+      const reply = await sendReport(text);
+      show(reply);
+      // Only a real choice is saved: the picture the page starts with says nothing about the rider.
+      if (picked) {
+        saveVehicle(reply.ticket_id, vehicle.name.en).catch((error) =>
+          console.error("Vehicle not saved:", error),
+        );
+      }
     } catch (error) {
       console.error(error);
       setState({ step: "failed" }); // the text stays in the box for another try
@@ -66,8 +81,24 @@ export function RiderScreen() {
     setHighlight(NO_PARTS);
   }
 
+  function onPick(choice: Vehicle) {
+    setVehicle(choice);
+    setPicked(true);
+    setSpoken(null);
+  }
+
+  // The picture changes only for a name we know. Any other name is shown and saved as it is.
+  function onVehicleNamed(named: SpokenVehicle) {
+    const bike = findRealBike(named.name);
+    setSpoken(bike ? { ...named, name: bike.name } : named);
+    setVehicle((current) => matchVehicle(named.name, current));
+  }
+
   function onCallChange(active: boolean) {
-    if (active) startAgain();
+    if (active) {
+      startAgain();
+      setSpoken(null);
+    }
     setInCall(active);
   }
 
@@ -105,7 +136,20 @@ export function RiderScreen() {
         ))}
       </div>
 
-      <BikeViewer highlight={highlight} lang={lang} sideLabel={sideLabel} />
+      <div className="relative">
+        {/* Only before a report: during a call the rider must not need the screen. */}
+        {!inCall && (state.step === "typing" || state.step === "failed") && (
+          <div className="absolute inset-x-0 top-0 z-20">
+            <VehiclePicker vehicle={vehicle} lang={lang} onChange={onPick} />
+          </div>
+        )}
+        {spoken && (inCall || state.step === "done") && (
+          <p aria-live="polite" className="absolute inset-x-0 top-0 z-20 text-body font-semibold break-words">
+            {[spoken.name, spoken.year].filter(Boolean).join(", ")}
+          </p>
+        )}
+        <BikeViewer vehicle={vehicle} highlight={highlight} lang={lang} sideLabel={sideLabel} />
+      </div>
 
       <div className="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
         {state.step === "typing" && !inCall && (
@@ -139,6 +183,7 @@ export function RiderScreen() {
           onActiveChange={onCallChange}
           onReply={show}
           onHighlight={setHighlight}
+          onVehicle={onVehicleNamed}
           onFailed={onCallFailed}
         />
 
@@ -180,7 +225,7 @@ export function RiderScreen() {
               ref={sideLabel}
               className="w-fit font-display text-[1.75rem] leading-tight font-semibold text-alert"
             >
-              {`${t.affected}: ${describeParts(highlight, lang)}`}
+              {`${t.affected}: ${describeParts(highlight, lang, vehicle.kind)}`}
             </p>
           )}
         </div>
