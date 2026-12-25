@@ -1,0 +1,27 @@
+{
+  "labels": {
+    "tyre_front": "Front tyre",
+    "tyre_rear": "Rear tyre",
+    "brake_front": "Front brake",
+    "brake_rear": "Rear brake",
+    "sensor_unit": "Crash sensor",
+    "telematics_unit": "Connection unit",
+    "dashboard": "Dashboard",
+    "phone_mount": "Phone"
+  },
+  "bySafetyTerm": {
+    "tyres": ["tyre_front", "tyre_rear"],
+    "brakes": ["brake_front", "brake_rear"],
+    "crash or fall detection": ["sensor_unit"],
+    "emergency call": ["dashboard"],
+    "accident": ["dashboard"]
+  },
+  "byCategory": {
+    "connectivity": ["telematics_unit"],
+    "navigation": ["dashboard"],
+    "app_bug": ["phone_mount"],
+    "safety": [],
+    "account": [],
+    "feedback": []
+  }
+}

@@ -81,16 +81,18 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Fill in the Commands section of `CLAUDE.md`
 
 ### Phase 2: the 3D bike (half a day, Blender via MCP)
-- [ ] Model a stylised motorcycle in `blender/bike.blend` with every part from the part map as a named object
-- [ ] Simple materials; check the polygon count stays web-friendly
-- [ ] Export `public/models/bike.glb`
-- [ ] `BikeViewer` component: orbit view, `highlight(parts)` with a glow or colour pulse, accessible fallback text
-- [ ] Test: every name in the part map exists in the `.glb`
+- [x] Model a stylised motorcycle in `blender/bike.blend` with every part from the part map as a named object
+- [x] Simple materials; check the polygon count stays web-friendly
+- [x] Export `public/models/bike.glb`
+- [x] `BikeViewer` component: orbit view, `highlight(parts)` with a glow or colour pulse, accessible fallback text
+- [x] Test: every name in the part map exists in the `.glb`
+- [x] Camera turns to the affected part by itself, so the rider never has to touch the screen
+- Result (2026-12-25): 22 objects, about 32,000 triangles, 891 KB. Rebuild with `blender/build_bike.py`; preview every highlight at `/bike`.
 
 ### Phase 3: rider screen with typed input (half a day)
 - [ ] `/api/triage` route: forwards to the triage service, 15 s timeout, fail-safe escalation on error
 - [x] Routing rule in TypeScript plus a test that matches `routing.py` cases (done in Phase 1 as the first test)
-- [ ] Part map in code plus tests
+- [x] Part map in code plus tests (done in Phase 2: `src/lib/parts.json`)
 - [ ] Rider screen (mobile-first): text box, status card, 3D bike, route shown in plain words
 - [ ] Tickets saved to SQLite
 
