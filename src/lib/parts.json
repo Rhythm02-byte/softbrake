@@ -1,13 +1,13 @@
 {
   "labels": {
-    "tyre_front": "Front tyre",
-    "tyre_rear": "Rear tyre",
-    "brake_front": "Front brake",
-    "brake_rear": "Rear brake",
-    "sensor_unit": "Crash sensor",
-    "telematics_unit": "Connection unit",
-    "dashboard": "Dashboard",
-    "phone_mount": "Phone"
+    "tyre_front": { "en": "Front tyre", "de": "Vorderreifen" },
+    "tyre_rear": { "en": "Rear tyre", "de": "Hinterreifen" },
+    "brake_front": { "en": "Front brake", "de": "Vorderradbremse" },
+    "brake_rear": { "en": "Rear brake", "de": "Hinterradbremse" },
+    "sensor_unit": { "en": "Crash sensor", "de": "Sturzsensor" },
+    "telematics_unit": { "en": "Connection unit", "de": "Verbindungsmodul" },
+    "dashboard": { "en": "Dashboard", "de": "Display" },
+    "phone_mount": { "en": "Phone", "de": "Handy" }
   },
   "bySafetyTerm": {
     "tyres": ["tyre_front", "tyre_rear"],
