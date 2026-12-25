@@ -112,18 +112,18 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
   }
 
   if (status === "closing") {
-    return <p className="rounded-2xl border border-current/20 p-4 text-lg">{t.sending}</p>;
+    return <p className="font-display text-headline font-semibold text-balance">{t.sending}</p>;
   }
   if (status !== "idle") {
     return (
-      <section className="flex flex-col gap-3 rounded-2xl border border-current/20 p-4">
-        <p aria-live="polite" className="text-center text-2xl font-semibold">
+      <section className="flex flex-col gap-8">
+        <p aria-live="polite" className="font-display text-status font-semibold text-balance lg:text-status-wide">
           {status === "connecting" ? t.connecting : isSpeaking ? t.speaking : t.listening}
         </p>
         <button
           type="button"
           onClick={() => finish.current?.()}
-          className="min-h-14 rounded-2xl border border-current text-lg font-medium"
+          className="button-outline"
         >
           {t.endCall}
         </button>
@@ -132,20 +132,20 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
   }
   if (hidden) return null;
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-3">
       {problem && (
-        <p role="alert" className="rounded-2xl border border-current/40 p-4 text-lg">
+        <p role="alert" className="text-body font-semibold">
           {t[problem]}
         </p>
       )}
       <button
         type="button"
         onClick={start}
-        className="min-h-20 rounded-2xl bg-teal-800 text-xl font-semibold text-white"
+        className="min-h-16 rounded-[2px] bg-accent px-5 font-display text-action font-semibold text-background transition-colors duration-150 ease-manual hover:bg-accent-deep active:bg-foreground"
       >
         {t.talk}
       </button>
-      <p className="text-sm opacity-75">{t.voiceNotice}</p>
+      <p className="text-note text-quiet">{t.voiceNotice}</p>
     </section>
   );
 }

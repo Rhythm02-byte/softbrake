@@ -1,12 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { BikeViewer } from "./BikeViewer";
 import { VoiceCall } from "./VoiceCall";
 import { sendReport } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import type { Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
+
+// The 3D code is large, so it loads after the page itself. The empty box keeps its space.
+const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
+  ssr: false,
+  loading: () => <div className="mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120" />,
+});
 
 type State =
   | { step: "typing" | "sending" | "failed" }
@@ -76,85 +82,98 @@ export function RiderScreen() {
     state.step === "failed" || (state.step === "done" && state.reply.route === "escalate");
 
   return (
-    <main lang={lang} className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-4">
-      <div className="flex items-center gap-1">
-        <p className="mr-auto text-sm font-semibold">{t.emergency}</p>
+    <main
+      lang={lang}
+      className="mx-auto grid w-full max-w-[1360px] flex-1 content-start gap-x-6 px-5 pb-5 lg:grid-cols-[minmax(0,2fr)_minmax(22rem,1fr)] lg:grid-rows-[auto_1fr] lg:content-stretch lg:px-12 lg:pb-8"
+    >
+      <div className="flex items-center gap-1 py-2 lg:col-span-2 lg:py-5">
+        <p className="mr-auto text-note font-semibold">{t.emergency}</p>
         {(["de", "en"] as const).map((code) => (
           <button
             key={code}
             type="button"
             lang={code}
+            aria-label={code === "de" ? "Deutsch (DE)" : "English (EN)"}
             aria-pressed={lang === code}
             onClick={() => setChosenLang(code)}
-            className="min-h-11 rounded-full px-4 aria-pressed:bg-foreground aria-pressed:text-background"
+            className="min-h-11 min-w-11 px-2 text-note text-quiet underline-offset-8 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
           >
-            {code === "de" ? "Deutsch" : "English"}
+            <span className="sm:hidden">{code.toUpperCase()}</span>
+            <span className="hidden sm:inline">{code === "de" ? "Deutsch" : "English"}</span>
           </button>
         ))}
       </div>
 
       <BikeViewer highlight={highlight} lang={lang} />
 
-      {state.step === "typing" && !inCall && (
-        <div>
-          <h1 className="text-2xl font-semibold">{t.title}</h1>
-          <p>{t.intro}</p>
-        </div>
-      )}
-
-      <div aria-live="assertive">
-        {sending && <p className="rounded-2xl border border-current/20 p-4 text-lg">{t.sending}</p>}
-        {card && (
-          <div
-            className={`rounded-2xl p-4 ${urgent ? "bg-red-700 text-white" : "bg-teal-800 text-white"}`}
-          >
-            <h2 className="text-2xl font-semibold">{card.title}</h2>
-            <p className="mt-1 text-lg">{card.body}</p>
+      <div className="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
+        {state.step === "typing" && !inCall && (
+          <div className="flex flex-col gap-3 pb-5">
+            <h1 className="font-display text-headline font-semibold text-balance lg:text-headline-wide">
+              {t.title}
+            </h1>
+            <p className="text-body">{t.intro}</p>
           </div>
         )}
-      </div>
 
-      <VoiceCall
-        lang={lang}
-        hidden={state.step === "done" || sending}
-        onActiveChange={onCallChange}
-        onReply={show}
-        onHighlight={setHighlight}
-        onFailed={onCallFailed}
-      />
+        <div aria-live="assertive" className="empty:-mb-5">
+          {sending && (
+            <p className="font-display text-headline font-semibold text-balance">{t.sending}</p>
+          )}
+          {card && (
+            <div className="flex flex-col gap-4">
+              <h1
+                className={`font-display text-status font-semibold text-balance lg:text-status-wide ${urgent ? "text-alert" : "text-accent"}`}
+              >
+                {card.title}
+              </h1>
+              <p className="text-body">{card.body}</p>
+            </div>
+          )}
+        </div>
 
-      {inCall ? null : state.step === "done" ? (
-        <button
-          type="button"
-          onClick={startAgain}
-          className="min-h-14 rounded-2xl border border-current text-lg font-medium"
-        >
-          {t.another}
-        </button>
-      ) : (
-        <form onSubmit={send} className="flex flex-col gap-3">
-          <p className="text-lg font-medium">{t.orType}</p>
-          <textarea
-            aria-label={t.inputLabel}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            readOnly={sending}
-            maxLength={4000}
-            rows={2}
-            placeholder={t.placeholder}
-            className="rounded-2xl border border-current/40 p-4 text-lg"
-          />
+        <VoiceCall
+          lang={lang}
+          hidden={state.step === "done" || sending}
+          onActiveChange={onCallChange}
+          onReply={show}
+          onHighlight={setHighlight}
+          onFailed={onCallFailed}
+        />
+
+        {inCall ? null : state.step === "done" ? (
           <button
-            type="submit"
-            disabled={sending || !text.trim()}
-            className="min-h-14 rounded-2xl bg-foreground text-lg font-medium text-background disabled:opacity-40"
+            type="button"
+            onClick={startAgain}
+            className="button-outline"
           >
-            {t.send}
+            {t.another}
           </button>
-        </form>
-      )}
+        ) : (
+          <form onSubmit={send} className="flex flex-col gap-3 pt-3">
+            {!sending && <p className="text-body font-semibold">{t.orType}</p>}
+            <textarea
+              aria-label={t.inputLabel}
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              readOnly={sending}
+              maxLength={4000}
+              rows={2}
+              placeholder={t.placeholder}
+              className="rounded-[2px] border border-control p-4 text-body"
+            />
+            <button
+              type="submit"
+              disabled={sending || !text.trim()}
+              className="button-outline"
+            >
+              {t.send}
+            </button>
+          </form>
+        )}
 
-      <footer className="mt-auto pt-2 text-sm opacity-75">{t.demo}</footer>
+        <footer className="mt-auto pt-3 text-note text-quiet">{t.demo}</footer>
+      </div>
     </main>
   );
 }

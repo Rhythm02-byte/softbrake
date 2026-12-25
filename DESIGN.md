@@ -113,7 +113,7 @@ Sources: `blender/build_bike.py`. Change the script, not only the `.blend` file.
 | Listening / speaking | Level indicator and a word for the state |
 | Checking | "One moment, I'm checking that…" |
 | Escalated | Red status, red line to the part, what to do now |
-| With support / feedback | Teal status, no red |
+| With support / feedback | Teal status. Red only on the affected part and its label |
 | Failed | Red status, the rider's text is kept, how to try again |
 | Microphone blocked | What happened, and the typed form |
 

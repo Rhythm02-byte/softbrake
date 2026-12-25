@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import data from "./parts.json";
-import { PARTS, partsFor } from "./parts";
+import { describeParts, PARTS, partsFor } from "./parts";
 import { CATEGORIES } from "./routing";
 
 type Gltf = {
@@ -60,5 +60,16 @@ describe("partsFor", () => {
 
   it("ignores a safety term it does not know and falls back to the category", () => {
     expect(partsFor("navigation", ["something new"])).toEqual(["dashboard"]);
+  });
+});
+
+describe("describeParts", () => {
+  it("names a pair once, because triage can't tell front from rear", () => {
+    expect(describeParts(partsFor("safety", ["brakes"]), "en")).toBe("Brakes");
+    expect(describeParts(partsFor("safety", ["accident", "tyres"]), "de")).toBe("Display, Reifen");
+  });
+
+  it("names a single part exactly", () => {
+    expect(describeParts(["brake_front"], "en")).toBe("Front brake");
   });
 });
