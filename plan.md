@@ -90,11 +90,14 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - Result (2026-12-25): 22 objects, about 32,000 triangles, 891 KB. Rebuild with `blender/build_bike.py`; preview every highlight at `/bike`.
 
 ### Phase 3: rider screen with typed input (half a day)
-- [ ] `/api/triage` route: forwards to the triage service, 15 s timeout, fail-safe escalation on error
+- [x] `/api/triage` route: forwards to the triage service, 15 s timeout, fail-safe escalation on error
 - [x] Routing rule in TypeScript plus a test that matches `routing.py` cases (done in Phase 1 as the first test)
 - [x] Part map in code plus tests (done in Phase 2: `src/lib/parts.json`)
-- [ ] Rider screen (mobile-first): text box, status card, 3D bike, route shown in plain words
-- [ ] Tickets saved to SQLite
+- [x] Rider screen (mobile-first): text box, status card, 3D bike, route shown in plain words
+- [x] Tickets saved to SQLite
+- [x] Rider screen in German and English, following the browser's language
+- [x] If a ticket can't be saved or sent, the rider is told so and keeps their text
+- Result (2026-12-25, Llama 3.1 8B): all 10 safety and high-urgency tickets from the labelled set escalated, 9 of them in 2.4 to 3.4 s. The first took 11.1 s because the model was still loading, which misses the 10 s target: warm the model up before a demo. Full evaluation is Phase 6.
 
 ### Phase 4: voice agent (one day)
 - [ ] Create the agent in the ElevenLabs dashboard (needs your account): voice, German and English, prompt from `agent/prompt.md`
@@ -129,6 +132,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ## 8. Risks and limits
 
+- **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
 - **ElevenLabs costs:** free-tier limits apply. Keep test calls short; use typed mode for most development.
 - **Local model speed:** median 2.5 s per ticket on the triage service. The agent should say a short holding line ("one moment, I'm checking that") while waiting.

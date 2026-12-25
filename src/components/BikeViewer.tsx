@@ -4,6 +4,7 @@ import { CameraControls, Environment, Lightformer, useGLTF } from "@react-three/
 import { Canvas } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Color, Mesh, MeshStandardMaterial, type Object3D } from "three";
+import { MESSAGES, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
 
 type View = { position: [number, number, number]; target: [number, number, number] };
@@ -96,29 +97,33 @@ function Camera({ highlight }: { highlight: readonly Part[] }) {
 }
 
 /** Without WebGL, or if the model fails to load, the text below the picture still works. */
-class PictureBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class PictureBoundary extends Component<
+  { children: ReactNode; message: string },
+  { failed: boolean }
+> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   render() {
     if (this.state.failed) {
-      return <p className="p-6 text-center">The 3D picture can&apos;t be shown on this device.</p>;
+      return <p className="p-6 text-center">{this.props.message}</p>;
     }
     return this.props.children;
   }
 }
 
 /** The 3D bike. `highlight` lists the affected parts; pass a stable array, not a new one per render. */
-export function BikeViewer({ highlight }: { highlight: readonly Part[] }) {
+export function BikeViewer({ highlight, lang }: { highlight: readonly Part[]; lang: Lang }) {
+  const t = MESSAGES[lang];
   return (
     <figure className="flex w-full flex-col gap-2">
       <div
         role="img"
-        aria-label="3D model of the motorcycle"
-        className="flex h-80 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#dfe5e6] text-neutral-900"
+        aria-label={t.bikePicture}
+        className="flex h-60 w-full sm:h-80 items-center justify-center overflow-hidden rounded-2xl bg-[#dfe5e6] text-neutral-900"
       >
-        <PictureBoundary>
+        <PictureBoundary message={t.noPicture}>
           <Canvas camera={{ position: WHOLE_BIKE.position, fov: 32 }} dpr={[1, 2]}>
             <Suspense fallback={null}>
               <Bike highlight={highlight} />
@@ -134,8 +139,8 @@ export function BikeViewer({ highlight }: { highlight: readonly Part[] }) {
           </Canvas>
         </PictureBoundary>
       </div>
-      <figcaption aria-live="polite" className="text-center text-lg font-medium">
-        {highlight.length > 0 ? `Affected: ${describeParts(highlight)}` : "No part highlighted"}
+      <figcaption aria-live="polite" className="min-h-7 text-center text-lg font-medium">
+        {highlight.length > 0 && `${t.affected}: ${describeParts(highlight, lang)}`}
       </figcaption>
     </figure>
   );

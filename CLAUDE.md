@@ -37,6 +37,13 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - **Rider safety.** The app must never require screen interaction after the conversation starts. The README says it is meant for use when stopped or through a helmet intercom, not for looking at while riding.
 - **Measure, then claim.** Numbers in the README come from a script or a written test log in the repo.
 
+## Where things are
+
+- `src/lib/triage.ts`: calls the triage service and holds the fail-safe. `src/app/api/triage/route.ts` saves the ticket and replies.
+- `src/lib/tickets.ts`: SQLite store (`data/tickets.db`, git-ignored; override with `TICKETS_DB`).
+- `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
+- `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
+
 ## Working with Blender
 
 - Blender must be running with the MCP add-on server started (`localhost:9876`). Check with `lsof -nP -iTCP:9876 -sTCP:LISTEN`.
