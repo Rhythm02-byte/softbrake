@@ -47,6 +47,9 @@ BIKES = {
     "moped": dict(source="moped", paint=(0.97, 0.71, 0.56), hue=0.05, disc=(0.105, 0.05),
                   screen=(0.27, 0, 1.08), phone=(0.17, -0.16, 1.1), sensor=(-0.3, 0, 0.66),
                   antenna=(-0.8, 0, 0.72)),
+    "scooter": dict(source="scooter", paint=(0.56, 0.83, 0.71), hue=0.06, disc=(0.085, 0.06),
+                    screen=(0.02, 0, 1.19), phone=(0.05, -0.2, 1.17), sensor=(0.05, 0, 0.42),
+                    antenna=(-0.62, 0, 0.86)),
 }
 
 

@@ -115,7 +115,8 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
 - [x] The assistant is called Mika and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
-- [ ] Models for the types adventure and sport; naked can use the roadster
+- [x] Models for the types adventure and naked
+- [ ] Model for the type sport
 - [x] When the rider names a bike, the name appears over the picture. The picture switches to the closest of our eight models, for motorcycles and cars (`src/lib/vehicle-match.ts`); an unknown name changes nothing
 - [ ] One more real call that asks for a person. Listen for the goodbye too.
 
@@ -137,6 +138,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ### Phase 6b: motorcycles and cars (2026-12-25)
 - [x] Seven more vehicles with the same part names (`blender/build_vehicles.py`, sources in `blender/vehicles.md`)
+- [x] Twenty more types that are common in Germany (`blender/build_fleet.py`, list in `blender/vehicles.md`)
 - [x] Switch between motorcycle and car, with car texts, labels and camera angles
 - [ ] Save the chosen vehicle on the ticket and tell the voice agent (branch `voice-name-bike`)
 - [ ] Safety words for cars in `llm-ticket-triage`: the list was written for motorcycles, so words such as airbag, seat belt or steering are not in it
