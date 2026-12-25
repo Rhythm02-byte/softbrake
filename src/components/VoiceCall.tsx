@@ -1,0 +1,152 @@
+"use client";
+
+import {
+  ConversationProvider,
+  useConversationControls,
+  useConversationMode,
+} from "@elevenlabs/react";
+import { useEffect, useRef, useState } from "react";
+import { escalateTicket, sendReport, voiceToken } from "@/lib/client-api";
+import { MESSAGES, type Lang } from "@/lib/messages";
+import { createCall, type CallHandlers } from "@/lib/voice-call";
+
+// "closing": the call is over, but a report may still be on its way.
+type Status = "idle" | "connecting" | "talking" | "closing";
+type Problem = "micBlocked" | "voiceOff" | null;
+
+const CONNECT_TIMEOUT_MS = 15_000;
+
+type Props = Pick<CallHandlers, "onReply" | "onHighlight" | "onFailed"> & {
+  lang: Lang;
+  /** Hide the start button, for example while a result is on screen. */
+  hidden: boolean;
+  onActiveChange: (active: boolean) => void;
+};
+
+export function VoiceCall(props: Props) {
+  return (
+    <ConversationProvider>
+      <CallControls {...props} />
+    </ConversationProvider>
+  );
+}
+
+async function microphoneAllowed(): Promise<boolean> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((track) => track.stop());
+    return true;
+  } catch {
+    return false; // refused, no microphone, or the page is not on https or localhost
+  }
+}
+
+function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFailed }: Props) {
+  const t = MESSAGES[lang];
+  const { startSession, endSession } = useConversationControls();
+  const { isSpeaking } = useConversationMode();
+  const [status, setStatus] = useState<Status>("idle");
+  const [problem, setProblem] = useState<Problem>(null);
+  // Ends the current call. Set while a call is starting or running.
+  const finish = useRef<((problem?: Problem) => void) | null>(null);
+
+  useEffect(() => () => finish.current?.(), []);
+
+  async function start() {
+    if (finish.current) return;
+    const call = createCall({
+      send: sendReport,
+      escalate: escalateTicket,
+      onReply,
+      onHighlight,
+      onFailed,
+    });
+    let over = false;
+    let timer = 0;
+
+    async function end(why: Problem = null) {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      endSession();
+      setStatus("closing");
+      await call.end();
+      finish.current = null;
+      setStatus("idle");
+      setProblem(why);
+      onActiveChange(false);
+    }
+
+    finish.current = end;
+    setProblem(null);
+    setStatus("connecting");
+    onActiveChange(true);
+
+    // The permission question can stay open for a while, so it does not count as connecting.
+    if (!(await microphoneAllowed())) return end("micBlocked");
+    if (over) return;
+    timer = window.setTimeout(() => end("voiceOff"), CONNECT_TIMEOUT_MS);
+
+    try {
+      const { token } = await voiceToken();
+      if (over) return;
+      startSession({
+        conversationToken: token,
+        connectionType: "webrtc",
+        overrides: { agent: { language: lang } },
+        clientTools: call.tools,
+        onConnect: () => {
+          clearTimeout(timer);
+          if (over) endSession();
+          else setStatus("talking");
+        },
+        onMessage: ({ role, message }) => {
+          if (role === "user") call.hear(message);
+        },
+        onDisconnect: ({ reason }) => end(reason === "error" ? "voiceOff" : null),
+        onError: (message) => console.error("Voice call:", message),
+      });
+    } catch (error) {
+      console.error(error);
+      end("voiceOff");
+    }
+  }
+
+  if (status === "closing") {
+    return <p className="rounded-2xl border border-current/20 p-4 text-lg">{t.sending}</p>;
+  }
+  if (status !== "idle") {
+    return (
+      <section className="flex flex-col gap-3 rounded-2xl border border-current/20 p-4">
+        <p aria-live="polite" className="text-center text-2xl font-semibold">
+          {status === "connecting" ? t.connecting : isSpeaking ? t.speaking : t.listening}
+        </p>
+        <button
+          type="button"
+          onClick={() => finish.current?.()}
+          className="min-h-14 rounded-2xl border border-current text-lg font-medium"
+        >
+          {t.endCall}
+        </button>
+      </section>
+    );
+  }
+  if (hidden) return null;
+  return (
+    <section className="flex flex-col gap-2">
+      {problem && (
+        <p role="alert" className="rounded-2xl border border-current/40 p-4 text-lg">
+          {t[problem]}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={start}
+        className="min-h-20 rounded-2xl bg-teal-800 text-xl font-semibold text-white"
+      >
+        {t.talk}
+      </button>
+      <p className="text-sm opacity-75">{t.voiceNotice}</p>
+    </section>
+  );
+}

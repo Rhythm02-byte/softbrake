@@ -32,15 +32,15 @@ Started 2026-11-11. Estimated effort: 3 to 4 working days across the phases belo
 
 ## 3. Agent tools (client tools)
 
-Names and parameters must match the ElevenLabs dashboard exactly. All three are **blocking**.
+They are defined in `agent/config.mjs` and must match `src/lib/voice-call.ts`. All three are **blocking**.
 
 | Tool | Parameters | What the app does | Returns to the agent |
 |---|---|---|---|
 | `triage_issue` | `description` (string) | `POST /api/triage`, creates a ticket | `category`, `urgency`, `safety_terms`, `route`, `summary`, `ticket_id` |
 | `show_part` | `part` (one of the part names below) | Highlights the part on the 3D bike | `ok` |
-| `escalate_to_human` | `ticket_id`, `reason` | Marks the ticket escalated, shows "connecting you to a person" | `ok`, position in queue |
+| `escalate_to_human` | `ticket_id`, `reason` | Marks the ticket escalated, shows "connecting you to a person" | `ok` (queue position comes with the dashboard, Phase 5) |
 
-The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with the code, and is pasted into the ElevenLabs dashboard.
+The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with the code, and is sent to ElevenLabs by `npm run agent:setup`.
 
 ## 4. Part map (3D highlights)
 
@@ -100,12 +100,15 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - Result (2026-12-25, Llama 3.1 8B): all 10 safety and high-urgency tickets from the labelled set escalated, 9 of them in 2.4 to 3.4 s. The first took 11.1 s because the model was still loading, which misses the 10 s target: warm the model up before a demo. Full evaluation is Phase 6.
 
 ### Phase 4: voice agent (one day)
-- [ ] Create the agent in the ElevenLabs dashboard (needs your account): voice, German and English, prompt from `agent/prompt.md`
-- [ ] Define the three client tools as blocking, with the same names and parameters as section 3
-- [ ] `ConversationProvider` and `useConversation` in the rider screen; register the client tools
-- [ ] Microphone notice and consent before `startSession`
-- [ ] Typed fallback through the same agent (`sendUserMessage` or text-only mode)
-- [ ] Before sharing the app: switch to a signed URL or conversation token from a server route; check whether EU data residency is available on your plan
+- [x] Agent setup as code: `agent/prompt.md` and `agent/config.mjs`, sent to ElevenLabs by `npm run agent:setup`. Checked against ElevenLabs' published API schema on 2026-12-25.
+- [x] The three client tools, blocking, with a test that the agent's tools match the app's (`src/lib/voice-call.ts`)
+- [x] Voice call in the rider screen, with the notice above the button, so one tap starts the call
+- [x] Conversation token from a server route from the start (`/api/voice/session`), so the agent is never public
+- [x] If a call ends before the agent filed a report, the app files the rider's words itself
+- [x] Typed fallback: the text box from Phase 3. It skips the agent, so it works without ElevenLabs and uses no minutes.
+- [x] EU data residency: Enterprise plans only, so not available here
+- [ ] Create the ElevenLabs account and API key, add the key to `.env.local`, run `npm run agent:setup`
+- [ ] First real calls: one German, one English, one that asks for a person. Not done yet, so the voice part is untested end to end.
 
 ### Phase 5: support dashboard (half a day)
 - [ ] `/dashboard`: live ticket list, escalated tickets first, then by urgency
@@ -126,7 +129,6 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ## 7. Decisions still open
 
 - **Brand name** for the fictional motorcycle and app.
-- **Agent language handling:** one agent detecting German or English, or one agent per language.
 - **Higgsfield (images and video):** possible for concept art of the bike before Phase 2 and for a short intro clip in the demo video. It does not replace ElevenLabs (live voice) or Blender (named, highlightable parts). Needs an account and credits: Free includes no monthly credits, Starter is $19/month for 270 (checked 2026-12-25). Label its output as AI-generated and never present it as footage of the app.
 - **Real phone calls** (for example via Twilio) are out of scope for now; possible later extension.
 
@@ -134,7 +136,8 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 - **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
-- **ElevenLabs costs:** free-tier limits apply. Keep test calls short; use typed mode for most development.
+- **ElevenLabs costs:** the free plan has 15 call minutes a month; the language model is billed separately from the same credits (checked 2026-12-25). Calls are capped at 3 minutes, 20 a day, one at a time. Use typed mode for most development.
+- **Closing the page during a call:** a report the agent has not filed yet is lost. Hanging up or losing the connection is covered.
 - **Local model speed:** median 2.5 s per ticket on the triage service. The agent should say a short holding line ("one moment, I'm checking that") while waiting.
 - **Keyword safety net:** misses misspellings and unknown phrasings (documented in `llm-ticket-triage`). The manual voice log should include at least one unusual phrasing.
 - **Not for use while riding:** the app is for use when stopped or through a helmet intercom.

@@ -1,0 +1,156 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { agent, tools as agentTools } from "../../agent/config.mjs";
+import { MESSAGES } from "./messages";
+import type { TriageReply } from "./triage-reply";
+import { createCall } from "./voice-call";
+
+const reply = (over: Partial<TriageReply> = {}): TriageReply => ({
+  ticket_id: "t1",
+  route: "support_queue",
+  parts: ["phone_mount"],
+  category: "app_bug",
+  urgency: "low",
+  safety_terms: [],
+  summary: "s",
+  ...over,
+});
+
+function setup() {
+  const app = {
+    send: vi.fn(async () => reply()),
+    escalate: vi.fn(async () => ({ ok: true })),
+    onReply: vi.fn(),
+    onHighlight: vi.fn(),
+    onFailed: vi.fn(),
+  };
+  return { app, call: createCall(app) };
+}
+
+beforeEach(() => void vi.spyOn(console, "error").mockImplementation(() => {}));
+
+describe("the agent's setup", () => {
+  it("has the same tools as the app, and waits for their answers", () => {
+    expect(agentTools.map((tool) => tool.name).sort()).toEqual(
+      Object.keys(setup().call.tools).sort(),
+    );
+    expect(agentTools.every((tool) => tool.expects_response)).toBe(true);
+  });
+
+  it("speaks both languages and needs a token from our server", () => {
+    const { conversation_config, platform_settings } = agent([]);
+    const languages = [
+      conversation_config.agent.language,
+      ...Object.keys(conversation_config.language_presets),
+    ];
+    expect(languages.sort()).toEqual(Object.keys(MESSAGES).sort());
+    expect(platform_settings.auth.enable_auth).toBe(true);
+  });
+});
+
+describe("triage_issue", () => {
+  it("files the report, shows it and tells the agent what to say", async () => {
+    const { app, call } = setup();
+    const result = JSON.parse(await call.tools.triage_issue({ description: "app freezes" }));
+    expect(app.send).toHaveBeenCalledWith("app freezes");
+    expect(app.onReply).toHaveBeenCalledWith(reply());
+    expect(result).toMatchObject({ ticket_id: "t1", route: "support_queue" });
+    expect(result.instructions).toContain("support team");
+  });
+
+  it("uses what the rider said if the agent sends no description", async () => {
+    const { app, call } = setup();
+    call.hear("the brake is soft");
+    await call.tools.triage_issue({});
+    expect(app.send).toHaveBeenCalledWith("the brake is soft");
+  });
+
+  it("never lets the agent claim success when the report was not saved", async () => {
+    const { app, call } = setup();
+    app.send.mockRejectedValue(new Error("down"));
+    call.hear("the brake is soft");
+    const result = JSON.parse(await call.tools.triage_issue({ description: "brake" }));
+    expect(result.error).toContain("did NOT go through");
+    expect(app.onFailed).toHaveBeenCalledWith("the brake is soft");
+  });
+
+  it("keeps 'a person is taking over' on screen after a later harmless report", async () => {
+    const { app, call } = setup();
+    app.send.mockResolvedValueOnce(reply({ route: "escalate" }));
+    await call.tools.triage_issue({ description: "brakes failed" });
+    await call.tools.triage_issue({ description: "also, dark mode please" });
+    expect(app.send).toHaveBeenCalledTimes(2);
+    expect(app.onReply).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("show_part", () => {
+  it("highlights a known part and rejects anything else", () => {
+    const { app, call } = setup();
+    expect(JSON.parse(call.tools.show_part({ part: "brake_front" }))).toEqual({ ok: true });
+    expect(app.onHighlight).toHaveBeenCalledWith(["brake_front"]);
+    expect(JSON.parse(call.tools.show_part({ part: "wing" })).error).toContain("Unknown part");
+    expect(app.onHighlight).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("escalate_to_human", () => {
+  it("escalates the real ticket, even if the agent misspells its number", async () => {
+    const { app, call } = setup();
+    await call.tools.triage_issue({ description: "x" });
+    await call.tools.escalate_to_human({ ticket_id: "wrong", reason: "wants a person" });
+    expect(app.escalate).toHaveBeenCalledWith("t1");
+    expect(app.onReply).toHaveBeenLastCalledWith(reply({ route: "escalate" }));
+  });
+
+  it("files a report first if there is none yet", async () => {
+    const { app, call } = setup();
+    call.hear("give me a person");
+    await call.tools.escalate_to_human({ ticket_id: "none", reason: "asked" });
+    expect(app.send).toHaveBeenCalledWith("give me a person");
+    expect(app.escalate).toHaveBeenCalledWith("t1");
+  });
+
+  it("reports a failure as a failure", async () => {
+    const { app, call } = setup();
+    await call.tools.triage_issue({ description: "x" });
+    app.escalate.mockRejectedValue(new Error("down"));
+    const result = JSON.parse(await call.tools.escalate_to_human({ reason: "asked" }));
+    expect(result.error).toContain("did NOT go through");
+    expect(app.onFailed).toHaveBeenCalled();
+  });
+});
+
+describe("when the call ends", () => {
+  it("files the rider's words if the agent never did", async () => {
+    const { app, call } = setup();
+    call.hear("my brakes");
+    call.hear("don't work");
+    await call.end();
+    await call.end();
+    expect(app.send).toHaveBeenCalledTimes(1);
+    expect(app.send).toHaveBeenCalledWith("my brakes don't work");
+  });
+
+  it("does not file twice when a report is still on its way", async () => {
+    const { app, call } = setup();
+    call.hear("my brakes don't work");
+    const tool = call.tools.triage_issue({ description: "brakes" });
+    await call.end();
+    await tool;
+    expect(app.send).toHaveBeenCalledTimes(1);
+  });
+
+  it("files nothing if the rider said nothing", async () => {
+    const { app, call } = setup();
+    await call.end();
+    expect(app.send).not.toHaveBeenCalled();
+  });
+
+  it("hands the words back to the rider if they can't be saved", async () => {
+    const { app, call } = setup();
+    app.send.mockRejectedValue(new Error("down"));
+    call.hear("my brakes don't work");
+    await call.end();
+    expect(app.onFailed).toHaveBeenCalledWith("my brakes don't work");
+  });
+});

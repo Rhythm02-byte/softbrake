@@ -2,6 +2,8 @@
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { BikeViewer } from "./BikeViewer";
+import { VoiceCall } from "./VoiceCall";
+import { sendReport } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import type { Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
@@ -11,8 +13,6 @@ type State =
   | { step: "done"; reply: TriageReply };
 
 const NO_PARTS: Part[] = [];
-// A little longer than the server waits for triage, so its fail-safe answer gets through.
-const REQUEST_TIMEOUT_MS = 20_000;
 
 const neverChanges = () => () => {};
 
@@ -32,21 +32,21 @@ export function RiderScreen() {
 
   const [text, setText] = useState("");
   const [state, setState] = useState<State>({ step: "typing" });
+  const [highlight, setHighlight] = useState<Part[]>(NO_PARTS);
+  const [inCall, setInCall] = useState(false);
   const sending = state.step === "sending";
+
+  function show(reply: TriageReply) {
+    setState({ step: "done", reply });
+    setHighlight(reply.parts);
+  }
 
   async function send(event: FormEvent) {
     event.preventDefault();
     if (sending || !text.trim()) return;
     setState({ step: "sending" });
     try {
-      const response = await fetch("/api/triage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-      if (!response.ok) throw new Error(`/api/triage answered ${response.status}`);
-      setState({ step: "done", reply: (await response.json()) as TriageReply });
+      show(await sendReport(text));
     } catch (error) {
       console.error(error);
       setState({ step: "failed" }); // the text stays in the box for another try
@@ -56,6 +56,18 @@ export function RiderScreen() {
   function startAgain() {
     setText("");
     setState({ step: "typing" });
+    setHighlight(NO_PARTS);
+  }
+
+  function onCallChange(active: boolean) {
+    if (active) startAgain();
+    setInCall(active);
+  }
+
+  // The rider's words from the call go into the text box, ready to send again.
+  function onCallFailed(words: string) {
+    setText(words);
+    setState({ step: "failed" });
   }
 
   const card =
@@ -65,7 +77,8 @@ export function RiderScreen() {
 
   return (
     <main lang={lang} className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-4">
-      <div className="flex justify-end gap-1">
+      <div className="flex items-center gap-1">
+        <p className="mr-auto text-sm font-semibold">{t.emergency}</p>
         {(["de", "en"] as const).map((code) => (
           <button
             key={code}
@@ -80,7 +93,14 @@ export function RiderScreen() {
         ))}
       </div>
 
-      <BikeViewer highlight={state.step === "done" ? state.reply.parts : NO_PARTS} lang={lang} />
+      <BikeViewer highlight={highlight} lang={lang} />
+
+      {state.step === "typing" && !inCall && (
+        <div>
+          <h1 className="text-2xl font-semibold">{t.title}</h1>
+          <p>{t.intro}</p>
+        </div>
+      )}
 
       <div aria-live="assertive">
         {sending && <p className="rounded-2xl border border-current/20 p-4 text-lg">{t.sending}</p>}
@@ -94,7 +114,16 @@ export function RiderScreen() {
         )}
       </div>
 
-      {state.step === "done" ? (
+      <VoiceCall
+        lang={lang}
+        hidden={state.step === "done" || sending}
+        onActiveChange={onCallChange}
+        onReply={show}
+        onHighlight={setHighlight}
+        onFailed={onCallFailed}
+      />
+
+      {inCall ? null : state.step === "done" ? (
         <button
           type="button"
           onClick={startAgain}
@@ -104,17 +133,14 @@ export function RiderScreen() {
         </button>
       ) : (
         <form onSubmit={send} className="flex flex-col gap-3">
-          <div>
-            <h1 className="text-2xl font-semibold">{t.title}</h1>
-            <p>{t.intro}</p>
-          </div>
+          <p className="text-lg font-medium">{t.orType}</p>
           <textarea
             aria-label={t.inputLabel}
             value={text}
             onChange={(event) => setText(event.target.value)}
             readOnly={sending}
             maxLength={4000}
-            rows={3}
+            rows={2}
             placeholder={t.placeholder}
             className="rounded-2xl border border-current/40 p-4 text-lg"
           />
@@ -128,10 +154,7 @@ export function RiderScreen() {
         </form>
       )}
 
-      <footer className="mt-auto flex flex-col gap-1 pt-2 text-sm">
-        <p className="font-semibold">{t.emergency}</p>
-        <p className="opacity-75">{t.demo}</p>
-      </footer>
+      <footer className="mt-auto pt-2 text-sm opacity-75">{t.demo}</footer>
     </main>
   );
 }

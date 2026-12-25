@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "agent:setup": "node --env-file=.env.local scripts/setup_agent.mjs"
   },
   "dependencies": {
+    "@elevenlabs/react": "^1.26.8",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "next": "16.5.3",
