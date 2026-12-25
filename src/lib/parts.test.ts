@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import data from "./parts.json";
 import { describeParts, PARTS, partsFor } from "./parts";
 import { CATEGORIES } from "./routing";
+import { VEHICLES } from "./vehicles";
 
 type Gltf = {
   nodes: { name: string; mesh?: number }[];
@@ -17,19 +18,24 @@ function readGlb(path: string): Gltf {
   return JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
 }
 
-describe("bike.glb", () => {
-  const bike = readGlb("public/models/bike.glb");
+describe.each(VEHICLES)("$id", ({ model, kind }) => {
+  const vehicle = readGlb(`public${model}`);
 
   it.each(PARTS)("has a visible object named %s", (part) => {
-    const matches = bike.nodes.filter((node) => node.name === part);
+    const matches = vehicle.nodes.filter((node) => node.name === part);
     expect(matches).toHaveLength(1);
     expect(matches[0].mesh).toBeDefined();
   });
 
+  it.runIf(kind === "car")("has the covers the app takes off to show brakes and dashboard", () => {
+    const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
+    expect(names).toEqual(expect.arrayContaining(["rims_front", "rims_rear", "windows"]));
+  });
+
   it("stays light enough for a phone", () => {
-    const triangles = bike.meshes
+    const triangles = vehicle.meshes
       .flatMap((mesh) => mesh.primitives)
-      .reduce((sum, primitive) => sum + bike.accessors[primitive.indices].count / 3, 0);
+      .reduce((sum, primitive) => sum + vehicle.accessors[primitive.indices].count / 3, 0);
     expect(triangles).toBeLessThan(80_000);
   });
 });
@@ -71,5 +77,7 @@ describe("describeParts", () => {
 
   it("names a single part exactly", () => {
     expect(describeParts(["brake_front"], "en")).toBe("Front brake");
+    expect(describeParts(["brake_front"], "en", "car")).toBe("Front brakes");
+    expect(describeParts(["dashboard"], "de", "car")).toBe("Display");
   });
 });

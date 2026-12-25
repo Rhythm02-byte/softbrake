@@ -1,5 +1,7 @@
 // Everything the rider reads, in both languages.
 
+import type { Kind } from "./vehicles";
+
 export type Lang = "en" | "de";
 
 const en = {
@@ -21,7 +23,10 @@ const en = {
   sending: "One moment, I'm checking that…",
   another: "Report another problem",
   affected: "Affected",
-  bikePicture: "3D model of the motorcycle",
+  picture: "3D model of the motorcycle",
+  vehicle: "Your vehicle",
+  vehicleType: "Type",
+  kinds: { bike: "Motorcycle", car: "Car" },
   noPicture: "The 3D picture can't be shown on this device.",
   emergency: "Someone hurt or in danger? Call 112.",
   demo: "Demo with an invented brand. No real support team reads these reports. Stop before you type.",
@@ -65,7 +70,10 @@ export const MESSAGES: Record<Lang, typeof en> = {
     sending: "Einen Moment, ich prüfe das…",
     another: "Weiteres Problem melden",
     affected: "Betroffen",
-    bikePicture: "3D-Modell des Motorrads",
+    picture: "3D-Modell des Motorrads",
+    vehicle: "Dein Fahrzeug",
+    vehicleType: "Typ",
+    kinds: { bike: "Motorrad", car: "Auto" },
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
     demo: "Demo mit erfundener Marke. Kein echtes Support-Team liest diese Meldungen. Halte an, bevor du tippst.",
@@ -87,3 +95,28 @@ export const MESSAGES: Record<Lang, typeof en> = {
     },
   },
 };
+
+/** What reads differently for a car. Everything else is the same for both. */
+const CAR: Record<Lang, Pick<typeof en, "title" | "placeholder" | "picture" | "escalate">> = {
+  en: {
+    title: "What's wrong with your car?",
+    placeholder: "For example: the brakes feel soft",
+    picture: "3D model of the car",
+    escalate: {
+      title: en.escalate.title,
+      body: "Your report goes to the front of the line. If you're not sure the car is safe, don't drive on.",
+    },
+  },
+  de: {
+    title: "Was stimmt mit deinem Auto nicht?",
+    placeholder: "Zum Beispiel: Die Bremsen fühlen sich weich an",
+    picture: "3D-Modell des Autos",
+    escalate: {
+      title: MESSAGES.de.escalate.title,
+      body: "Deine Meldung kommt ganz nach vorn. Wenn du nicht sicher bist, ob das Auto sicher ist, fahr nicht weiter.",
+    },
+  },
+};
+
+export const messagesFor = (lang: Lang, kind: Kind): typeof en =>
+  kind === "car" ? { ...MESSAGES[lang], ...CAR[lang] } : MESSAGES[lang];
