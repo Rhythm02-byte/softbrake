@@ -71,14 +71,14 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Problem brief, success measures, user flow
 - [x] `CLAUDE.md` and `plan.md`
 - [ ] Choose the fictional brand name for the app
-- [ ] `git init`, `.gitignore`, first commit, GitHub repository
+- [x] `git init`, `.gitignore`, first commit, GitHub repository
 
 ### Phase 1: scaffold (half a day)
-- [ ] Update `llm-ticket-triage`: switch to `main` and pull (the local copy is still on the merged `safety-net` branch)
-- [ ] Create the Next.js app with TypeScript, Tailwind, ESLint
-- [ ] Add Vitest, a first passing test, and GitHub Actions CI
-- [ ] `.env.example` with `TRIAGE_URL`, `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY`
-- [ ] Fill in the Commands section of `CLAUDE.md`
+- [x] Update `llm-ticket-triage`: switch to `main` and pull
+- [x] Create the Next.js app with TypeScript, Tailwind, ESLint
+- [x] Add Vitest, a first passing test, and GitHub Actions CI
+- [x] `.env.example` with `TRIAGE_URL`, `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY`
+- [x] Fill in the Commands section of `CLAUDE.md`
 
 ### Phase 2: the 3D bike (half a day, Blender via MCP)
 - [ ] Model a stylised motorcycle in `blender/bike.blend` with every part from the part map as a named object
@@ -89,7 +89,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ### Phase 3: rider screen with typed input (half a day)
 - [ ] `/api/triage` route: forwards to the triage service, 15 s timeout, fail-safe escalation on error
-- [ ] Routing rule in TypeScript plus a test that matches `routing.py` cases
+- [x] Routing rule in TypeScript plus a test that matches `routing.py` cases (done in Phase 1 as the first test)
 - [ ] Part map in code plus tests
 - [ ] Rider screen (mobile-first): text box, status card, 3D bike, route shown in plain words
 - [ ] Tickets saved to SQLite
@@ -115,12 +115,14 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ### Phase 7: demo and README (half a day)
 - [ ] README: problem, flow, screenshots or GIF, results table, privacy note, rider-safety note, limits
 - [ ] Short demo video: one safety call, one normal call
+- [ ] Optional: Higgsfield clips for the demo video and landing visuals (see section 7)
 - [ ] Add the project to `Scheduled_Projects.md`
 
 ## 7. Decisions still open
 
 - **Brand name** for the fictional motorcycle and app.
 - **Agent language handling:** one agent detecting German or English, or one agent per language.
+- **Higgsfield (images and video):** possible for concept art of the bike before Phase 2 and for a short intro clip in the demo video. It does not replace ElevenLabs (live voice) or Blender (named, highlightable parts). Needs an account and credits: Free includes no monthly credits, Starter is $19/month for 270 (checked 2026-12-25). Label its output as AI-generated and never present it as footage of the app.
 - **Real phone calls** (for example via Twilio) are out of scope for now; possible later extension.
 
 ## 8. Risks and limits
@@ -133,6 +135,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ## Sources
 
+- Higgsfield pricing: https://higgsfield.ai/blog/higgsfield-pricing-explained and CLI: https://higgsfield.ai/cli (checked 2026-12-25)
 - ElevenLabs React SDK: https://elevenlabs.io/docs/eleven-agents/libraries/react (checked 2026-11-11)
 - ElevenLabs client tools: https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools
 - Triage service and labelled tickets: `../llm-ticket-triage`
