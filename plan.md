@@ -38,7 +38,7 @@ They are defined in `agent/config.mjs` and must match `src/lib/voice-call.ts`. A
 |---|---|---|---|
 | `triage_issue` | `description` (string) | `POST /api/triage`, creates a ticket | `category`, `urgency`, `safety_terms`, `route`, `summary`, `ticket_id` |
 | `show_part` | `part` (one of the part names below) | Highlights the part on the 3D bike | `ok` |
-| `escalate_to_human` | `ticket_id`, `reason` | Marks the ticket escalated, shows "connecting you to a person" | `ok` (queue position comes with the dashboard, Phase 5) |
+| `escalate_to_human` | `ticket_id`, `reason` | Marks the ticket escalated, shows "connecting you to a person" | `ok` |
 
 The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with the code, and is sent to ElevenLabs by `npm run agent:setup`.
 
@@ -111,9 +111,13 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [ ] First real calls: one German, one English, one that asks for a person. Not done yet, so the voice part is untested end to end.
 
 ### Phase 5: support dashboard (half a day)
-- [ ] `/dashboard`: live ticket list, escalated tickets first, then by urgency
-- [ ] Ticket detail: transcript, summary, category, urgency, safety terms, part, timestamps
-- [ ] Status changes: escalated → picked up → resolved
+- [x] `/dashboard`: live ticket list, escalated tickets first, then by urgency
+- [x] Ticket detail: transcript, summary, category, urgency, safety terms, part, timestamps
+- [x] Status changes: escalated → picked up → resolved
+- [x] Two people can't pick up the same ticket, and mistakes can be undone (put back, reopen)
+- [x] The transcript is saved during the call, after every sentence
+- [x] A clear warning when the dashboard stops updating
+- Result (2026-12-25): a new report appeared 0.8 s after it was saved. Transcripts were tested with invented lines, not with a real call.
 
 ### Phase 6: evaluation (half a day)
 - [ ] Script: send the 30 labelled tickets through `/api/triage`; record route, part and time per ticket; write `eval/results.md`
@@ -135,6 +139,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ## 8. Risks and limits
 
 - **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
+- **No login on the dashboard:** anyone who can open the app can read and change tickets, including others on the same Wi-Fi. Fine for invented test data on your own machine. Add a login before putting the app online.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
 - **ElevenLabs costs:** the free plan has 15 call minutes a month; the language model is billed separately from the same credits (checked 2026-12-25). Calls are capped at 3 minutes, 20 a day, one at a time. Use typed mode for most development.
 - **Closing the page during a call:** a report the agent has not filed yet is lost. Hanging up or losing the connection is covered.

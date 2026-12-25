@@ -6,7 +6,7 @@ import {
   useConversationMode,
 } from "@elevenlabs/react";
 import { useEffect, useRef, useState } from "react";
-import { escalateTicket, sendReport, voiceToken } from "@/lib/client-api";
+import { escalateTicket, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { createCall, type CallHandlers } from "@/lib/voice-call";
 
@@ -57,6 +57,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
     const call = createCall({
       send: sendReport,
       escalate: escalateTicket,
+      saveTranscript,
       onReply,
       onHighlight,
       onFailed,
@@ -100,9 +101,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
           if (over) endSession();
           else setStatus("talking");
         },
-        onMessage: ({ role, message }) => {
-          if (role === "user") call.hear(message);
-        },
+        onMessage: ({ role, message }) => call.hear(message, role),
         onDisconnect: ({ reason }) => end(reason === "error" ? "voiceOff" : null),
         onError: (message) => console.error("Voice call:", message),
       });
