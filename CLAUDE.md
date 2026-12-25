@@ -49,6 +49,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
 - `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
 - `src/lib/vehicles.ts`: the motorcycles and cars the picture can show, chosen in `VehiclePicker.tsx`. Sources, licences and how to add one: `blender/vehicles.md`.
+- `src/lib/vehicle-match.ts`: which of them to show for a real name the rider says, such as "VW Golf". After adding a model, point its names to it here.
 
 ## Working with Blender
 

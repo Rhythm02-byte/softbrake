@@ -7,9 +7,10 @@ import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
-import { findRealBike, PICTURE } from "@/lib/real-bikes";
+import { findRealBike } from "@/lib/real-bikes";
 import type { TriageReply } from "@/lib/triage-reply";
-import { DEFAULT_VEHICLE, vehicleById, type Vehicle } from "@/lib/vehicles";
+import { matchVehicle } from "@/lib/vehicle-match";
+import { DEFAULT_VEHICLE, type Vehicle } from "@/lib/vehicles";
 import type { SpokenVehicle } from "@/lib/voice-call";
 
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
@@ -86,11 +87,11 @@ export function RiderScreen() {
     setSpoken(null);
   }
 
-  // The picture changes only for a bike we know. Any other name is shown and saved as it is.
+  // The picture changes only for a name we know. Any other name is shown and saved as it is.
   function onVehicleNamed(named: SpokenVehicle) {
     const bike = findRealBike(named.name);
     setSpoken(bike ? { ...named, name: bike.name } : named);
-    if (bike) setVehicle(vehicleById(PICTURE[bike.type]));
+    setVehicle((current) => matchVehicle(named.name, current));
   }
 
   function onCallChange(active: boolean) {
