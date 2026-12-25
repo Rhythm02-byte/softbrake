@@ -51,11 +51,19 @@ describe("PATCH /api/tickets/[id]", () => {
 });
 
 describe("POST /api/tickets/[id]/transcript", () => {
-  it("saves the lines, and only their role and text", async () => {
+  it("saves the lines, and only their role, text and time", async () => {
     const id = newTicket();
-    const response = await transcript(id, { lines: [{ role: "user", text: "hi", extra: 1 }] });
+    const response = await transcript(id, {
+      lines: [
+        { role: "user", text: "hi", at: "2026-12-25T10:00:00.000Z", extra: 1 },
+        { role: "agent", text: "hello" },
+      ],
+    });
     expect(response.status).toBe(200);
-    expect(ticketStore().get(id)?.transcript).toEqual([{ role: "user", text: "hi" }]);
+    expect(ticketStore().get(id)?.transcript).toEqual([
+      { role: "user", text: "hi", at: "2026-12-25T10:00:00.000Z" },
+      { role: "agent", text: "hello" },
+    ]);
   });
 
   it("answers 404 for a ticket that does not exist", async () => {
@@ -68,6 +76,7 @@ describe("POST /api/tickets/[id]/transcript", () => {
     [{ lines: [null] }],
     [{ lines: [{ role: "admin", text: "x" }] }],
     [{ lines: [{ role: "user", text: "x".repeat(4001) }] }],
+    [{ lines: [{ role: "user", text: "x", at: "yesterday" }] }],
     [{ lines: Array(201).fill({ role: "user", text: "x" }) }],
   ])("rejects a bad transcript", async (body) => {
     expect((await transcript(newTicket(), body)).status).toBe(400);

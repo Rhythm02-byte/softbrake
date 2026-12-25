@@ -44,6 +44,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `agent/`: the voice agent's prompt and settings. After any change run `npm run agent:setup`; don't edit the agent in the ElevenLabs dashboard, the next run overwrites it.
 - `src/lib/voice-call.ts`: what a call can do in the app, and the fail-safe that files a report if the agent didn't. `src/components/VoiceCall.tsx` connects it to ElevenLabs.
 - `src/app/dashboard/`: the support dashboard, in English only, refreshed every 2 s. `src/lib/ticket.ts` holds the ticket type and the allowed status changes.
+- `eval/`: hand-written expectations, scoring, `results.md` (written by `npm run eval`, never by hand) and `voice-log.md` (filled in by hand after real calls).
 - `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
 - `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
 
@@ -70,6 +71,8 @@ npm test                     # unit tests (Vitest)
 npm run lint
 npm run typecheck
 npm run build
+npm run eval                 # 30 labelled tickets through the app, about 2 minutes; needs the triage service
+npm run voice:times          # latest voice calls with their times, for eval/voice-log.md
 npm run agent:setup          # create or update the ElevenLabs agent (needs the API key)
 
 # After any change to routing.py: refresh the cases the routing test checks against

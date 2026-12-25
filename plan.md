@@ -120,9 +120,11 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - Result (2026-12-25): a new report appeared 0.8 s after it was saved. Transcripts were tested with invented lines, not with a real call.
 
 ### Phase 6: evaluation (half a day)
-- [ ] Script: send the 30 labelled tickets through `/api/triage`; record route, part and time per ticket; write `eval/results.md`
+- [x] Script: send the 30 labelled tickets through `/api/triage`; record route, part and time per ticket; write `eval/results.md` (`npm run eval`)
+- [x] Voice log prepared: scenarios and steps in `eval/voice-log.md`, call times measured by the app (`npm run voice:times`)
 - [ ] Manual voice log: 10 spoken scenarios (5 German, 5 English), including 4 safety cases; record time to escalation and screen touches
-- [ ] Test with the triage service stopped: tickets still escalate
+- [x] Test with the triage service stopped, and with it hanging: tickets still escalate and are saved
+- Result (2026-12-25, Llama 3.1 8B): all 10 urgent tickets reached a person (slowest 5.2 s), and all 10 had the right parts, 3 of them correctly none. Route correct for 27 of 30; the 3 others went to a person without need. Same routes and parts in two runs. Details: `eval/results.md`. The spoken calls are still open.
 
 ### Phase 7: demo and README (half a day)
 - [ ] README: problem, flow, screenshots or GIF, results table, privacy note, rider-safety note, limits
@@ -139,6 +141,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ## 8. Risks and limits
 
 - **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
+- **Wrong part for unusual wording:** "nothing happens when I pull the front lever" reaches a person, but the app highlights the connection unit, because the sentence never says "brake". On a call the agent can correct it with `show_part`; typed reports can't.
 - **No login on the dashboard:** anyone who can open the app can read and change tickets, including others on the same Wi-Fi. Fine for invented test data on your own machine. Add a login before putting the app online.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
 - **ElevenLabs costs:** the free plan has 15 call minutes a month; the language model is billed separately from the same credits (checked 2026-12-25). Calls are capped at 3 minutes, 20 a day, one at a time. Use typed mode for most development.
