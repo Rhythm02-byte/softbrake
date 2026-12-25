@@ -4,6 +4,8 @@
 // The five most registered motorcycles in Germany, January to September 2026, in order. Source: IVM,
 // https://ivm-ev.de/assets/Uploads/IVM-Performance-2026-10.pdf
 
+import type { VehicleId } from "./vehicles";
+
 export type BikeType = "adventure" | "naked" | "sport";
 export type RealBike = { name: string; type: BikeType };
 
@@ -15,6 +17,13 @@ const BIKES: (RealBike & { pattern: RegExp })[] = [
   { name: "CFMoto 675 SR-R", type: "sport", pattern: /675sr/ },
   { name: "Kawasaki Z 650", type: "naked", pattern: /z650(?!rs|\d)/ },
 ];
+
+/** Our model for each type. Adventure and sport have none of their own yet. */
+export const PICTURE: Record<BikeType, VehicleId> = {
+  naked: "standard",
+  adventure: "standard",
+  sport: "standard",
+};
 
 /** The bike the rider named, or null if it is not on the list. Never guesses a similar one. */
 export function findRealBike(spoken: string): RealBike | null {

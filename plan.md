@@ -116,7 +116,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] The assistant is called Mika and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
 - [ ] Models for the types adventure and sport; naked can use the roadster
-- [ ] The picture switches when the rider names the bike
+- [x] When the rider names a bike, the name appears over the picture. The picture switches to our model of that type, for now the roadster for all three types
 - [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)
