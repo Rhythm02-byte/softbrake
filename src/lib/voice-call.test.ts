@@ -21,10 +21,10 @@ function setup(over: Partial<CallHandlers> = {}) {
     send: vi.fn(async () => reply()),
     escalate: vi.fn(async () => ({ ok: true })),
     saveTranscript: vi.fn(async () => ({ ok: true })),
-    saveBike: vi.fn(async () => ({ ok: true })),
+    saveVehicle: vi.fn(async () => ({ ok: true })),
     onReply: vi.fn(),
     onHighlight: vi.fn(),
-    onBike: vi.fn(),
+    onVehicle: vi.fn(),
     onFailed: vi.fn(),
   };
   return { app, call: createCall({ ...app, ...over }) };
@@ -87,28 +87,28 @@ describe("triage_issue", () => {
   });
 });
 
-describe("set_bike", () => {
+describe("set_vehicle", () => {
   it("shows the bike and saves it with a report made later", async () => {
     const { app, call } = setup();
-    call.tools.set_bike({ name: " Adventure 1300 ", year: "2025" });
-    expect(app.onBike).toHaveBeenCalledWith({ name: "Adventure 1300", year: "2025" });
-    expect(app.saveBike).not.toHaveBeenCalled();
+    call.tools.set_vehicle({ name: " Adventure 1300 ", year: "2025" });
+    expect(app.onVehicle).toHaveBeenCalledWith({ name: "Adventure 1300", year: "2025" });
+    expect(app.saveVehicle).not.toHaveBeenCalled();
     await call.tools.triage_issue({ description: "x" });
-    expect(app.saveBike).toHaveBeenCalledWith("t1", "Adventure 1300, 2025");
+    expect(app.saveVehicle).toHaveBeenCalledWith("t1", "Adventure 1300, 2025");
   });
 
   it("adds the bike to a report that was filed first", async () => {
     const { app, call } = setup();
     await call.tools.triage_issue({ description: "brakes failed" });
-    call.tools.set_bike({ name: "Adventure 1300", year: "unknown" });
-    expect(app.saveBike).toHaveBeenCalledWith("t1", "Adventure 1300");
+    call.tools.set_vehicle({ name: "Adventure 1300", year: "unknown" });
+    expect(app.saveVehicle).toHaveBeenCalledWith("t1", "Adventure 1300");
   });
 
   it("never stops a report when the bike is missing or can't be saved", async () => {
-    const { app, call } = setup({ saveBike: vi.fn(async () => Promise.reject(new Error("down"))) });
-    expect(JSON.parse(call.tools.set_bike({})).error).toContain("carry on");
-    expect(app.onBike).not.toHaveBeenCalled();
-    call.tools.set_bike({ name: "Adventure 1300" });
+    const { app, call } = setup({ saveVehicle: vi.fn(async () => Promise.reject(new Error("down"))) });
+    expect(JSON.parse(call.tools.set_vehicle({})).error).toContain("carry on");
+    expect(app.onVehicle).not.toHaveBeenCalled();
+    call.tools.set_vehicle({ name: "Adventure 1300" });
     const result = JSON.parse(await call.tools.triage_issue({ description: "x" }));
     expect(result.ticket_id).toBe("t1");
     expect(app.onFailed).not.toHaveBeenCalled();

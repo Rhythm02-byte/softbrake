@@ -7,7 +7,7 @@ import {
 } from "@elevenlabs/react";
 import { useEffect, useRef, useState } from "react";
 import { LevelLine } from "./LevelLine";
-import { escalateTicket, saveBike, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
+import { escalateTicket, saveVehicle, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { createCall, type CallHandlers } from "@/lib/voice-call";
 
@@ -19,8 +19,8 @@ const CONNECT_TIMEOUT_MS = 15_000;
 
 type Props = Pick<CallHandlers, "onReply" | "onHighlight" | "onFailed"> & {
   lang: Lang;
-  /** The rider named their bike during the call. */
-  onBike?: CallHandlers["onBike"];
+  /** The rider named their vehicle during the call. */
+  onVehicle?: CallHandlers["onVehicle"];
   /** Hide the start button, for example while a result is on screen. */
   hidden: boolean;
   onActiveChange: (active: boolean) => void;
@@ -44,7 +44,7 @@ async function microphoneAllowed(): Promise<boolean> {
   }
 }
 
-function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onBike, onFailed }: Props) {
+function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVehicle, onFailed }: Props) {
   const t = MESSAGES[lang];
   const { startSession, endSession, getInputVolume, getOutputVolume } = useConversationControls();
   const { isSpeaking } = useConversationMode();
@@ -61,10 +61,10 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onBi
       send: sendReport,
       escalate: escalateTicket,
       saveTranscript,
-      saveBike,
+      saveVehicle,
       onReply,
       onHighlight,
-      onBike: (bike) => onBike?.(bike),
+      onVehicle: (vehicle) => onVehicle?.(vehicle),
       onFailed,
     });
     let over = false;

@@ -186,7 +186,7 @@ function Detail({
     ["Category", triage ? CATEGORY[triage.category] : NOT_SORTED],
     ["Urgency", triage && triage.urgency],
     ["Safety words found", triage && (triage.safety_terms.join(", ") || "none")],
-    ["Bike", ticket.bike],
+    ["Vehicle", ticket.vehicle],
     ["Affected part", describeParts(ticket.parts, "en") || "not known"],
     ["Language", triage && (triage.language === "de" ? "German" : "English")],
     ["Reported", clock(ticket.created_at)],

@@ -9,23 +9,23 @@ import type { TriageReply } from "./triage-reply";
 type Params = Record<string, unknown>;
 
 /** What the rider said, not checked against any list. The year is empty if they did not know it. */
-export type SpokenBike = { name: string; year: string };
+export type SpokenVehicle = { name: string; year: string };
 
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
   escalate: (ticketId: string) => Promise<unknown>;
   saveTranscript: (ticketId: string, lines: TranscriptLine[]) => Promise<unknown>;
-  saveBike: (ticketId: string, bike: string) => Promise<unknown>;
+  saveVehicle: (ticketId: string, vehicle: string) => Promise<unknown>;
   onReply: (reply: TriageReply) => void;
   onHighlight: (parts: Part[]) => void;
-  onBike: (bike: SpokenBike) => void;
+  onVehicle: (vehicle: SpokenVehicle) => void;
   /** The rider's words could not be saved. */
   onFailed: (words: string) => void;
 };
 
 const NEXT_STEP = {
   escalate:
-    "Tell the rider a person is taking over the report, and not to ride on if they are unsure the bike is safe.",
+    "Tell the rider a person is taking over the report, and not to ride or drive on if they are unsure the vehicle is safe.",
   support_queue: "Tell the rider the report is with the support team, who work through them in order.",
   product_backlog: "Thank the rider and say the feedback goes to the product team.",
 } as const;
@@ -40,10 +40,10 @@ export function createCall({
   send,
   escalate,
   saveTranscript,
-  saveBike,
+  saveVehicle,
   onReply,
   onHighlight,
-  onBike,
+  onVehicle,
   onFailed,
 }: CallHandlers) {
   const heard: string[] = [];
@@ -52,7 +52,7 @@ export function createCall({
   let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
   let named: Part | null = null;
-  let bike: SpokenBike | null = null;
+  let vehicle: SpokenVehicle | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
   let ended = false;
@@ -78,18 +78,18 @@ export function createCall({
     }
   }
 
-  /** Support can work without the bike's name, so a failure here never stops the call. */
-  function noteBike(ticketId: string) {
-    if (!bike) return;
-    const text = [bike.name, bike.year].filter(Boolean).join(", ");
-    saveBike(ticketId, text).catch((error) => console.error("Bike not saved:", error));
+  /** Support can work without the vehicle's name, so a failure here never stops the call. */
+  function noteVehicle(ticketId: string) {
+    if (!vehicle) return;
+    const text = [vehicle.name, vehicle.year].filter(Boolean).join(", ");
+    saveVehicle(ticketId, text).catch((error) => console.error("Vehicle not saved:", error));
   }
 
   function file(text: string): Promise<TriageReply> {
     const report = send(text).then((reply) => {
       latestTicket = reply.ticket_id;
       tickets.push(reply.ticket_id);
-      noteBike(reply.ticket_id);
+      noteVehicle(reply.ticket_id);
       shareTranscript();
       show(reply);
       return reply;
@@ -112,13 +112,13 @@ export function createCall({
       }
     },
 
-    // Can come before or after the report: a rider with no brakes should not have to name the bike.
-    set_bike({ name, year }: Params) {
+    // Can come before or after the report: a rider with no brakes should not have to name the vehicle.
+    set_vehicle({ name, year }: Params) {
       const spoken = asText(name).slice(0, 150);
-      if (!spoken) return answer({ error: "Ask the rider which bike it is, or carry on without it." });
-      bike = { name: spoken, year: /\b(19|20)\d\d\b/.exec(String(year ?? ""))?.[0] ?? "" };
-      tickets.forEach(noteBike);
-      onBike(bike);
+      if (!spoken) return answer({ error: "Ask which vehicle it is, or carry on without it." });
+      vehicle = { name: spoken, year: /\b(19|20)\d\d\b/.exec(String(year ?? ""))?.[0] ?? "" };
+      tickets.forEach(noteVehicle);
+      onVehicle(vehicle);
       return answer({ ok: true });
     },
 

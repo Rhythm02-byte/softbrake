@@ -41,7 +41,7 @@ export class TicketStore {
       ["picked_up_at", "TEXT"],
       ["resolved_at", "TEXT"],
       ["transcript", "TEXT NOT NULL DEFAULT '[]'"], // JSON list
-      ["bike", "TEXT"],
+      ["vehicle", "TEXT"],
     ]) {
       if (!columns.some((column) => column.name === name)) {
         this.db.exec(`ALTER TABLE tickets ADD COLUMN ${name} ${type}`);
@@ -109,8 +109,8 @@ export class TicketStore {
     return result.changes === 1;
   }
 
-  setBike(id: string, bike: string): boolean {
-    return this.db.prepare("UPDATE tickets SET bike = ? WHERE id = ?").run(bike, id).changes === 1;
+  setVehicle(id: string, vehicle: string): boolean {
+    return this.db.prepare("UPDATE tickets SET vehicle = ? WHERE id = ?").run(vehicle, id).changes === 1;
   }
 
   setTranscript(id: string, lines: TranscriptLine[]): boolean {
@@ -126,7 +126,7 @@ function toTicket(row: Record<string, unknown>): Ticket {
   return {
     ...(row as Pick<
       Ticket,
-      "id" | "created_at" | "text" | "route" | "status" | "picked_up_at" | "resolved_at" | "bike"
+      "id" | "created_at" | "text" | "route" | "status" | "picked_up_at" | "resolved_at" | "vehicle"
     >),
     parts: JSON.parse(row.parts as string),
     triage: row.triage === null ? null : JSON.parse(row.triage as string),

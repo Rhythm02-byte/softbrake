@@ -32,8 +32,8 @@ export const tools = [
     pre_tool_speech: "force", // sorting takes a few seconds, so say a holding line first
   },
   clientTool(
-    "set_bike",
-    "Notes which motorcycle the rider has and shows it in the app. Call it as soon as the rider has named the bike, and again if they correct it.",
+    "set_vehicle",
+    "Notes which motorcycle or car the caller has. Call it as soon as they have named it, and again if they correct it.",
     {
       name: { type: "string", description: "Make and model, as the rider said them." },
       year: { type: "string", description: "The model year with four digits, or 'unknown'." },
@@ -41,7 +41,7 @@ export const tools = [
   ),
   clientTool(
     "show_part",
-    "Highlights one part on the 3D motorcycle in the app. Use it only when the rider named that exact part.",
+    "Highlights one part on the 3D model in the app. Use it only when the rider named that exact part.",
     { part: { type: "string", description: "The part to highlight.", enum: parts } },
   ),
   clientTool(

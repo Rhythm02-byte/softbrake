@@ -21,6 +21,6 @@ export const escalateTicket = (id: string) =>
   post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/escalate`);
 export const saveTranscript = (id: string, lines: TranscriptLine[]) =>
   post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/transcript`, { lines });
-export const saveBike = (id: string, bike: string) =>
-  post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/bike`, { bike });
+export const saveVehicle = (id: string, vehicle: string) =>
+  post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/vehicle`, { vehicle });
 export const voiceToken = () => post<{ token: string }>("/api/voice/session");
