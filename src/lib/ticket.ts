@@ -1,0 +1,30 @@
+// What a ticket looks like. Shared by the server and the dashboard.
+import type { Part } from "./parts";
+import type { TriageOutcome } from "./triage";
+
+export type Status = "open" | "picked_up" | "resolved";
+export type TranscriptLine = { role: "user" | "agent"; text: string };
+
+export type NewTicket = TriageOutcome & { text: string; parts: Part[] };
+
+export type Ticket = NewTicket & {
+  id: string;
+  created_at: string;
+  status: Status;
+  picked_up_at: string | null;
+  resolved_at: string | null;
+  /** Empty for typed reports. */
+  transcript: TranscriptLine[];
+};
+
+/** What support can do with a ticket in each status. The second one undoes a mistake. */
+export const MOVES: Record<Status, { to: Status; label: string }[]> = {
+  open: [{ to: "picked_up", label: "Pick up" }],
+  picked_up: [
+    { to: "resolved", label: "Mark as resolved" },
+    { to: "open", label: "Put back in the queue" },
+  ],
+  resolved: [{ to: "picked_up", label: "Reopen" }],
+};
+
+export type TicketList = { now: string; tickets: Ticket[] };

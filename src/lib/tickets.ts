@@ -3,18 +3,20 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { Part } from "./parts";
-import type { Route } from "./routing";
-import type { Triage, TriageOutcome } from "./triage";
+import type { NewTicket, Status, Ticket, TranscriptLine } from "./ticket";
 
-export type Ticket = TriageOutcome & {
-  id: string;
-  created_at: string;
-  text: string;
-  parts: Part[];
-};
+const RESOLVED_SHOWN = 50;
 
-export type NewTicket = Omit<Ticket, "id" | "created_at">;
+// Most urgent first: riders who need a person, then reports nobody has picked up yet, then by
+// urgency, then who has waited longest.
+// A ticket the triage service could not sort has no urgency, so it counts as high.
+const QUEUE_ORDER = `
+  CASE route WHEN 'escalate' THEN 0 WHEN 'support_queue' THEN 1 ELSE 2 END,
+  CASE status WHEN 'open' THEN 0 ELSE 1 END,
+  CASE coalesce(json_extract(triage, '$.urgency'), 'high')
+    WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
+  created_at, rowid
+`;
 
 export class TicketStore {
   private db: DatabaseSync;
@@ -32,44 +34,99 @@ export class TicketStore {
         triage TEXT           -- JSON object, NULL if the triage service failed
       )
     `);
+    // Columns added later, so that files from earlier versions keep working.
+    const columns = this.db.prepare("SELECT name FROM pragma_table_info('tickets')").all();
+    for (const [name, type] of [
+      ["status", "TEXT NOT NULL DEFAULT 'open'"],
+      ["picked_up_at", "TEXT"],
+      ["resolved_at", "TEXT"],
+      ["transcript", "TEXT NOT NULL DEFAULT '[]'"], // JSON list
+    ]) {
+      if (!columns.some((column) => column.name === name)) {
+        this.db.exec(`ALTER TABLE tickets ADD COLUMN ${name} ${type}`);
+      }
+    }
   }
 
   create(ticket: NewTicket): Ticket {
-    const saved = { id: randomUUID(), created_at: new Date().toISOString(), ...ticket };
+    const id = randomUUID();
     this.db
       .prepare(
         "INSERT INTO tickets (id, created_at, text, route, parts, triage) VALUES (?, ?, ?, ?, ?, ?)",
       )
       .run(
-        saved.id,
-        saved.created_at,
-        saved.text,
-        saved.route,
-        JSON.stringify(saved.parts),
-        saved.triage && JSON.stringify(saved.triage),
+        id,
+        new Date().toISOString(),
+        ticket.text,
+        ticket.route,
+        JSON.stringify(ticket.parts),
+        ticket.triage && JSON.stringify(ticket.triage),
       );
-    return saved;
-  }
-
-  /** Sends a ticket to a person. False if there is no such ticket. */
-  escalate(id: string): boolean {
-    return (
-      this.db.prepare("UPDATE tickets SET route = 'escalate' WHERE id = ?").run(id).changes === 1
-    );
+    return this.get(id)!;
   }
 
   get(id: string): Ticket | null {
     const row = this.db.prepare("SELECT * FROM tickets WHERE id = ?").get(id);
-    if (!row) return null;
-    return {
-      id: row.id as string,
-      created_at: row.created_at as string,
-      text: row.text as string,
-      route: row.route as Route,
-      parts: JSON.parse(row.parts as string) as Part[],
-      triage: row.triage === null ? null : (JSON.parse(row.triage as string) as Triage),
-    };
+    return row ? toTicket(row) : null;
   }
+
+  /** Everything still to do, most urgent first, then the latest resolved tickets. */
+  list(): Ticket[] {
+    const waiting = this.db
+      .prepare(`SELECT * FROM tickets WHERE status != 'resolved' ORDER BY ${QUEUE_ORDER}`)
+      .all();
+    const resolved = this.db
+      .prepare("SELECT * FROM tickets WHERE status = 'resolved' ORDER BY resolved_at DESC LIMIT ?")
+      .all(RESOLVED_SHOWN);
+    return [...waiting, ...resolved].map(toTicket);
+  }
+
+  /** Sends a ticket to a person, and reopens it if it was resolved. False if there is none. */
+  escalate(id: string): boolean {
+    const result = this.db
+      .prepare(
+        `UPDATE tickets SET route = 'escalate', resolved_at = NULL,
+           picked_up_at = CASE status WHEN 'resolved' THEN NULL ELSE picked_up_at END,
+           status = CASE status WHEN 'resolved' THEN 'open' ELSE status END
+         WHERE id = ?`,
+      )
+      .run(id);
+    return result.changes === 1;
+  }
+
+  /** Changes the status only if it is still `from`, so two people can't both pick up a ticket. */
+  move(id: string, from: Status, to: Status): boolean {
+    const now = new Date().toISOString();
+    const result = this.db
+      .prepare(
+        `UPDATE tickets SET status = :to,
+           picked_up_at = CASE :to WHEN 'open' THEN NULL ELSE coalesce(picked_up_at, :now) END,
+           resolved_at = CASE :to WHEN 'resolved' THEN :now ELSE NULL END
+         WHERE id = :id AND status = :from`,
+      )
+      .run({ id, from, to, now });
+    return result.changes === 1;
+  }
+
+  setTranscript(id: string, lines: TranscriptLine[]): boolean {
+    return (
+      this.db
+        .prepare("UPDATE tickets SET transcript = ? WHERE id = ?")
+        .run(JSON.stringify(lines), id).changes === 1
+    );
+  }
+}
+
+function toTicket(row: Record<string, unknown>): Ticket {
+  return {
+    ...(row as Pick<
+      Ticket,
+      "id" | "created_at" | "text" | "route" | "status" | "picked_up_at" | "resolved_at"
+    >),
+    parts: JSON.parse(row.parts as string),
+    triage: row.triage === null ? null : JSON.parse(row.triage as string),
+    transcript: JSON.parse(row.transcript as string),
+  };
 }
 
 let store: TicketStore | undefined;

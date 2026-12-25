@@ -1,4 +1,5 @@
 // Calls from the rider's browser to our own server.
+import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
 
 // A little longer than the server waits for triage, so its fail-safe answer gets through.
@@ -18,4 +19,6 @@ async function post<T>(path: string, body?: object): Promise<T> {
 export const sendReport = (text: string) => post<TriageReply>("/api/triage", { text });
 export const escalateTicket = (id: string) =>
   post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/escalate`);
+export const saveTranscript = (id: string, lines: TranscriptLine[]) =>
+  post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/transcript`, { lines });
 export const voiceToken = () => post<{ token: string }>("/api/voice/session");
