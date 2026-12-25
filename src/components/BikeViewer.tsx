@@ -1,33 +1,49 @@
 "use client";
 
 import { CameraControls, ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/drei";
-import { Canvas, useThree } from "@react-three/fiber";
-import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
-import { Color, Mesh, MeshStandardMaterial, type Object3D } from "three";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import {
+  Component,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import {
+  Box3,
+  Color,
+  Mesh,
+  MeshStandardMaterial,
+  Vector3,
+  type Object3D,
+  type PerspectiveCamera,
+} from "three";
+import { fitCamera } from "@/lib/framing";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
 
-type View = { position: [number, number, number]; target: [number, number, number] };
-
-// The bike faces +x. Its right side (exhaust) is +z.
-const WHOLE_BIKE: View = { position: [2.33, 1.4, 2.65], target: [0.13, 0.52, -0.1] };
+// Directions to look from. The bike faces +x and its right side (exhaust) is +z.
+// The distance is worked out from the picture's shape, so the bike is never cut off.
+const WHOLE_BIKE = new Vector3(2.2, 0.88, 2.75);
 
 // The camera moves by itself, because the rider should not have to touch the screen.
-const VIEWS: Record<Part, View> = {
-  tyre_front: { position: [2.2, 0.9, 1.9], target: [0.6, 0.45, 0] },
-  tyre_rear: { position: [-2.2, 0.9, -1.9], target: [-0.6, 0.45, 0] },
-  brake_front: { position: [1.7, 0.7, 1.6], target: [0.65, 0.45, 0] },
-  brake_rear: { position: [-1.3, 0.8, -1.9], target: [-0.6, 0.45, 0] },
-  sensor_unit: { position: [-0.5, 0.9, 1.8], target: [-0.1, 0.65, 0] },
-  telematics_unit: { position: [-1.9, 1.6, 1.1], target: [-0.6, 0.85, 0] },
-  dashboard: { position: [-0.8, 1.9, 0.35], target: [0.4, 1.0, 0] },
-  phone_mount: { position: [-0.7, 1.8, 0.6], target: [0.4, 1.0, 0.08] },
+const VIEWS: Record<Part, Vector3> = {
+  tyre_front: new Vector3(1.6, 0.45, 1.9),
+  tyre_rear: new Vector3(-1.6, 0.45, -1.9),
+  brake_front: new Vector3(1.05, 0.25, 1.6),
+  brake_rear: new Vector3(-0.7, 0.35, -1.9),
+  sensor_unit: new Vector3(-0.4, 0.25, 1.8),
+  telematics_unit: new Vector3(-1.3, 0.75, 1.1),
+  dashboard: new Vector3(-1.2, 0.9, 0.8),
+  phone_mount: new Vector3(-1.1, 0.8, 0.9),
 };
-// Two parts at once (both tyres, both brakes) need a view of the whole bike. This is the
-// left side, because the exhaust hides the rear brake on the right.
-const SEVERAL_PARTS: View = { position: [0.3, 0.9, -4.3], target: [0, 0.55, 0] };
+// Two parts at once (both tyres, both brakes): the left side, because the exhaust hides the
+// rear brake on the right.
+const SEVERAL_PARTS = new Vector3(0.3, 0.35, -4.3);
 
-function viewFor(parts: readonly Part[]): View {
+function viewFrom(parts: readonly Part[]): Vector3 {
   if (parts.length === 0) return WHOLE_BIKE;
   return parts.length === 1 ? VIEWS[parts[0]] : SEVERAL_PARTS;
 }
@@ -48,9 +64,39 @@ function copyWithOwnMaterials(scene: Object3D) {
   return copy;
 }
 
-function Bike({ highlight }: { highlight: readonly Part[] }) {
+/** The corners of every object's box: a close fit around the bike, and quick to check. */
+function outline(bike: Object3D): Vector3[] {
+  const points: Vector3[] = [];
+  bike.updateMatrixWorld(true);
+  bike.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    const { min, max } = new Box3().setFromObject(object);
+    for (const x of [min.x, max.x])
+      for (const y of [min.y, max.y])
+        for (const z of [min.z, max.z]) points.push(new Vector3(x, y, z));
+  });
+  return points;
+}
+
+type Overlay = {
+  /** Two groups, a pale edge and the red line, each with one path per highlighted part. It is what the path coordinates are relative to. */
+  lines: RefObject<SVGSVGElement | null>;
+  labels: readonly RefObject<HTMLElement | null>[];
+};
+
+function Scene({ highlight, ...overlay }: { highlight: readonly Part[] } & Overlay) {
   const { scene } = useGLTF("/models/bike.glb", false, false);
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
+  return (
+    <>
+      <Bike bike={bike} highlight={highlight} />
+      <Camera bike={bike} highlight={highlight} lines={overlay.lines} />
+      <Lines bike={bike} highlight={highlight} {...overlay} />
+    </>
+  );
+}
+
+function Bike({ bike, highlight }: { bike: Object3D; highlight: readonly Part[] }) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
@@ -92,28 +138,134 @@ function Bike({ highlight }: { highlight: readonly Part[] }) {
   return <primitive object={bike} />;
 }
 
-// The views are framed for a picture at least this wide (width / height).
-const FRAMED_ASPECT = 1.15;
-
-function Camera({ highlight }: { highlight: readonly Part[] }) {
+function Camera({
+  bike,
+  highlight,
+  lines,
+}: {
+  bike: Object3D;
+  highlight: readonly Part[];
+  lines: Overlay["lines"];
+}) {
   const controls = useRef<CameraControls>(null);
-  const shown = useRef(highlight);
+  const shown = useRef<readonly Part[] | null>(null);
+  const points = useMemo(() => outline(bike), [bike]);
   const invalidate = useThree((state) => state.invalidate);
+  const fov = useThree((state) => (state.camera as PerspectiveCamera).fov);
   const aspect = useThree(({ size }) => size.width / size.height);
+
   useEffect(() => {
-    const { position, target } = viewFor(highlight);
-    // In a narrower picture, step back so the sides aren't cut off.
-    const back = Math.max(1, FRAMED_ASPECT / aspect);
-    const [x, y, z] = position.map((value, i) => target[i] + (value - target[i]) * back);
+    const { position, target } = fitCamera(points, viewFrom(highlight), fov, aspect);
     // Turn smoothly to a new part, but don't drift on load or when the window changes size.
-    const turn = shown.current !== highlight && !prefersReducedMotion();
+    const isNew = shown.current !== highlight;
+    const turn = isNew && shown.current !== null && !prefersReducedMotion();
     shown.current = highlight;
-    controls.current?.setLookAt(x, y, z, ...target, turn);
-    invalidate();
-  }, [highlight, aspect, invalidate]);
+    const svg = lines.current;
+    if (isNew) svg?.removeAttribute("data-drawn");
+
+    let current = true;
+    // The line draws once the camera has arrived, so it doesn't sweep across the page.
+    const move = () => {
+      void controls.current
+        ?.setLookAt(...position.toArray(), ...target.toArray(), turn)
+        .then(() => {
+          if (current) svg?.setAttribute("data-drawn", "");
+        });
+      invalidate();
+    };
+    // The first frame after a pause counts the whole pause as elapsed time, which would finish
+    // the turn at once. So draw one frame first, then start turning.
+    let wait = 0;
+    if (turn) {
+      invalidate();
+      wait = requestAnimationFrame(() => {
+        wait = requestAnimationFrame(move);
+      });
+    } else {
+      move();
+    }
+    return () => {
+      current = false;
+      cancelAnimationFrame(wait);
+    };
+  }, [points, highlight, fov, aspect, lines, invalidate]);
+
   return (
-    <CameraControls ref={controls} minDistance={1.2} maxDistance={6} maxPolarAngle={Math.PI / 2} />
+    <CameraControls
+      ref={controls}
+      smoothTime={0.18}
+      minDistance={1.2}
+      maxDistance={12}
+      maxPolarAngle={Math.PI / 2}
+    />
   );
+}
+
+/** Where the line starts. A tyre's middle is the brake, so tyres are marked where they touch the road. */
+function anchorOf(bike: Object3D, part: Part): Vector3 {
+  const object = bike.getObjectByName(part);
+  if (!object) return new Vector3();
+  const box = new Box3().setFromObject(object);
+  const anchor = box.getCenter(new Vector3());
+  if (part === "tyre_front" || part === "tyre_rear") anchor.y = box.min.y + 0.05;
+  return anchor;
+}
+
+const LABEL_GAP = 10;
+
+/** Straight down from the part, then across to the label. Nothing across if the label is below. */
+function pathTo(label: DOMRect, x: number, y: number): string {
+  if (x > label.left - LABEL_GAP && x < label.right + LABEL_GAP) {
+    return `M${x} ${y}V${label.top - LABEL_GAP / 2}`;
+  }
+  const side = x <= label.left ? label.left - LABEL_GAP : label.right + LABEL_GAP;
+  return `M${x} ${y}V${label.top + label.height / 2}H${side}`;
+}
+
+/** Keeps the lines attached to the parts whenever the picture is drawn. */
+function Lines({
+  bike,
+  highlight,
+  lines,
+  labels,
+}: { bike: Object3D; highlight: readonly Part[] } & Overlay) {
+  const invalidate = useThree((state) => state.invalidate);
+  const anchors = useMemo(
+    () => highlight.map((part) => anchorOf(bike, part)),
+    [bike, highlight],
+  );
+
+  // The label can move without the picture changing, for example with the language.
+  useEffect(() => {
+    const observer = new ResizeObserver(() => invalidate());
+    for (const label of labels) if (label.current) observer.observe(label.current);
+    return () => observer.disconnect();
+  }, [labels, highlight, invalidate]);
+
+  useFrame(({ camera, gl }) => {
+    const svg = lines.current;
+    // On wide screens the label is beside the bike, on narrow ones below it. The other is hidden.
+    const label = labels.map((ref) => ref.current?.getBoundingClientRect()).find((r) => r?.width);
+    if (!svg || !label) return;
+    const origin = svg.getBoundingClientRect();
+    const picture = gl.domElement.getBoundingClientRect();
+    const box = new DOMRect(
+      label.x - origin.x,
+      label.y - origin.y,
+      label.width,
+      label.height,
+    );
+    anchors.forEach((anchor, index) => {
+      const { x, y } = anchor.clone().project(camera);
+      const path = pathTo(
+        box,
+        picture.x - origin.x + ((x + 1) / 2) * picture.width,
+        picture.y - origin.y + ((1 - y) / 2) * picture.height,
+      );
+      for (const group of svg.children) group.children[index]?.setAttribute("d", path);
+    });
+  });
+  return null;
 }
 
 /** Without WebGL, or if the model fails to load, the text below the picture still works. */
@@ -133,11 +285,26 @@ class PictureBoundary extends Component<
   }
 }
 
-/** The 3D bike. `highlight` lists the affected parts; pass a stable array, not a new one per render. */
-export function BikeViewer({ highlight, lang }: { highlight: readonly Part[]; lang: Lang }) {
+/**
+ * The 3D bike. `highlight` lists the affected parts; pass a stable array, not a new one per render.
+ * `sideLabel` is an element beside the bike that names the part on wide screens. Without it, the
+ * name is always below the bike.
+ */
+export function BikeViewer({
+  highlight,
+  lang,
+  sideLabel,
+}: {
+  highlight: readonly Part[];
+  lang: Lang;
+  sideLabel?: RefObject<HTMLElement | null>;
+}) {
   const t = MESSAGES[lang];
+  const lines = useRef<SVGSVGElement>(null);
+  const caption = useRef<HTMLSpanElement>(null);
+  const labels = useMemo(() => (sideLabel ? [sideLabel, caption] : [caption]), [sideLabel]);
   return (
-    <figure className="flex w-full flex-col gap-2 lg:h-full">
+    <figure className="relative flex w-full flex-col gap-2 lg:h-full">
       <div
         role="img"
         aria-label={t.bikePicture}
@@ -145,10 +312,23 @@ export function BikeViewer({ highlight, lang }: { highlight: readonly Part[]; la
       >
         <PictureBoundary message={t.noPicture}>
           {/* "demand": draw only when something changes, not 60 times a second. */}
-          <Canvas frameloop="demand" className="!absolute inset-0" camera={{ position: WHOLE_BIKE.position, fov: 32 }} dpr={[1, 2]}>
+          <Canvas
+            frameloop="demand"
+            className="!absolute inset-0"
+            camera={{ position: WHOLE_BIKE.toArray(), fov: 32 }}
+            dpr={[1, 2]}
+          >
             <Suspense fallback={null}>
-              <Bike highlight={highlight} />
-              <ContactShadows frames={1} position={[0, 0, 0]} scale={4} far={1} blur={2.2} opacity={0.45} color="#16211f" />
+              <Scene highlight={highlight} lines={lines} labels={labels} />
+              <ContactShadows
+                frames={1}
+                position={[0, 0, 0]}
+                scale={4}
+                far={1}
+                blur={2.2}
+                opacity={0.45}
+                color="#16211f"
+              />
               {/* Built from shapes, so nothing is downloaded from another server. */}
               <Environment resolution={128}>
                 <color attach="background" args={["#8b9698"]} />
@@ -157,13 +337,33 @@ export function BikeViewer({ highlight, lang }: { highlight: readonly Part[]; la
                 <Lightformer intensity={2} position={[-4, 2, -4]} target={[0, 0, 0]} scale={[4, 3, 1]} />
               </Environment>
             </Suspense>
-            <Camera highlight={highlight} />
           </Canvas>
         </PictureBoundary>
       </div>
-      <figcaption aria-live="polite" className="min-h-8 pb-5 text-center font-display text-2xl font-semibold text-alert">
-        {highlight.length > 0 && `${t.affected}: ${describeParts(highlight, lang)}`}
+      <figcaption
+        aria-live="polite"
+        className={`min-h-8 pb-5 text-center font-display text-2xl font-semibold text-alert ${sideLabel ? "lg:hidden" : ""}`}
+      >
+        {highlight.length > 0 && (
+          <span ref={caption}>{`${t.affected}: ${describeParts(highlight, lang)}`}</span>
+        )}
       </figcaption>
+      <svg
+        ref={lines}
+        aria-hidden
+        className="part-lines pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
+      >
+        <g className="stroke-background" strokeWidth={6}>
+          {highlight.map((part) => (
+            <path key={part} pathLength={1} />
+          ))}
+        </g>
+        <g className="stroke-alert" strokeWidth={2}>
+          {highlight.map((part) => (
+            <path key={part} pathLength={1} />
+          ))}
+        </g>
+      </svg>
     </figure>
   );
 }

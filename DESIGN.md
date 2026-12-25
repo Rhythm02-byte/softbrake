@@ -83,20 +83,22 @@ Easing and durations: `cubic-bezier(0.2, 0, 0, 1)`. 150ms for button states, 700
 What moves, and why:
 
 1. The camera turns to the affected part, so the rider sees where to look.
-2. Then the red line draws from the part, and the label appears at its end.
+2. Then the red line draws from the part to its label. The label itself is there from the start, so the information never waits for the line.
 3. While the call is listening or speaking, one small level indicator moves, so the rider knows it is working.
 
 The status text appears immediately. It never waits for the camera or the line.
 
 What never moves: text, the page background, and the bike when nothing is happening (no idle spinning).
 
-With `prefers-reduced-motion`: the camera jumps, the line and label appear at once, and the highlight does not pulse.
+With `prefers-reduced-motion`: the camera jumps, the line appears at once, and the highlight does not pulse.
 
 ## Images and 3D
 
 Style: the existing Blender bike (`public/models/bike.glb`), in its own colors. No stock photos.
 
 Lighting and camera angle: soft, even studio light with one quiet contact shadow. Starting view is front three-quarter, showing the exhaust side.
+
+The whole bike stays in the picture in every view, on every screen shape (`src/lib/framing.ts` works out the distance).
 
 Highlight: the affected part turns red and the rest of the bike stays as it is. Brakes and tyres get one line each to front and rear, because sorting cannot tell them apart. The label says "Brakes", not "Front brake".
 
