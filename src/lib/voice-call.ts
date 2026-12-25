@@ -1,0 +1,116 @@
+// What one voice call can do in the app. No React or ElevenLabs in here, so it can be tested.
+//
+// Safety does not depend on the voice agent: tickets, highlights and escalation come from
+// /api/triage, and if a call ends before the agent filed a report, the app files it.
+import { PARTS, type Part } from "./parts";
+import type { TriageReply } from "./triage-reply";
+
+type Params = Record<string, unknown>;
+
+export type CallHandlers = {
+  send: (text: string) => Promise<TriageReply>;
+  escalate: (ticketId: string) => Promise<unknown>;
+  onReply: (reply: TriageReply) => void;
+  onHighlight: (parts: Part[]) => void;
+  /** The rider's words could not be saved. */
+  onFailed: (words: string) => void;
+};
+
+const NEXT_STEP = {
+  escalate:
+    "Tell the rider a person is taking over the report, and not to ride on if they are unsure the bike is safe.",
+  support_queue: "Tell the rider the report is with the support team, who work through them in order.",
+  product_backlog: "Thank the rider and say the feedback goes to the team that develops the app.",
+} as const;
+
+const NOT_SENT =
+  "The report did NOT go through. Say so plainly, and tell the rider to phone support, or 112 if anyone is in danger.";
+
+const answer = (value: object) => JSON.stringify(value);
+const asText = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+export function createCall({ send, escalate, onReply, onHighlight, onFailed }: CallHandlers) {
+  const heard: string[] = [];
+  let shown: TriageReply | null = null;
+  let latestTicket: string | null = null;
+  let filing: Promise<unknown> = Promise.resolve();
+  let ended = false;
+
+  function show(reply: TriageReply) {
+    // A later, harmless report must not replace "a person is taking over" on screen.
+    if (shown?.route === "escalate" && reply.route !== "escalate") return;
+    shown = reply;
+    onReply(reply);
+  }
+
+  function file(text: string): Promise<TriageReply> {
+    const report = send(text).then((reply) => {
+      latestTicket = reply.ticket_id;
+      show(reply);
+      return reply;
+    });
+    filing = report.catch(() => {});
+    return report;
+  }
+
+  const tools = {
+    async triage_issue({ description }: Params) {
+      const text = asText(description) || heard.join(" ");
+      if (!text) return answer({ error: "Ask the rider what is wrong first." });
+      try {
+        const reply = await file(text);
+        return answer({ ...reply, instructions: NEXT_STEP[reply.route] });
+      } catch (error) {
+        console.error(error);
+        onFailed(heard.join(" ") || text);
+        return answer({ error: NOT_SENT });
+      }
+    },
+
+    show_part({ part }: Params) {
+      if (!(PARTS as unknown[]).includes(part)) {
+        return answer({ error: `Unknown part. Use one of: ${PARTS.join(", ")}` });
+      }
+      onHighlight([part as Part]);
+      return answer({ ok: true });
+    },
+
+    async escalate_to_human({ reason }: Params) {
+      // The app knows the ticket. The agent's ticket_id is only a hint and may be misspelled.
+      try {
+        await filing;
+        if (!latestTicket) {
+          await file(heard.join(" ") || asText(reason) || "The rider asked for a person.");
+        }
+        await escalate(latestTicket!);
+        if (shown) show({ ...shown, route: "escalate" });
+        return answer({ ok: true, instructions: NEXT_STEP.escalate });
+      } catch (error) {
+        console.error(error);
+        onFailed(heard.join(" ") || asText(reason));
+        return answer({ error: NOT_SENT });
+      }
+    },
+  };
+
+  return {
+    tools,
+    /** Call with each finished sentence from the rider. */
+    hear(text: string) {
+      if (text.trim()) heard.push(text.trim());
+    },
+    /** Call when the call is over, for any reason. Files the rider's words if nothing was filed. */
+    async end() {
+      if (ended) return;
+      ended = true;
+      await filing;
+      if (latestTicket || heard.length === 0) return;
+      try {
+        await file(heard.join(" "));
+      } catch (error) {
+        console.error(error);
+        onFailed(heard.join(" "));
+      }
+    },
+  };
+}

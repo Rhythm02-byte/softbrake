@@ -1,0 +1,97 @@
+// The voice agent's setup, kept in the repo so it can be reviewed and rebuilt.
+// scripts/setup_agent.mjs sends it to ElevenLabs. Tool names and parameters must match
+// src/lib/voice-call.ts; voice-call.test.ts checks that.
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const parts = Object.keys(JSON.parse(read("../src/lib/parts.json")).labels);
+
+const clientTool = (name, description, properties) => ({
+  type: "client",
+  name,
+  description,
+  // Blocking: the agent waits for the app's answer instead of assuming success.
+  expects_response: true,
+  // Longer than the app's own 20 s limit, so the app's fail-safe answer gets through.
+  response_timeout_secs: 25,
+  parameters: { type: "object", required: Object.keys(properties), properties },
+});
+
+export const tools = [
+  {
+    ...clientTool(
+      "triage_issue",
+      "Files the rider's problem as a support report and says what happens next. Call it as soon as the rider has described a problem.",
+      {
+        description: {
+          type: "string",
+          description: "The problem in the rider's own words and language, with every detail they gave.",
+        },
+      },
+    ),
+    pre_tool_speech: "force", // sorting takes a few seconds, so say a holding line first
+  },
+  clientTool(
+    "show_part",
+    "Highlights one part on the 3D motorcycle in the app. Use it only when the rider named that exact part.",
+    { part: { type: "string", description: "The part to highlight.", enum: parts } },
+  ),
+  clientTool(
+    "escalate_to_human",
+    "Hands the rider's report to a person. Use it whenever the rider asks for a person.",
+    {
+      ticket_id: {
+        type: "string",
+        description: "The ticket_id from triage_issue, or 'none' if no report was filed yet.",
+      },
+      reason: { type: "string", description: "Why a person is needed, in the rider's own words." },
+    },
+  ),
+];
+
+const systemTool = (name, params = {}) => ({
+  type: "system",
+  name,
+  description: "", // empty: ElevenLabs' default description
+  params: { system_tool_type: name, ...params },
+});
+
+export const agent = (toolIds) => ({
+  name: "Rider Voice Support",
+  conversation_config: {
+    agent: {
+      language: "en",
+      first_message: "Rider support, you're talking to an AI assistant. What happened?",
+      prompt: {
+        prompt: read("./prompt.md"),
+        tool_ids: toolIds,
+        built_in_tools: {
+          end_call: systemTool("end_call"),
+          language_detection: systemTool("language_detection"),
+        },
+      },
+    },
+    language_presets: {
+      de: {
+        overrides: {
+          agent: {
+            language: "de",
+            first_message: "Fahrer-Support, du sprichst mit einem KI-Assistenten. Was ist passiert?",
+          },
+        },
+      },
+    },
+    // The free plan has about 15 minutes a month, so calls are short and few.
+    conversation: { max_duration_seconds: 180 },
+    turn: { turn_timeout: 10, silence_end_call_timeout: 30 },
+  },
+  platform_settings: {
+    // Calls need a token from our server, so nobody else can use up the minutes.
+    auth: { enable_auth: true },
+    call_limits: { agent_concurrency_limit: 1, daily_limit: 20, bursting_enabled: false },
+    // No audio is kept. Transcripts stay for a week to check test calls.
+    privacy: { record_voice: false, retention_days: 7 },
+    // Lets the app open the call in the language chosen on screen.
+    overrides: { conversation_config_override: { agent: { language: true } } },
+  },
+});

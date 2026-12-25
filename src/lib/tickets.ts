@@ -51,6 +51,13 @@ export class TicketStore {
     return saved;
   }
 
+  /** Sends a ticket to a person. False if there is no such ticket. */
+  escalate(id: string): boolean {
+    return (
+      this.db.prepare("UPDATE tickets SET route = 'escalate' WHERE id = ?").run(id).changes === 1
+    );
+  }
+
   get(id: string): Ticket | null {
     const row = this.db.prepare("SELECT * FROM tickets WHERE id = ?").get(id);
     if (!row) return null;

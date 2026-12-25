@@ -23,7 +23,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
                                                  Ticket store ──► Support dashboard (Next.js)
 ```
 
-- **Voice:** ElevenLabs agent via `@elevenlabs/react` (`ConversationProvider`, `useConversation`, client tools). Client tools must be marked *blocking* in the ElevenLabs dashboard, otherwise the agent does not wait for their result. Tool names and parameters must match the dashboard exactly.
+- **Voice:** ElevenLabs agent via `@elevenlabs/react` (`ConversationProvider`, `useConversation`, client tools). Client tools must be *blocking* (`expects_response`), otherwise the agent does not wait for their result. Tool names and parameters in `agent/config.mjs` must match `src/lib/voice-call.ts`; a test checks the names.
 - **Sorting:** the existing service in `../llm-ticket-triage` (`POST /triage {text}` returns `category`, `urgency`, `language`, `summary`, `safety_terms`, `model`, `latency_ms`; `GET /health`). It has no CORS, so the browser never calls it directly: always go through the Next.js route `/api/triage`.
 - **Routing rule:** same as `llm-ticket-triage/src/triage/routing.py`. `escalate` if category is `safety`, urgency is `high`, or `safety_terms` is non-empty; `product_backlog` for `feedback`; otherwise `support_queue`. Keep the TypeScript copy in sync, and keep a test that checks both agree.
 - **3D:** a stylised motorcycle modelled in Blender through the Blender MCP server, exported to `public/models/bike.glb`. Every part the app can highlight is a separate, named object (see the part map in plan.md).
@@ -41,6 +41,8 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 
 - `src/lib/triage.ts`: calls the triage service and holds the fail-safe. `src/app/api/triage/route.ts` saves the ticket and replies.
 - `src/lib/tickets.ts`: SQLite store (`data/tickets.db`, git-ignored; override with `TICKETS_DB`).
+- `agent/`: the voice agent's prompt and settings. After any change run `npm run agent:setup`; don't edit the agent in the ElevenLabs dashboard, the next run overwrites it.
+- `src/lib/voice-call.ts`: what a call can do in the app, and the fail-safe that files a report if the agent didn't. `src/components/VoiceCall.tsx` connects it to ElevenLabs.
 - `src/lib/messages.ts`: every text the rider reads, in German and English. Add both languages together.
 - `src/components/RiderScreen.tsx`, `BikeViewer.tsx`: the rider's screen.
 
@@ -67,6 +69,7 @@ npm test                     # unit tests (Vitest)
 npm run lint
 npm run typecheck
 npm run build
+npm run agent:setup          # create or update the ElevenLabs agent (needs the API key)
 
 # After any change to routing.py: refresh the cases the routing test checks against
 PYTHONPATH=../llm-ticket-triage/src python3 scripts/export_routing_cases.py
