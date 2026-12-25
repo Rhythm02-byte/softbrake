@@ -111,7 +111,9 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] First real call, in English (2026-12-25): "My front brakes feel soft" reached a person 4.1 s after the sentence was finished. The call took 53 s and 799 credits.
 - [x] Fixed after that call: the agent refused a complaint about a hard seat instead of filing it, and the part the rider named was replaced by both brakes when triage answered
 - [x] A line that moves with the rider's and the assistant's voice, so the rider sees the call is alive
-- [ ] Two more real calls: one German, one that asks for a person
+- [x] Real call in German (2026-12-25): a soft front brake reached a person 3.0 s after the sentence, and a hard seat was filed as feedback in the same call. 67 s, 1,062 credits.
+- [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
+- [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)
 - [x] `/dashboard`: live ticket list, escalated tickets first, then by urgency

@@ -21,7 +21,7 @@ const STATUS: Record<Status, string> = {
 const ROUTE = {
   escalate: "Needs a person",
   support_queue: "Support queue",
-  product_backlog: "Feedback for the app team",
+  product_backlog: "Feedback for the product team",
 } as const;
 
 const NOT_SORTED = "Not sorted: the triage service did not answer";

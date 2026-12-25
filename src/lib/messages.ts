@@ -35,7 +35,7 @@ const en = {
   },
   product_backlog: {
     title: "Thanks for your feedback",
-    body: "It goes to the team that develops the app.",
+    body: "It goes to the product team.",
   },
   failed: {
     title: "Your report was not sent",
@@ -79,7 +79,7 @@ export const MESSAGES: Record<Lang, typeof en> = {
     },
     product_backlog: {
       title: "Danke für dein Feedback",
-      body: "Es geht an das Team, das die App entwickelt.",
+      body: "Es geht an das Produktteam.",
     },
     failed: {
       title: "Deine Meldung wurde nicht gesendet",

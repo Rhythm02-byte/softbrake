@@ -22,7 +22,7 @@ const NEXT_STEP = {
   escalate:
     "Tell the rider a person is taking over the report, and not to ride on if they are unsure the bike is safe.",
   support_queue: "Tell the rider the report is with the support team, who work through them in order.",
-  product_backlog: "Thank the rider and say the feedback goes to the team that develops the app.",
+  product_backlog: "Thank the rider and say the feedback goes to the product team.",
 } as const;
 
 const NOT_SENT =
