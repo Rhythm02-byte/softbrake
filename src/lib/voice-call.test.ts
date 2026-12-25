@@ -118,8 +118,8 @@ describe("set_vehicle", () => {
 describe("the assistant", () => {
   it("says in every greeting that it is an AI", () => {
     const { agent: main, language_presets } = agent([]).conversation_config;
-    expect(main.first_message).toMatch(/Mika.*\bAI\b/);
-    expect(language_presets.de.overrides.agent.first_message).toMatch(/Mika.*\bKI\b/);
+    expect(main.first_message).toMatch(/Nico.*\bAI\b/);
+    expect(language_presets.de.overrides.agent.first_message).toMatch(/Nico.*\bKI\b/);
   });
 });
 

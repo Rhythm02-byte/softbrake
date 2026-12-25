@@ -69,7 +69,7 @@ export const agent = (toolIds) => ({
   conversation_config: {
     agent: {
       language: "en",
-      first_message: "Hi, I'm Mika, your AI assistant, and I'm here to help with your bike. Which bike do you ride, what year is it, and what's wrong?",
+      first_message: "Hi, I'm Nico, your AI assistant, and I'm here to help with your bike. Which bike do you ride, what year is it, and what's wrong?",
       prompt: {
         prompt: read("./prompt.md"),
         tool_ids: toolIds,
@@ -84,7 +84,7 @@ export const agent = (toolIds) => ({
         overrides: {
           agent: {
             language: "de",
-            first_message: "Hi, ich bin Mika, deine KI-Assistenz, und ich helfe dir mit deinem Motorrad. Was fährst du, welches Baujahr, und was ist los?",
+            first_message: "Hi, ich bin Nico, deine KI-Assistenz, und ich helfe dir mit deinem Motorrad. Was fährst du, welches Baujahr, und was ist los?",
           },
         },
       },
