@@ -1,0 +1,64 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import data from "./parts.json";
+import { PARTS, partsFor } from "./parts";
+import { CATEGORIES } from "./routing";
+
+type Gltf = {
+  nodes: { name: string; mesh?: number }[];
+  meshes: { primitives: { indices: number }[] }[];
+  accessors: { count: number }[];
+};
+
+/** A .glb is a 12-byte header, then a JSON chunk: 4-byte length, 4-byte type, data. */
+function readGlb(path: string): Gltf {
+  const file = readFileSync(path);
+  expect(file.toString("ascii", 0, 4)).toBe("glTF");
+  return JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
+}
+
+describe("bike.glb", () => {
+  const bike = readGlb("public/models/bike.glb");
+
+  it.each(PARTS)("has a visible object named %s", (part) => {
+    const matches = bike.nodes.filter((node) => node.name === part);
+    expect(matches).toHaveLength(1);
+    expect(matches[0].mesh).toBeDefined();
+  });
+
+  it("stays light enough for a phone", () => {
+    const triangles = bike.meshes
+      .flatMap((mesh) => mesh.primitives)
+      .reduce((sum, primitive) => sum + bike.accessors[primitive.indices].count / 3, 0);
+    expect(triangles).toBeLessThan(80_000);
+  });
+});
+
+describe("partsFor", () => {
+  it("only names parts that exist, for every term and category", () => {
+    const used = [...Object.values(data.bySafetyTerm), ...Object.values(data.byCategory)].flat();
+    expect(used.filter((part) => !(PARTS as string[]).includes(part))).toEqual([]);
+    expect(Object.keys(data.byCategory).sort()).toEqual([...CATEGORIES].sort());
+  });
+
+  it("follows the category when there are no safety terms", () => {
+    expect(partsFor("connectivity")).toEqual(["telematics_unit"]);
+    expect(partsFor("account")).toEqual([]);
+  });
+
+  it("lets safety terms override the category", () => {
+    expect(partsFor("app_bug", ["brakes"])).toEqual(["brake_front", "brake_rear"]);
+  });
+
+  it("combines several terms without repeats", () => {
+    expect(partsFor("safety", ["emergency call", "accident", "tyres"])).toEqual([
+      "dashboard",
+      "tyre_front",
+      "tyre_rear",
+    ]);
+  });
+
+  it("ignores a safety term it does not know and falls back to the category", () => {
+    expect(partsFor("navigation", ["something new"])).toEqual(["dashboard"]);
+  });
+});
