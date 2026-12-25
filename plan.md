@@ -107,8 +107,11 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] If a call ends before the agent filed a report, the app files the rider's words itself
 - [x] Typed fallback: the text box from Phase 3. It skips the agent, so it works without ElevenLabs and uses no minutes.
 - [x] EU data residency: Enterprise plans only, so not available here
-- [ ] Create the ElevenLabs account and API key, add the key to `.env.local`, run `npm run agent:setup`
-- [ ] First real calls: one German, one English, one that asks for a person. Not done yet, so the voice part is untested end to end.
+- [x] Create the ElevenLabs account and API key, add the key to `.env.local`, run `npm run agent:setup`
+- [x] First real call, in English (2026-12-25): "My front brakes feel soft" reached a person 4.1 s after the sentence was finished. The call took 53 s and 799 credits.
+- [x] Fixed after that call: the agent refused a complaint about a hard seat instead of filing it, and the part the rider named was replaced by both brakes when triage answered
+- [x] A line that moves with the rider's and the assistant's voice, so the rider sees the call is alive
+- [ ] Two more real calls: one German, one that asks for a person
 
 ### Phase 5: support dashboard (half a day)
 - [x] `/dashboard`: live ticket list, escalated tickets first, then by urgency

@@ -6,6 +6,7 @@ import {
   useConversationMode,
 } from "@elevenlabs/react";
 import { useEffect, useRef, useState } from "react";
+import { LevelLine } from "./LevelLine";
 import { escalateTicket, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { createCall, type CallHandlers } from "@/lib/voice-call";
@@ -43,7 +44,7 @@ async function microphoneAllowed(): Promise<boolean> {
 
 function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFailed }: Props) {
   const t = MESSAGES[lang];
-  const { startSession, endSession } = useConversationControls();
+  const { startSession, endSession, getInputVolume, getOutputVolume } = useConversationControls();
   const { isSpeaking } = useConversationMode();
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<Problem>(null);
@@ -120,6 +121,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onFa
         <p aria-live="polite" className="font-display text-status font-semibold text-balance lg:text-status-wide">
           {status === "connecting" ? t.connecting : isSpeaking ? t.speaking : t.listening}
         </p>
+        {status === "talking" && <LevelLine getLevel={isSpeaking ? getOutputVolume : getInputVolume} />}
         <button
           type="button"
           onClick={() => finish.current?.()}

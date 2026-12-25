@@ -44,6 +44,7 @@ export function createCall({
   const tickets: string[] = [];
   let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
+  let named: Part | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
   let ended = false;
@@ -53,6 +54,9 @@ export function createCall({
     if (shown?.route === "escalate" && reply.route !== "escalate") return;
     shown = reply;
     onReply(reply);
+    // Triage can't tell front from rear, but a rider who said "front brake" can. The ticket
+    // keeps both.
+    if (named && reply.parts.includes(named)) onHighlight([named]);
   }
 
   /** Support reads along during the call, so this runs after every sentence, one at a time. */
@@ -96,7 +100,8 @@ export function createCall({
       if (!(PARTS as unknown[]).includes(part)) {
         return answer({ error: `Unknown part. Use one of: ${PARTS.join(", ")}` });
       }
-      onHighlight([part as Part]);
+      named = part as Part;
+      onHighlight([named]);
       return answer({ ok: true });
     },
 
