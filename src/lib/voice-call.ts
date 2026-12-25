@@ -3,6 +3,7 @@
 // Safety does not depend on the voice agent: tickets, highlights and escalation come from
 // /api/triage, and if a call ends before the agent filed a report, the app files it.
 import { PARTS, type Part } from "./parts";
+import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
 
 type Params = Record<string, unknown>;
@@ -10,6 +11,7 @@ type Params = Record<string, unknown>;
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
   escalate: (ticketId: string) => Promise<unknown>;
+  saveTranscript: (ticketId: string, lines: TranscriptLine[]) => Promise<unknown>;
   onReply: (reply: TriageReply) => void;
   onHighlight: (parts: Part[]) => void;
   /** The rider's words could not be saved. */
@@ -29,8 +31,18 @@ const NOT_SENT =
 const answer = (value: object) => JSON.stringify(value);
 const asText = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-export function createCall({ send, escalate, onReply, onHighlight, onFailed }: CallHandlers) {
+export function createCall({
+  send,
+  escalate,
+  saveTranscript,
+  onReply,
+  onHighlight,
+  onFailed,
+}: CallHandlers) {
   const heard: string[] = [];
+  const transcript: TranscriptLine[] = [];
+  const tickets: string[] = [];
+  let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
@@ -43,9 +55,22 @@ export function createCall({ send, escalate, onReply, onHighlight, onFailed }: C
     onReply(reply);
   }
 
+  /** Support reads along during the call, so this runs after every sentence, one at a time. */
+  function shareTranscript() {
+    const lines = [...transcript];
+    if (lines.length === 0) return;
+    for (const id of tickets) {
+      saving = saving
+        .then(() => saveTranscript(id, lines))
+        .catch((error) => console.error("Transcript not saved:", error));
+    }
+  }
+
   function file(text: string): Promise<TriageReply> {
     const report = send(text).then((reply) => {
       latestTicket = reply.ticket_id;
+      tickets.push(reply.ticket_id);
+      shareTranscript();
       show(reply);
       return reply;
     });
@@ -95,9 +120,13 @@ export function createCall({ send, escalate, onReply, onHighlight, onFailed }: C
 
   return {
     tools,
-    /** Call with each finished sentence from the rider. */
-    hear(text: string) {
-      if (text.trim()) heard.push(text.trim());
+    /** Call with each finished sentence, from the rider ("user") or the agent. */
+    hear(text: string, role: TranscriptLine["role"] = "user") {
+      const said = text.trim();
+      if (!said) return;
+      if (role === "user") heard.push(said);
+      transcript.push({ role, text: said });
+      shareTranscript();
     },
     /** Call when the call is over, for any reason. Files the rider's words if nothing was filed. */
     async end() {

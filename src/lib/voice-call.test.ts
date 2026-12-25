@@ -19,6 +19,7 @@ function setup() {
   const app = {
     send: vi.fn(async () => reply()),
     escalate: vi.fn(async () => ({ ok: true })),
+    saveTranscript: vi.fn(async () => ({ ok: true })),
     onReply: vi.fn(),
     onHighlight: vi.fn(),
     onFailed: vi.fn(),
@@ -117,6 +118,39 @@ describe("escalate_to_human", () => {
     const result = JSON.parse(await call.tools.escalate_to_human({ reason: "asked" }));
     expect(result.error).toContain("did NOT go through");
     expect(app.onFailed).toHaveBeenCalled();
+  });
+});
+
+describe("transcript", () => {
+  it("is shared once there is a ticket, and again after each sentence", async () => {
+    const { app, call } = setup();
+    call.hear("What happened?", "agent");
+    call.hear("the app freezes");
+    expect(app.saveTranscript).not.toHaveBeenCalled();
+    await call.tools.triage_issue({ description: "the app freezes" });
+    call.hear("Support has your report.", "agent");
+    await vi.waitFor(() => expect(app.saveTranscript).toHaveBeenCalledTimes(2));
+    expect(app.saveTranscript).toHaveBeenLastCalledWith("t1", [
+      { role: "agent", text: "What happened?" },
+      { role: "user", text: "the app freezes" },
+      { role: "agent", text: "Support has your report." },
+    ]);
+  });
+
+  it("never files the agent's own words as the rider's report", async () => {
+    const { app, call } = setup();
+    call.hear("What happened?", "agent");
+    await call.end();
+    expect(app.send).not.toHaveBeenCalled();
+  });
+
+  it("does not break the call when it can't be saved", async () => {
+    const { app, call } = setup();
+    app.saveTranscript.mockRejectedValue(new Error("down"));
+    call.hear("the app freezes");
+    const result = JSON.parse(await call.tools.triage_issue({ description: "x" }));
+    expect(result.ticket_id).toBe("t1");
+    expect(app.onFailed).not.toHaveBeenCalled();
   });
 });
 
