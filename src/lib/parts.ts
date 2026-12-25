@@ -18,6 +18,13 @@ export function partsFor(category: Category, safetyTerms: readonly string[] = []
   return fromTerms.length > 0 ? [...new Set(fromTerms)] : byCategory[category];
 }
 
+/** Triage can't tell front from rear, so both brakes together read "Brakes", not two findings. */
 export function describeParts(parts: readonly Part[], lang: Lang): string {
-  return parts.map((part) => PART_LABELS[part][lang]).join(", ");
+  const names = parts.map((part) => {
+    const pair = data.pairs.find(
+      (p) => p.parts.includes(part) && p.parts.every((name) => (parts as string[]).includes(name)),
+    );
+    return pair ? pair[lang] : PART_LABELS[part][lang];
+  });
+  return [...new Set(names)].join(", ");
 }

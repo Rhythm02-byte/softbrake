@@ -9,6 +9,10 @@
     "dashboard": { "en": "Dashboard", "de": "Display" },
     "phone_mount": { "en": "Phone", "de": "Handy" }
   },
+  "pairs": [
+    { "parts": ["tyre_front", "tyre_rear"], "en": "Tyres", "de": "Reifen" },
+    { "parts": ["brake_front", "brake_rear"], "en": "Brakes", "de": "Bremsen" }
+  ],
   "bySafetyTerm": {
     "tyres": ["tyre_front", "tyre_rear"],
     "brakes": ["brake_front", "brake_rear"],
