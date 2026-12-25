@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ticketStore } from "@/lib/tickets";
 import { PATCH } from "./[id]/route";
+import { POST as saveBike } from "./[id]/bike/route";
 import { POST as saveTranscript } from "./[id]/transcript/route";
 import { GET } from "./route";
 
@@ -47,6 +48,23 @@ describe("PATCH /api/tickets/[id]", () => {
     [null],
   ])("rejects %j", async (body) => {
     expect((await patch(newTicket(), body)).status).toBe(400);
+  });
+});
+
+describe("POST /api/tickets/[id]/bike", () => {
+  const bike = (id: string, body: unknown) => saveBike(request("POST", body), at(id));
+
+  it("saves the bike", async () => {
+    const id = newTicket();
+    expect((await bike(id, { bike: " Adventure 1300, 2025 " })).status).toBe(200);
+    expect(ticketStore().get(id)?.bike).toBe("Adventure 1300, 2025");
+  });
+
+  it("rejects an empty or very long name, and an unknown ticket", async () => {
+    for (const bad of [null, {}, { bike: " " }, { bike: 1 }, { bike: "x".repeat(201) }]) {
+      expect((await bike(newTicket(), bad)).status).toBe(400);
+    }
+    expect((await bike("nope", { bike: "x" })).status).toBe(404);
   });
 });
 

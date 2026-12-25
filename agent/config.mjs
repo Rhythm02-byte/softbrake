@@ -32,6 +32,14 @@ export const tools = [
     pre_tool_speech: "force", // sorting takes a few seconds, so say a holding line first
   },
   clientTool(
+    "set_bike",
+    "Notes which motorcycle the rider has and shows it in the app. Call it as soon as the rider has named the bike, and again if they correct it.",
+    {
+      name: { type: "string", description: "Make and model, as the rider said them." },
+      year: { type: "string", description: "The model year with four digits, or 'unknown'." },
+    },
+  ),
+  clientTool(
     "show_part",
     "Highlights one part on the 3D motorcycle in the app. Use it only when the rider named that exact part.",
     { part: { type: "string", description: "The part to highlight.", enum: parts } },
@@ -61,7 +69,7 @@ export const agent = (toolIds) => ({
   conversation_config: {
     agent: {
       language: "en",
-      first_message: "Rider support, you're talking to an AI assistant. What happened?",
+      first_message: "Hi, I'm Mika, your AI assistant, and I'm here to help with your bike. Which bike do you ride, what year is it, and what's wrong?",
       prompt: {
         prompt: read("./prompt.md"),
         tool_ids: toolIds,
@@ -76,7 +84,7 @@ export const agent = (toolIds) => ({
         overrides: {
           agent: {
             language: "de",
-            first_message: "Fahrer-Support, du sprichst mit einem KI-Assistenten. Was ist passiert?",
+            first_message: "Hi, ich bin Mika, deine KI-Assistenz, und ich helfe dir mit deinem Motorrad. Was fährst du, welches Baujahr, und was ist los?",
           },
         },
       },

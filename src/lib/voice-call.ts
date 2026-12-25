@@ -8,12 +8,17 @@ import type { TriageReply } from "./triage-reply";
 
 type Params = Record<string, unknown>;
 
+/** What the rider said, not checked against any list. The year is empty if they did not know it. */
+export type SpokenBike = { name: string; year: string };
+
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
   escalate: (ticketId: string) => Promise<unknown>;
   saveTranscript: (ticketId: string, lines: TranscriptLine[]) => Promise<unknown>;
+  saveBike: (ticketId: string, bike: string) => Promise<unknown>;
   onReply: (reply: TriageReply) => void;
   onHighlight: (parts: Part[]) => void;
+  onBike: (bike: SpokenBike) => void;
   /** The rider's words could not be saved. */
   onFailed: (words: string) => void;
 };
@@ -35,8 +40,10 @@ export function createCall({
   send,
   escalate,
   saveTranscript,
+  saveBike,
   onReply,
   onHighlight,
+  onBike,
   onFailed,
 }: CallHandlers) {
   const heard: string[] = [];
@@ -45,6 +52,7 @@ export function createCall({
   let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
   let named: Part | null = null;
+  let bike: SpokenBike | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
   let ended = false;
@@ -70,10 +78,18 @@ export function createCall({
     }
   }
 
+  /** Support can work without the bike's name, so a failure here never stops the call. */
+  function noteBike(ticketId: string) {
+    if (!bike) return;
+    const text = [bike.name, bike.year].filter(Boolean).join(", ");
+    saveBike(ticketId, text).catch((error) => console.error("Bike not saved:", error));
+  }
+
   function file(text: string): Promise<TriageReply> {
     const report = send(text).then((reply) => {
       latestTicket = reply.ticket_id;
       tickets.push(reply.ticket_id);
+      noteBike(reply.ticket_id);
       shareTranscript();
       show(reply);
       return reply;
@@ -94,6 +110,16 @@ export function createCall({
         onFailed(heard.join(" ") || text);
         return answer({ error: NOT_SENT });
       }
+    },
+
+    // Can come before or after the report: a rider with no brakes should not have to name the bike.
+    set_bike({ name, year }: Params) {
+      const spoken = asText(name).slice(0, 150);
+      if (!spoken) return answer({ error: "Ask the rider which bike it is, or carry on without it." });
+      bike = { name: spoken, year: /\b(19|20)\d\d\b/.exec(String(year ?? ""))?.[0] ?? "" };
+      tickets.forEach(noteBike);
+      onBike(bike);
+      return answer({ ok: true });
     },
 
     show_part({ part }: Params) {

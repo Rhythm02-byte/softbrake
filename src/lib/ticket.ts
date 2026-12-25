@@ -18,6 +18,8 @@ export type Ticket = NewTicket & {
   status: Status;
   picked_up_at: string | null;
   resolved_at: string | null;
+  /** Name and year as the rider said them, if they did. */
+  bike: string | null;
   /** Empty for typed reports. */
   transcript: TranscriptLine[];
 };
