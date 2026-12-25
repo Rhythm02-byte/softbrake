@@ -1,11 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { VoiceCall } from "./VoiceCall";
 import { sendReport } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
-import type { Part } from "@/lib/parts";
+import { describeParts, type Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
 
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
@@ -40,6 +40,7 @@ export function RiderScreen() {
   const [state, setState] = useState<State>({ step: "typing" });
   const [highlight, setHighlight] = useState<Part[]>(NO_PARTS);
   const [inCall, setInCall] = useState(false);
+  const sideLabel = useRef<HTMLParagraphElement>(null);
   const sending = state.step === "sending";
 
   function show(reply: TriageReply) {
@@ -104,7 +105,7 @@ export function RiderScreen() {
         ))}
       </div>
 
-      <BikeViewer highlight={highlight} lang={lang} />
+      <BikeViewer highlight={highlight} lang={lang} sideLabel={sideLabel} />
 
       <div className="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
         {state.step === "typing" && !inCall && (
@@ -172,7 +173,19 @@ export function RiderScreen() {
           </form>
         )}
 
-        <footer className="mt-auto pt-3 text-note text-quiet">{t.demo}</footer>
+        {/* On wide screens the red line from the bike ends here. */}
+        <div aria-live="polite" className="mt-auto hidden pt-3 lg:block">
+          {highlight.length > 0 && (
+            <p
+              ref={sideLabel}
+              className="w-fit font-display text-[1.75rem] leading-tight font-semibold text-alert"
+            >
+              {`${t.affected}: ${describeParts(highlight, lang)}`}
+            </p>
+          )}
+        </div>
+
+        <footer className="mt-auto pt-3 lg:mt-0 text-note text-quiet">{t.demo}</footer>
       </div>
     </main>
   );

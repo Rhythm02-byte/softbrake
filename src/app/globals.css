@@ -89,6 +89,26 @@ p {
   }
 }
 
+/* The red line from an affected part to its label. It draws itself once the camera has arrived. */
+.part-lines path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+
+.part-lines[data-drawn] path {
+  stroke-dashoffset: 0;
+  visibility: visible;
+  transition: stroke-dashoffset 400ms var(--ease-manual);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part-lines[data-drawn] path {
+    transition: none;
+  }
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-background);
