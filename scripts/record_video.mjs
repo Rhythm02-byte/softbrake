@@ -67,11 +67,14 @@ async function main() {
   await page.goto(app);
   await page.locator("canvas").waitFor();
   // Load every model that is shown, so that the recording doesn't wait for one.
-  for (const id of ["z900", "sr"]) {
+  for (const id of ["z900", "vespa"]) {
     await page.getByLabel("Model", { exact: true }).selectOption(id);
     await pause(1200);
   }
   await page.getByRole("button", { name: "Car", exact: true }).click();
+  await page.getByLabel("Model", { exact: true }).selectOption("model_y");
+  await pause(1200);
+  await page.getByLabel("Model", { exact: true }).selectOption("golf");
   await pause(1200);
   await page.getByRole("button", { name: "Motorcycle", exact: true }).click();
   await pause(1500); // the first picture appears
@@ -108,13 +111,15 @@ async function main() {
   say("Twenty real motorcycles and cars, each as its own 3D model");
   await screen.send("Page.startScreencast", { format: "jpeg", quality: 92 });
   await pause(1200);
-  for (const id of ["z900", "sr"]) {
+  for (const id of ["z900", "vespa"]) {
     await model.selectOption(id);
     await pause(1500);
   }
   await click(button("Car"));
-  await model.selectOption("golf");
-  await pause(1500);
+  for (const id of ["model_y", "golf"]) {
+    await model.selectOption(id);
+    await pause(1500);
+  }
 
   say("Turn the vehicle all the way round");
   await turn(8);
