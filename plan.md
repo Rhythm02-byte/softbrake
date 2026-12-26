@@ -116,7 +116,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] The assistant is called Nico and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
 - [x] Models for the types adventure and naked
-- [ ] Model for the type sport
+- [ ] A general model for the type sport. Only the CBR 650 R and the 675 SR-R have one
 - [x] When the rider names a bike, the name appears over the picture. The picture switches to the closest of our models, for motorcycles and cars (`src/lib/vehicle-match.ts`); an unknown name changes nothing
 - [x] Parts database for the five bikes (`src/lib/bike-parts.json`), shown under the 3D bike, and the voice tool `find_parts`. Every number has its catalogue page. Not covered: BMW rear wheel bolts and tyres, Honda tyres and chain
 - [x] A 3D model for each of the five bikes (`blender/build_top_bikes.py`). Clicking a part on it shows its number and an eBay search
@@ -144,7 +144,8 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Seven more vehicles with the same part names (`blender/build_vehicles.py`, sources in `blender/vehicles.md`)
 - [x] Twenty more types that are common in Germany (`blender/build_fleet.py`, list in `blender/vehicles.md`)
 - [x] Switch between motorcycle and car, with car texts, labels and camera angles
-- [ ] Save the chosen vehicle on the ticket and tell the voice agent (branch `voice-name-bike`)
+- [x] Save the chosen vehicle on the ticket and tell the voice agent
+- [x] The five exact bikes and the 20 types together. Exact names come first, from `src/lib/real-bikes.ts`, for the picture and the parts list
 - [ ] Safety words for cars in `llm-ticket-triage`: the list was written for motorcycles, so words such as airbag, seat belt or steering are not in it
 
 ### Phase 7: demo and README (half a day)

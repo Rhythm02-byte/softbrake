@@ -5,11 +5,6 @@
 | `standard` | Roadster | `bike.glb` | Our own, `build_bike.py` |
 | `cafe` | Classic | `cafe.glb` | https://grab3d.com/models/vehicles/motorcycle/ |
 | `moped` | Moped | `moped.glb` | https://grab3d.com/models/vehicles/moped/ |
-| `gs` | BMW R 1300 GS | `gs.glb` | Our own, `build_top_bikes.py` |
-| `z900` | Kawasaki Z 900 | `z900.glb` | Our own, `build_top_bikes.py` |
-| `cbr` | Honda CBR 650 R | `cbr.glb` | Our own, `build_top_bikes.py` |
-| `sr` | CFMoto 675 SR-R | `sr.glb` | Our own, `build_top_bikes.py` |
-| `z650` | Kawasaki Z 650 | `z650.glb` | Our own, `build_top_bikes.py` |
 | `compact` | Small car | `compact.glb` | https://grab3d.com/models/vehicles/compact-car/ |
 | `estate` | Estate | `estate.glb` | https://grab3d.com/models/vehicles/station-wagon/ |
 | `electric` | Electric | `electric.glb` | https://grab3d.com/models/vehicles/electric-car/ |
@@ -24,6 +19,11 @@
 | `cruiser` | Cruiser | `cruiser.glb` | Our own, `build_fleet.py` |
 | `maxi_scooter` | Large scooter | `maxi_scooter.glb` | Our own, `build_fleet.py` |
 | `electric_scooter` | Electric scooter | `electric_scooter.glb` | Our own, `build_fleet.py` |
+| `gs` | BMW R 1300 GS | `gs.glb` | Our own, `build_top_bikes.py` |
+| `z900` | Kawasaki Z 900 | `z900.glb` | Our own, `build_top_bikes.py` |
+| `cbr` | Honda CBR 650 R | `cbr.glb` | Our own, `build_top_bikes.py` |
+| `sr` | CFMoto 675 SR-R | `sr.glb` | Our own, `build_top_bikes.py` |
+| `z650` | Kawasaki Z 650 | `z650.glb` | Our own, `build_top_bikes.py` |
 | `supermini` | Supermini | `supermini.glb` | Our own, `build_fleet.py` |
 | `hatchback` | Hatchback | `hatchback.glb` | Our own, `build_fleet.py` |
 | `saloon` | Saloon | `saloon.glb` | Our own, `build_fleet.py` |
@@ -40,7 +40,11 @@ Licence of all Grab3D models: CC0 1.0 (https://grab3d.com/license/, checked 2026
 
 What we changed: our teal paint, smaller textures, tyres as separate objects, and added brakes, dashboard screen, phone, crash sensor and connection unit.
 
-To add one: for a free model, add it to `BIKES` or `CARS` in `build_vehicles.py`. For our own, add it to `fleet_bikes.py` or `fleet_cars.py` and run `build_fleet.py`. Then add it to `src/lib/vehicles.ts`. The tests check that every part is there. Use unbranded models only.
+To add one: for a free model, add it to `BIKES` or `CARS` in `build_vehicles.py`. For our own, add it to `fleet_bikes.py` or `fleet_cars.py` and run `build_fleet.py`. For a bike with its own parts list, add it to `build_top_bikes.py`, `src/lib/real-bikes.ts` and `src/lib/bike-parts.json`, with the same name in all of them. Then add it to `src/lib/vehicles.ts`. The tests check that every part is there. Use unbranded models only.
+
+## The five exact bikes
+
+`gs`, `z900`, `cbr`, `sr` and `z650` stand for the five most registered motorcycles in Germany (source: `src/lib/real-bikes.ts`). They follow the type and layout of the real bike, but are simplified drawings without logos, not replicas. They also have the parts a rider can look up, such as the oil filter and the axles. A rider who names one of them sees it; similar bikes, such as the R 1250 GS, show the general type.
 
 ## Why these 20 types
 
