@@ -19,6 +19,7 @@ import {
   Box3,
   Color,
   Mesh,
+  MathUtils,
   MeshStandardMaterial,
   Spherical,
   Vector3,
@@ -157,15 +158,20 @@ function outline(bike: Object3D): Vector3[] {
 
 const isPair = (part: Mark, kind: Kind) => kind === "car" && /^(tyre|brake|headlight)/.test(part);
 
-/** The corners of one part. Of a car's left and right one, only the side we look at. */
+/**
+ * The corners of one part. Of a car's left and right one, only the side we look at. Seen from the
+ * front or the back it moves across, so that the camera doesn't jump while the car turns.
+ */
 function outlineOf(vehicle: Object3D, part: Mark, kind: Kind, view: Vector3): Vector3[] {
   const object = vehicle.getObjectByName(part);
   if (!object) return [];
   vehicle.updateMatrixWorld(true);
   const { min, max } = new Box3().setFromObject(object);
   if (isPair(part, kind)) {
-    if (view.z > 0) min.z = max.z * 0.55;
-    else max.z = min.z * 0.55;
+    const side = MathUtils.clamp((view.z / view.length()) * 3, -1, 1);
+    const outer = max.z;
+    min.z = outer * (side * 0.775 - 0.225);
+    max.z = outer * (side * 0.775 + 0.225);
   }
   return [min.x, max.x].flatMap((x) =>
     [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))),
@@ -334,7 +340,7 @@ function Camera({
   /** Where to stand to look from `direction`: at the whole vehicle, or close to the chosen part. */
   const frame = useCallback(
     (direction: Vector3) => {
-      const part = close ? outlineOf(bike, highlight[0], kind, viewFrom(highlight, kind)) : [];
+      const part = close ? outlineOf(bike, highlight[0], kind, direction) : [];
       const near = part.length > 0;
       const { position, target } = fitCamera(near ? part : points, direction, fov, aspect);
       let distance = position.distanceTo(target);
@@ -526,7 +532,9 @@ function Lines({
       label.height,
     );
     anchors.forEach((anchor, index) => {
-      const { x, y } = anchor.clone().project(camera);
+      const point = anchor.clone();
+      if (isPair(highlight[index], kind)) point.z = Math.abs(point.z) * (camera.position.z < 0 ? -1 : 1);
+      const { x, y } = point.project(camera);
       const path = pathTo(
         box,
         picture.x - origin.x + ((x + 1) / 2) * picture.width,
