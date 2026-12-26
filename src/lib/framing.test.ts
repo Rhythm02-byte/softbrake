@@ -37,3 +37,16 @@ describe("distanceOut", () => {
     expect(distanceOut(car, wheel, new Vector3(0, 1, -1))).toBeCloseTo(1.2 * Math.SQRT2);
   });
 });
+
+it.each([0.6, 1, 1.8, 3])("leaves the same room left and right, above and below (aspect %d)", (aspect) => {
+  const { position, target } = fitCamera(corners, new Vector3(2.2, 0.88, 2.75), 32, aspect);
+  const camera = new PerspectiveCamera(32, aspect);
+  camera.position.copy(position);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  const seen = corners.map((corner) => corner.clone().project(camera));
+  for (const axis of ["x", "y"] as const) {
+    const values = seen.map((point) => point[axis]);
+    expect(Math.max(...values) + Math.min(...values)).toBeCloseTo(0, 3);
+  }
+});

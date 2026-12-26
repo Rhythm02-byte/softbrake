@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { PartNumbers, PartsList } from "./PartsList";
+import { StillImage } from "./StillImage";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
@@ -18,7 +19,11 @@ import type { AskedParts, SpokenVehicle } from "@/lib/voice-call";
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
 const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
   ssr: false,
-  loading: () => <div className="mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120" />,
+  loading: () => (
+    <div className="relative mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120">
+      <StillImage vehicle={DEFAULT_VEHICLE} />
+    </div>
+  ),
 });
 
 if (typeof window !== "undefined") fetchModelEarly(DEFAULT_VEHICLE.model);

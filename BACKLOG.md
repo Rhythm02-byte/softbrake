@@ -14,7 +14,7 @@ Draft from 26 December 2026, from reading the code on `main` (`e4ad314`). Nothin
 ## Better for riders
 
 - [x] **5. Tell front from rear in typed reports.** "My front brake is soft" marks both brakes. On a call the agent can correct this, a typed report can't. *Done when:* clear German and English wording marks one end, and anything unclear still marks both. The route to a person must not change.
-- [ ] **6. Show something while the 3D model loads.** The picture area is empty until the model is there. *Done when:* a still image of the vehicle, in a fixed-size space, is replaced by the model.
+- [x] **6. Show something while the 3D model loads.** The picture area is empty until the model is there. *Done when:* a still image of the vehicle, in a fixed-size space, is replaced by the model.
 
 ## Quality
 

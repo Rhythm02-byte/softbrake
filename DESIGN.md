@@ -110,7 +110,7 @@ Turning: the vehicle turns all the way round, and can be seen from above, down t
 
 Highlight: the affected part turns red and the rest of the bike stays as it is. If the rider's words clearly name one end, only that part is marked: "Front brake". Otherwise brakes and tyres get one line each to front and rear, and the label says "Brakes", because sorting cannot tell them apart.
 
-Fallback: a still render of the same view while the model loads, plus the existing text if 3D is unavailable.
+Fallback: a still render of the same view while the model loads (`public/stills/`, made by `npm run stills`), plus the existing text if 3D is unavailable.
 
 Sources: `blender/build_top_bikes.py` and `blender/build_fleet.py`. Change the scripts, not only the models.
 
