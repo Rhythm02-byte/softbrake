@@ -19,7 +19,7 @@ function readGlb(path: string): Gltf {
   return JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
 }
 
-describe.each(VEHICLES)("$id", ({ model, kind, name }) => {
+describe.each(VEHICLES)("$id", ({ id, model, kind, name }) => {
   const vehicle = readGlb(`public${model}`);
 
   it.each(PARTS)("has a visible object named %s", (part) => {
@@ -37,6 +37,12 @@ describe.each(VEHICLES)("$id", ({ model, kind, name }) => {
   it("has everything a rider can look up", () => {
     const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
     expect(SPOTS.filter((spot) => names.includes(spot))).toEqual(spotsOf(list!, kind));
+  });
+
+  it("has a small still image for the time the model loads (npm run stills)", () => {
+    const image = readFileSync(`public/stills/${id}.webp`);
+    expect(image.toString("ascii", 8, 12)).toBe("WEBP");
+    expect(image.length).toBeLessThan(120_000);
   });
 
   it("stays light enough for a phone", () => {

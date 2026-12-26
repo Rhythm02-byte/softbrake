@@ -1,3 +1,4 @@
+import { answerOrError } from "@/lib/answer";
 import { MOVES, type Status } from "@/lib/ticket";
 import { ticketStore } from "@/lib/tickets";
 
@@ -11,9 +12,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const move = allowed.find(({ to }) => to === body?.to);
   if (!move) return Response.json({ error: "not a possible status change" }, { status: 400 });
 
-  const store = ticketStore();
-  if (store.move(id, from as Status, move.to)) return Response.json(store.get(id));
-  return store.get(id)
-    ? Response.json({ error: "someone else changed this ticket" }, { status: 409 })
-    : Response.json({ error: "no such ticket" }, { status: 404 });
+  return answerOrError("change the status", () => {
+    const store = ticketStore();
+    if (store.move(id, from as Status, move.to)) return Response.json(store.get(id));
+    return store.get(id)
+      ? Response.json({ error: "someone else changed this ticket" }, { status: 409 })
+      : Response.json({ error: "no such ticket" }, { status: 404 });
+  });
 }

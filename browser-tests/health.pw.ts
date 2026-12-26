@@ -80,6 +80,25 @@ test("an unknown address shows the not-found page", async ({ page }) => {
   await expect(page.getByText("This page could not be found.")).toBeVisible();
 });
 
+test("a still image stands in for the vehicle until its model is there", async ({ page }) => {
+  let load = () => {};
+  const wait = new Promise<void>((done) => (load = done));
+  await page.route("**/*.glb", async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await openWithPicture(page);
+  const still = page.locator("img.still");
+  const loaded = () => still.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0);
+  await expect(still).toHaveAttribute("src", "/stills/gs.webp");
+  await expect.poll(loaded).toBe(true);
+  await page.getByRole("button", { name: "Car", exact: true }).click();
+  await expect(still).toHaveAttribute("src", "/stills/golf.webp");
+  await expect.poll(loaded).toBe(true);
+  load();
+  await expect(still).toHaveCount(0);
+});
+
 test("the 3D model is downloaded only once", async ({ page }) => {
   const downloads: string[] = [];
   page.on("request", (request) => {

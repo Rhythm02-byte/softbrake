@@ -3,10 +3,11 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { PartNumbers, PartsList } from "./PartsList";
+import { StillImage } from "./StillImage";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
-import { fittingVersions, partsVehicle, partsVersions, specAt, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
+import { fittingVersions, partsVehicle, partsVersions, specAt, vehicleText, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { fetchModelEarly } from "@/lib/model-file";
 import { describeParts, type Part } from "@/lib/parts";
@@ -18,7 +19,11 @@ import type { AskedParts, SpokenVehicle } from "@/lib/voice-call";
 // The 3D code is large, so it loads after the page itself. The empty box keeps its space.
 const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.BikeViewer), {
   ssr: false,
-  loading: () => <div className="mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120" />,
+  loading: () => (
+    <div className="relative mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120">
+      <StillImage vehicle={DEFAULT_VEHICLE} />
+    </div>
+  ),
 });
 
 if (typeof window !== "undefined") fetchModelEarly(DEFAULT_VEHICLE.model);
@@ -79,8 +84,8 @@ export function RiderScreen() {
       const reply = await sendReport(text);
       show(reply);
       // Only a real choice is saved: the picture the page starts with says nothing about the rider.
-      if (picked) {
-        saveVehicle(reply.ticket_id, vehicleName).catch((error) =>
+      if (picked || spoken || version) {
+        saveVehicle(reply.ticket_id, vehicleText(vehicleName, spoken?.year, version)).catch((error) =>
           console.error("Vehicle not saved:", error),
         );
       }
@@ -150,12 +155,15 @@ export function RiderScreen() {
             key={code}
             type="button"
             lang={code}
-            aria-label={code === "de" ? "Deutsch (DE)" : "English (EN)"}
             aria-pressed={lang === code}
             onClick={() => setChosenLang(code)}
             className="min-h-11 min-w-11 px-2 text-note text-quiet underline-offset-8 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
           >
-            <span className="sm:hidden">{code.toUpperCase()}</span>
+            {/* Voice control needs a name that starts with the text on the button. */}
+            <span className="sm:hidden">
+              {code.toUpperCase()}
+              <span className="sr-only">, {code === "de" ? "Deutsch" : "English"}</span>
+            </span>
             <span className="hidden sm:inline">{code === "de" ? "Deutsch" : "English"}</span>
           </button>
         ))}

@@ -18,12 +18,12 @@ A rider at the roadside wears gloves and a helmet, and often can't name the faul
 
 ## Results
 
-30 labelled, invented motorcycle tickets went through the running app (`npm run eval`, 25 December 2026, Llama 3.1 8B):
+30 labelled, invented motorcycle tickets went through the running app (`npm run eval`, 26 December 2026, Llama 3.1 8B):
 
 | Measure | Target | Result |
 |---|---|---|
 | Urgent tickets sent to a person | 10 of 10 | **10 of 10** |
-| Slowest urgent ticket | under 10 s | **5.2 s** |
+| Slowest urgent ticket | under 10 s | **2.7 s** |
 | Right parts highlighted, urgent tickets | at least 9 of 10 | **10 of 10** (for 3, the right answer is no part) |
 | Correct route, all tickets | none set | 27 of 30 |
 | Sorting service switched off | all go to a person | **30 of 30**, all saved |
@@ -75,7 +75,8 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 424 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
+| `npm test` | 796 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
+| `npm run test:browsers` | Tests the pages in Chromium, Firefox, WebKit and two phone sizes, about 2 minutes; needs `npx playwright install` once |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
 | `npm run demo:video` | Records the feature tour again; needs the same |

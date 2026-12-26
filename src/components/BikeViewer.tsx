@@ -29,8 +29,9 @@ import {
   type Object3D,
   type PerspectiveCamera,
 } from "three";
-import { distanceOut, fitCamera } from "@/lib/framing";
+import { distanceOut, fitCamera, FOV, WHOLE } from "@/lib/framing";
 import { messagesFor, type Lang } from "@/lib/messages";
+import { StillImage } from "./StillImage";
 import { earlyModelFile } from "@/lib/model-file";
 import { SPOT_NAMES, spotOf, type Spot } from "@/lib/vehicle-parts";
 import { describeParts, type Part } from "@/lib/parts";
@@ -39,7 +40,6 @@ import { nearestTurn, wheelMeans } from "@/lib/wheel";
 
 // Directions to look from. Every vehicle faces +x and its right side is +z.
 // The distance is worked out from the picture's shape, so the vehicle is never cut off.
-const WHOLE = new Vector3(2.2, 0.88, 2.75);
 /** How far the rider can zoom out, as a multiple of the distance that just fits the vehicle. */
 const MAX_ZOOM_OUT = 2.15;
 
@@ -210,6 +210,7 @@ function Scene({
   close,
   onSpot,
   turn,
+  onDrawn,
   ...overlay
 }: {
   vehicle: Vehicle;
@@ -218,11 +219,20 @@ function Scene({
   close: boolean;
   onSpot?: (spot: Spot) => void;
   turn: Ref<Turn>;
+  /** The model is in the picture. */
+  onDrawn: () => void;
 } & Overlay) {
   const early = earlyModelFile(vehicle.model);
   const { scene } = useGLTF(early ? use(early) : vehicle.model, false, false);
   const { kind, paint } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene, paint), [scene, paint]);
+  // The first frame is drawn after this effect, and is on screen one frame later.
+  useEffect(() => {
+    let wait = requestAnimationFrame(() => {
+      wait = requestAnimationFrame(onDrawn);
+    });
+    return () => cancelAnimationFrame(wait);
+  }, [bike, onDrawn]);
   return (
     <>
       <Bike bike={bike} kind={kind} highlight={highlight} glow={glow} onSpot={onSpot} />
@@ -629,6 +639,8 @@ export function BikeViewer({
   const lines = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLSpanElement>(null);
   const turn = useRef<Turn>(null);
+  const [drawn, setDrawn] = useState<string | null>(null);
+  const onDrawn = useCallback(() => setDrawn(vehicle.id), [vehicle.id]);
   const beside = chosen ? undefined : sideLabel;
   const labels = useMemo(() => (beside ? [beside, caption] : [caption]), [beside]);
   const marked = useMemo<readonly Mark[]>(() => (chosen ? [chosen] : highlight), [chosen, highlight]);
@@ -637,11 +649,12 @@ export function BikeViewer({
       <div className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-96 lg:flex-1">
         <div role="img" aria-label={t.picture} className="absolute inset-0">
           <PictureBoundary message={t.noPicture} model={vehicle.model}>
+            {drawn !== vehicle.id && <StillImage vehicle={vehicle} />}
             {/* "demand": draw only when something changes, not 60 times a second. */}
             <Canvas
               frameloop="demand"
               className="!absolute inset-0"
-              camera={{ position: WHOLE.toArray(), fov: 32 }}
+              camera={{ position: WHOLE.toArray(), fov: FOV }}
               dpr={[1, 2]}
             >
               {/* The key starts each vehicle with its own camera and shadow. */}
@@ -653,6 +666,7 @@ export function BikeViewer({
                   close={chosen !== null}
                   onSpot={onSpot}
                   turn={turn}
+                  onDrawn={onDrawn}
                   lines={lines}
                   labels={labels}
                 />

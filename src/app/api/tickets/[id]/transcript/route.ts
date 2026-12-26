@@ -1,3 +1,4 @@
+import { answerOrError } from "@/lib/answer";
 import type { TranscriptLine } from "@/lib/ticket";
 import { ticketStore } from "@/lib/tickets";
 
@@ -23,11 +24,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!Array.isArray(lines) || lines.length > MAX_LINES || !lines.every(isLine)) {
     return Response.json({ error: "not a transcript" }, { status: 400 });
   }
-  const saved = ticketStore().setTranscript(
-    id,
-    lines.map(({ role, text, at }) => ({ role, text, ...(at && { at }) })),
+  return answerOrError("save the transcript", () =>
+    ticketStore().setTranscript(
+      id,
+      lines.map(({ role, text, at }) => ({ role, text, ...(at && { at }) })),
+    )
+      ? Response.json({ ok: true })
+      : Response.json({ error: "no such ticket" }, { status: 404 }),
   );
-  return saved
-    ? Response.json({ ok: true })
-    : Response.json({ error: "no such ticket" }, { status: 404 });
 }
