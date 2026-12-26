@@ -1,12 +1,14 @@
 // The motorcycles and cars that have a 3D model and a parts list of their own.
 // Names only: no logos and no copies of the real designs (see "Brands" in CLAUDE.md).
 //
-// The five most registered of each in Germany in 2026, in order.
+// The best-selling ones in Germany in 2026. Motorcycles: numbers 1 to 8 and 11, and the number 1 scooter.
+// Cars: numbers 1 to 5.
 // Motorcycles, January to September: https://ivm-ev.de/assets/Uploads/IVM-Performance-2026-10.pdf
 // Cars, January to November: https://www.focus2move.com/germany-best-selling-cars/
 
 // The patterns run on the spoken name without spaces and punctuation. "RS" models are other bikes,
-// and an older Golf or an estate has other parts, so neither counts as the Golf 8. Versions built since
+// and an older Golf or an estate has other parts, so neither counts as the Golf 8. The same goes for the
+// MT-07 with automatic gears (Y-AMT) and the special Ténérés, such as the World Raid. Versions built since
 // 2021 share one name here, such as the Tiguan 2 and 3: vehicle-parts.ts keeps their numbers apart.
 const NAMES: { name: string; pattern: RegExp }[] = [
   { name: "BMW R 1300 GS", pattern: /r1300gs/ },
@@ -14,6 +16,11 @@ const NAMES: { name: string; pattern: RegExp }[] = [
   { name: "Honda CBR 650 R", pattern: /cbr650r/ },
   { name: "CFMoto 675 SR-R", pattern: /675sr/ },
   { name: "Kawasaki Z 650", pattern: /z650(?!rs|\d)/ },
+  { name: "Vespa GTS 310", pattern: /gts(super(tech|sport)?)?310/ },
+  { name: "Yamaha MT-07", pattern: /mt(07|7(?!\d))(?!yamt|tracer)/ },
+  { name: "Honda CB 750 Hornet", pattern: /cb750hornet|hornet(cb)?750/ },
+  { name: "Yamaha Ténéré 700", pattern: /(tenere|xtz|^t|yamahat)700(?!worldraid|rally|extreme|explore)/ },
+  { name: "CFMoto 450 MT", pattern: /(?<!\d)450mt/ },
   { name: "VW Golf 8", pattern: /(?<!e)golf(8|viii)?(?!1(?!\d)|[2-7]|[iv]|plus|sportsvan|cabrio|alltrack|kombi|estate)/ },
   { name: "VW T-Roc", pattern: /troc(?!cabrio)/ },
   { name: "VW Tiguan", pattern: /tiguan(?!allspace|limited|1(?!\d)|i(?!i))/ },

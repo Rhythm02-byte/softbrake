@@ -53,6 +53,8 @@ export type PartsVehicle = {
   specs: Spec[];
   /** Spots this bike does not have, such as a chain on a bike with a drive shaft. */
   without?: Spot[];
+  /** The wheels are screwed to a hub, as on a car. Then the usual sentence about axles is wrong. */
+  wheelsOnHub?: boolean;
 };
 
 export const PARTS_LISTS = data.vehicles as PartsVehicle[];

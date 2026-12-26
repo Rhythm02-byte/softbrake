@@ -105,7 +105,7 @@ async function main() {
     }
   }
 
-  say("Ten real motorcycles and cars, each as its own 3D model");
+  say("Fifteen real motorcycles and cars, each as its own 3D model");
   await screen.send("Page.startScreencast", { format: "jpeg", quality: 92 });
   await pause(1200);
   for (const id of ["z900", "sr"]) {

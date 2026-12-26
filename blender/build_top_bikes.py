@@ -1,4 +1,4 @@
-"""Builds the five most registered motorcycles in Germany as our own simplified models.
+"""Builds the ten motorcycles as our own simplified models.
 
 Run from the repo folder, in the background, so an open Blender window is not touched:
     blender -b --python-exit-code 1 -P blender/build_top_bikes.py -- [--preview FOLDER] [NAME ...]
@@ -80,12 +80,17 @@ def both(make):
 
 def wheels(s):
     for end in ("front", "rear"):
-        c, radius, half = s[end], s[f"{end}_radius"], 0.06 if end == "front" else s["rear_half"]
+        c, radius, half = s[end], s[f"{end}_radius"], s.get("front_half", 0.06) if end == "front" else s["rear_half"]
         torus(f"tyre_{end}", c, radius - half, half, "rubber", seg=64)
         rim = radius - 2 * half + 0.012
         bits = [torus("rim", c, rim, 0.014, "black", ring=10),
                 rod("barrel", c - V((0, half * 0.6, 0)), c + V((0, half * 0.6, 0)), rim * 0.24, "black", 28)]
-        for i in range(5):  # five pairs of cast spokes
+        for i in range(18 if s.get("wire") else 0):  # crossed wires from both sides of the hub
+            for k in (1, -1):
+                a = 2 * math.pi * (i + 0.25 * k) / 18
+                start = c + V((math.cos(a + 0.9 * k), 0, math.sin(a + 0.9 * k))) * rim * 0.2 + V((0, half * 0.5 * k, 0))
+                bits.append(rod("spoke", start, c + V((math.cos(a), 0, math.sin(a))) * rim, 0.0032, "steel", 6))
+        for i in range(0 if s.get("wire") else 5):  # five pairs of cast spokes
             for spread in (-0.16, 0.16):
                 a = 2 * math.pi * i / 5 + 0.3
                 start = c + V((math.cos(a), 0, math.sin(a))) * rim * 0.2
@@ -95,14 +100,14 @@ def wheels(s):
 
         discs = []
         size = s["front_disc"] if end == "front" else s["rear_disc"]
-        for y in (-0.078, 0.078) if end == "front" else (s["rear_disc_side"] * 0.085,):
+        for y in s.get("front_discs", (-0.078, 0.078)) if end == "front" else (s["rear_disc_side"] * 0.085,):
             at = c + V((0, y, 0))
             discs.append(torus("ring", at, size * 0.82, 0.004, "steel", ring=8))
             ring = rod("disc", at - V((0, 0.0025, 0)), at + V((0, 0.0025, 0)), size, "steel", 56)
             carrier = rod("carrier", at - V((0, 0.004, 0)), at + V((0, 0.004, 0)), size * 0.6, "dark_metal", 40)
             discs += [ring, carrier]
             back = V((-0.72, 0, 0.62)) if end == "front" else V((0.55, 0, 0.72))
-            discs.append(box("caliper", at + back * size, (0.05, 0.05, 0.1), "gold" if end == "front" else "dark_metal",
+            discs.append(box("caliper", at + back * size, (0.05, 0.05, 0.1), "gold" if end == "front" and s["fork_colour"] == "gold" else "dark_metal",
                              tilt=-38 if end == "front" else 40, bevel=0.012))
         join(f"brake_{end}", *discs)
 
@@ -299,7 +304,7 @@ def twin_spar(s):
 
 
 def guards(s):
-    front = [kit.mudguard("m", s["front"], s["front_radius"] + 0.022, 52, 158, 0.068, s["guard"])]
+    front = [kit.mudguard("m", s["front"], s["front_radius"] + 0.022, *s.get("guard_arc", (52, 158)), 0.068, s["guard"])]
     for k in (1, -1):
         front.append(rod("stay", s["front"] + V((-0.03, 0.09 * k, 0.12)), s["front"] + V((-0.08, 0.062 * k, s["front_radius"])), 0.01, s["guard"], 10))
     join("mudguard_front", *front)
@@ -491,7 +496,232 @@ def boxer_engine(s):
     join("skid_plate", *patch("plate", [[(x + 0.27, 0.0, z - 0.02), (x + 0.26, 0.09, z - 0.03)], [(x + 0.2, 0.0, z - 0.19), (x + 0.2, 0.11, z - 0.18)], [(x - 0.1, 0.0, z - 0.235), (x - 0.1, 0.11, z - 0.225)]], "steel", 0.006))
 
 
-# --- the five --------------------------------------------------------------
+def street_body(s):
+    """The two middleweight naked bikes: bare engine, no belly pan, and a face of their own."""
+    hornet = s["face"] == "sharp"
+    if hornet:  # a flat wing that runs from beside the fork to a point at the seat
+        join("tank", *patch("tank", [
+            [(0.35, 0, 0.93), (0.24, 0, 1.0), (0.08, 0, 1.0), (-0.07, 0, 0.92), (-0.18, 0, 0.83)],
+            [(0.36, 0.07, 0.92), (0.24, 0.12, 0.985), (0.08, 0.12, 0.98), (-0.07, 0.085, 0.905), (-0.18, 0.055, 0.82)],
+            [(0.43, 0.12, 0.88), (0.26, 0.19, 0.905), (0.08, 0.17, 0.885), (-0.08, 0.11, 0.84), (-0.19, 0.08, 0.785)],
+            [(0.36, 0.1, 0.8), (0.24, 0.15, 0.8), (0.08, 0.14, 0.79), (-0.07, 0.105, 0.765), (-0.19, 0.08, 0.735)]], "paint"),
+             rod("cap", (0.16, 0, 0.995), (0.16, 0, 1.015), 0.034, "steel", 28))
+        join("shrouds", *patch("wing", [
+            [(0.54, 0.15, 0.9), (0.38, 0.2, 0.9), (0.2, 0.195, 0.875), (0.02, 0.15, 0.82)],
+            [(0.52, 0.165, 0.85), (0.38, 0.215, 0.845), (0.2, 0.2, 0.83), (0.02, 0.15, 0.8)],
+            [(0.42, 0.15, 0.745), (0.34, 0.185, 0.76), (0.2, 0.175, 0.785), (0.03, 0.14, 0.785)]], "paint"),
+             *patch("inlay", [[(0.42, 0.148, 0.745), (0.34, 0.183, 0.76), (0.24, 0.17, 0.775)],
+                              [(0.36, 0.14, 0.62), (0.31, 0.16, 0.64), (0.24, 0.15, 0.7)]], "black"))
+        seat_and_tail(kick=0.0)
+    else:  # a tall round tank between two deep air scoops
+        join("tank", *patch("tank", [
+            [(0.33, 0, 0.94), (0.22, 0, 1.035), (0.06, 0, 1.035), (-0.08, 0, 0.94), (-0.19, 0, 0.84)],
+            [(0.33, 0.07, 0.93), (0.22, 0.115, 1.01), (0.06, 0.125, 1.005), (-0.08, 0.09, 0.92), (-0.19, 0.06, 0.825)],
+            [(0.33, 0.09, 0.86), (0.22, 0.17, 0.9), (0.06, 0.17, 0.895), (-0.08, 0.115, 0.845), (-0.19, 0.08, 0.785)],
+            [(0.32, 0.09, 0.77), (0.22, 0.135, 0.775), (0.06, 0.14, 0.78), (-0.08, 0.11, 0.765), (-0.19, 0.085, 0.735)]], "paint", soft=True),
+             rod("cap", (0.14, 0, 1.03), (0.14, 0, 1.05), 0.034, "steel", 28))
+        join("shrouds", *patch("scoop", [
+            [(0.44, 0.15, 0.94), (0.33, 0.18, 0.955), (0.17, 0.17, 0.915), (0.03, 0.145, 0.86)],
+            [(0.49, 0.175, 0.865), (0.35, 0.21, 0.86), (0.17, 0.19, 0.84), (0.02, 0.15, 0.815)],
+            [(0.45, 0.165, 0.8), (0.34, 0.195, 0.79), (0.18, 0.175, 0.79), (0.04, 0.145, 0.785)]], "paint"),
+             *patch("inlay", [[(0.44, 0.16, 0.8), (0.34, 0.19, 0.79), (0.22, 0.17, 0.79)], [(0.38, 0.14, 0.67), (0.32, 0.16, 0.68), (0.24, 0.15, 0.73)]], "black"),
+             *patch("intake", [[(0.445, 0.14, 0.93), (0.43, 0.07, 0.92)], [(0.475, 0.165, 0.86), (0.45, 0.08, 0.86)],
+                               [(0.43, 0.145, 0.75), (0.42, 0.07, 0.76)]], "black"))
+        seat_and_tail(kick=-0.03)
+    m = s["mask"]
+    at = V((m[0], 0, m[1]))
+    if hornet:  # wide and low, two slanted lamps under a pointed brow
+        join("mask", *patch("mask", [
+            [(-0.13, 0, 0.12), (-0.02, 0, 0.09), (0.085, 0, 0.03)],
+            [(-0.14, 0.1, 0.1), (-0.04, 0.1, 0.075), (0.06, 0.06, 0.028)],
+            [(-0.13, 0.145, 0.045), (-0.03, 0.13, 0.03), (0.055, 0.072, 0.008)]], "paint", shift=m),
+             *patch("chin", [[(-0.12, 0.13, 0.03), (-0.02, 0.115, 0.015), (0.05, 0.06, 0.0)],
+                             [(-0.08, 0.07, -0.09), (-0.01, 0.055, -0.085), (0.03, 0.03, -0.07)],
+                             [(-0.08, 0, -0.1), (-0.01, 0, -0.095), (0.03, 0, -0.08)]], "black", shift=m),
+             *patch("face", [[(0.05, 0, 0.02), (0.045, 0.06, 0.012)], [(0.03, 0, -0.078), (0.03, 0.03, -0.07)]], "black", shift=m))
+        join("headlight", *both(lambda k: [lens("lamp", at + V((0.035, 0.066 * k, -0.008)), (0.085, 0.02), -4, 30 * k, 26 * k)]),
+             lens("low", at + V((0.03, 0, -0.045)), (0.045, 0.02), 4))
+    else:  # tall and narrow, one round lamp with a short light bar on each side
+        join("mask", *patch("mask", [
+            [(-0.085, 0, 0.15), (-0.03, 0, 0.125), (0.03, 0, 0.08)],
+            [(-0.09, 0.07, 0.125), (-0.03, 0.065, 0.105), (0.025, 0.05, 0.07)],
+            [(-0.075, 0.1, 0.03), (-0.02, 0.09, 0.015), (0.04, 0.065, 0.0)],
+            [(-0.03, 0.065, -0.07), (0.0, 0.06, -0.078), (0.03, 0.045, -0.08)],
+            [(-0.02, 0, -0.09), (0.005, 0, -0.095), (0.025, 0, -0.095)]], "paint", shift=m),
+             *patch("face", [[(0.03, 0, 0.075), (0.026, 0.048, 0.065)], [(0.044, 0, 0.0), (0.042, 0.063, 0.0)], [(0.028, 0, -0.09), (0.032, 0.042, -0.076)]], "black", shift=m))
+        ring = at + V((0.04, 0, -0.03))
+        join("headlight", rod("case", ring - V((0.03, 0, 0)), ring + V((0.012, 0, 0)), 0.046, "black", 36),
+             rod("lamp", ring, ring + V((0.018, 0, 0)), 0.036, "lamp", 36),
+             *both(lambda k: [lens("bar", at + V((0.032, 0.046 * k, 0.045)), (0.014, 0.05), -10, 14 * k, 18 * k)]))
+
+
+def rally_body(s):
+    """Long travel, wire wheels and a flat seat. `tower`: a tall upright face; otherwise a beak and a low lamp."""
+    tower = s["face"] == "tower"
+    slim = 0.88 if tower else 1.06
+    join("tank", *patch("tank", [
+        [(0.38, 0, 1.03), (0.27, 0, 1.1), (0.12, 0, 1.095), (-0.02, 0, 1.0), (-0.12, 0, 0.945)],
+        [(0.38, 0.07 * slim, 1.02), (0.27, 0.11 * slim, 1.08), (0.12, 0.12 * slim, 1.07), (-0.02, 0.095, 0.985), (-0.12, 0.07, 0.935)],
+        [(0.4, 0.12 * slim, 0.95), (0.28, 0.185 * slim, 0.965), (0.12, 0.18 * slim, 0.95), (-0.02, 0.12, 0.91), (-0.12, 0.085, 0.885)],
+        [(0.36, 0.11 * slim, 0.83), (0.27, 0.155 * slim, 0.82), (0.12, 0.15 * slim, 0.82), (-0.02, 0.115, 0.82), (-0.12, 0.09, 0.815)]], "paint"),
+         rod("cap", (0.2, 0, 1.092), (0.2, 0, 1.115), 0.034, "steel", 28))
+    join("shrouds", *patch("shroud", [
+        [(0.47, 0.13, 1.0), (0.38, 0.18 * slim, 1.01), (0.22, 0.2 * slim, 0.975)],
+        [(0.5, 0.145, 0.92), (0.39, 0.215 * slim, 0.9), (0.22, 0.215 * slim, 0.885)],
+        [(0.42, 0.14, 0.72 if tower else 0.77), (0.35, 0.18 * slim, 0.71 if tower else 0.77), (0.24, 0.18 * slim, 0.78)]], "paint"),
+         *patch("grille", [[(0.42, 0.138, 0.76), (0.34, 0.175 * slim, 0.76), (0.25, 0.17 * slim, 0.78)],
+                           [(0.4, 0.12, 0.63), (0.34, 0.15 * slim, 0.63), (0.26, 0.15 * slim, 0.67)]], "black"))
+    flat = 0.012 if tower else 0.05  # how much lower the rider sits than the passenger
+    join("seat", *patch("seat", [
+        [(-0.08, 0, 0.97), (-0.22, 0, 0.965 - flat), (-0.38, 0, 0.965 - flat), (-0.48, 0, 0.985), (-0.72, 0, 1.0)],
+        [(-0.08, 0.06, 0.963), (-0.22, 0.105, 0.957 - flat), (-0.38, 0.13, 0.957 - flat), (-0.48, 0.125, 0.977), (-0.72, 0.08, 0.992)],
+        [(-0.08, 0.08, 0.895), (-0.22, 0.13, 0.885 - flat), (-0.38, 0.15, 0.89 - flat), (-0.48, 0.14, 0.915), (-0.72, 0.09, 0.95)]], "seat"))
+    x, z = s["tail_end"]
+    join("tail", *patch("side", [
+        [(-0.1, 0.095, 0.885), (-0.34, 0.15, 0.87 - flat), (-0.55, 0.14, 0.925), (x, 0.07, z + 0.02)],
+        [(-0.1, 0.12, 0.83), (-0.34, 0.165, 0.81 - flat), (-0.55, 0.145, 0.875), (x, 0.07, z - 0.02)],
+        [(-0.14, 0.105, 0.73), (-0.34, 0.135, 0.73 - flat), (-0.55, 0.1, 0.825), (x + 0.02, 0.05, z - 0.045)]], "paint"),
+         *patch("under", [[(-0.34, 0.135, 0.73 - flat), (-0.55, 0.1, 0.825), (x + 0.02, 0.05, z - 0.045)],
+                          [(-0.34, 0, 0.73 - flat), (-0.55, 0, 0.825), (x + 0.02, 0, z - 0.045)]], "black"),
+         box("tail_lamp", (x - 0.005, 0, z - 0.01), (0.02, 0.09, 0.025), "tail_lamp", bevel=0.006),
+         *both(lambda k: [tube("rack", [(-0.5, 0.15 * k, 0.94), (-0.62, 0.155 * k, 1.01), (x + 0.02, 0.1 * k, z + 0.06), (x - 0.06, 0.05 * k, z + 0.055)], 0.0095, "dark_metal")]))
+    if tower:  # a flat clear face as tall as the instruments, four small lamps behind it
+        join("cowl", *patch("cowl", [
+            [(0.45, 0.115, 1.2), (0.5, 0.1, 1.2), (0.535, 0.07, 1.2)],
+            [(0.44, 0.135, 1.08), (0.51, 0.115, 1.075), (0.56, 0.075, 1.07)],
+            [(0.44, 0.12, 0.95), (0.52, 0.1, 0.94), (0.575, 0.06, 0.935)],
+            [(0.46, 0, 0.92), (0.53, 0, 0.91), (0.58, 0, 0.91)]], "paint"),
+             *patch("back", [[(0.515, 0, 1.2), (0.515, 0.07, 1.2)], [(0.54, 0, 1.07), (0.535, 0.075, 1.07)], [(0.56, 0, 0.93), (0.555, 0.06, 0.935)]], "black"))
+        join("screen", *patch("screen", [
+            [(0.42, 0, 1.44), (0.47, 0, 1.33), (0.525, 0, 1.2), (0.57, 0, 1.07)],
+            [(0.415, 0.075, 1.43), (0.465, 0.085, 1.32), (0.52, 0.085, 1.2), (0.562, 0.08, 1.07)],
+            [(0.395, 0.115, 1.39), (0.44, 0.13, 1.3), (0.49, 0.125, 1.19), (0.53, 0.105, 1.08)]], "glass", 0.006, soft=True))
+        lamps = []
+        for y in (0.034, -0.034):
+            for h in (1.02, 0.955):
+                p = V((0.565 + (1.02 - h) * 0.15, y, h))
+                lamps += [rod("case", p, p + V((0.028, 0, 0)), 0.03, "black", 28), rod("lamp", p, p + V((0.034, 0, 0)), 0.022, "lamp", 28)]
+        join("headlight", *lamps)
+        join("mudguard_high", *patch("guard", [
+            [(0.42, 0, 0.83), (0.62, 0, 0.862), (0.82, 0, 0.845), (1.04, 0, 0.765)],
+            [(0.42, 0.06, 0.822), (0.62, 0.075, 0.85), (0.82, 0.07, 0.832), (1.03, 0.035, 0.757)],
+            [(0.44, 0.075, 0.79), (0.62, 0.09, 0.815), (0.82, 0.08, 0.8), (1.0, 0.045, 0.745)]], "paint"))
+    else:
+        join("beak", *patch("beak", [
+            [(0.46, 0, 0.98), (0.6, 0, 0.945), (0.74, 0, 0.9), (0.85, 0, 0.85)],
+            [(0.46, 0.09, 0.965), (0.6, 0.085, 0.93), (0.74, 0.06, 0.888), (0.85, 0.028, 0.845)],
+            [(0.46, 0.115, 0.89), (0.6, 0.1, 0.875), (0.74, 0.068, 0.858), (0.84, 0.03, 0.83)],
+            [(0.46, 0, 0.86), (0.6, 0, 0.855), (0.74, 0, 0.845), (0.84, 0, 0.828)]], "paint"))
+        join("cowl", *patch("cowl", [
+            [(0.42, 0, 1.18), (0.5, 0, 1.15), (0.555, 0, 1.11)],
+            [(0.42, 0.105, 1.15), (0.5, 0.1, 1.125), (0.55, 0.075, 1.095)],
+            [(0.42, 0.15, 1.05), (0.52, 0.13, 1.035), (0.585, 0.085, 1.025)],
+            [(0.44, 0.1, 0.95), (0.53, 0.09, 0.945), (0.6, 0.055, 0.95)]], "paint"),
+             *patch("face", [[(0.55, 0, 1.1), (0.548, 0.07, 1.09)], [(0.582, 0, 1.03), (0.58, 0.08, 1.025)], [(0.597, 0, 0.955), (0.595, 0.053, 0.952)]], "black"))
+        join("screen", *patch("screen", [
+            [(0.37, 0, 1.4), (0.43, 0, 1.28), (0.515, 0, 1.14)],
+            [(0.365, 0.08, 1.385), (0.425, 0.095, 1.265), (0.505, 0.085, 1.135)],
+            [(0.35, 0.125, 1.33), (0.4, 0.145, 1.24), (0.47, 0.125, 1.125)]], "glass", 0.006, soft=True))
+        join("headlight", lens("high", V((0.565, 0, 1.065)), (0.085, 0.03), -14), lens("low", V((0.585, 0, 1.005)), (0.075, 0.03), -8),
+             *both(lambda k: [lens("side", V((0.55, 0.082 * k, 1.045)), (0.012, 0.075), -14, 22 * k, 10 * k)]))
+    h = s["front"].z + s["fork"] * math.cos(math.radians(s["rake"])) + s["bar"][2] + s["bar_rise"]  # the height of the grips
+    join("hand_guards", *patch("guard", [
+        [(0.27, s["bar_half"] + 0.025, h + 0.03), (0.34, 0.37, h + 0.035), (0.375, 0.27, h + 0.02)],
+        [(0.28, s["bar_half"] + 0.03, h), (0.36, 0.375, h), (0.39, 0.265, h - 0.005)],
+        [(0.27, s["bar_half"] + 0.02, h - 0.035), (0.345, 0.365, h - 0.045), (0.38, 0.28, h - 0.03)]], "black", 0.007))
+    kx, kz = s["engine"]
+    join("skid_plate", *patch("plate", [[(kx + 0.3, 0, kz - 0.02), (kx + 0.29, 0.09, kz - 0.03)], [(kx + 0.23, 0, kz - 0.2), (kx + 0.23, 0.11, kz - 0.19)],
+                                        [(kx - 0.12, 0, kz - 0.25), (kx - 0.12, 0.11, kz - 0.24)]], "steel", 0.006))
+
+
+# --- the scooter -----------------------------------------------------------
+
+def scooter(s):
+    """A steel-bodied scooter: a shield, a flat floor, and engine and wheel in one swinging unit under the seat."""
+    f, r = s["front"], s["rear"]
+    # The front wheel hangs on one short arm that swings behind the steering tube.
+    up = V((-math.sin(math.radians(s["rake"])), 0, math.cos(math.radians(s["rake"]))))
+    k = s["arm_side"]
+    foot = f + V((-0.075, 0.1 * k, 0.09))
+    neck = V((f.x - 0.13, 0, 0.56))
+    join("fork", tube("column", [foot, foot + V((-0.01, 0, 0.12)), neck + V((0.02, 0.05 * k, -0.02)), neck], 0.027, "dark_metal"),
+         rod("stem", neck, neck + up * 0.5, 0.024, "dark_metal"),
+         rod("arm", foot, f + V((0, 0.1 * k, 0)), 0.03, "steel", 24), rod("pivot", foot - V((0, 0.03, 0)), foot + V((0, 0.03, 0)), 0.036, "steel", 28),
+         rod("damper", f + V((0.01, 0.12 * k, 0.03)), f + V((-0.09, 0.12 * k, 0.29)), 0.017, "steel"),
+         *[rod("coil", f + V((-0.02 - 0.012 * i, 0.12 * k, 0.1 + 0.031 * i)), f + V((-0.024 - 0.012 * i, 0.12 * k, 0.112 + 0.031 * i)), 0.03, "cream", 24) for i in range(6)])
+    arc = lambda radius, y, a0, a1: [(f.x + radius * math.cos(math.radians(a0 + (a1 - a0) * i / 6)), y, f.z + radius * math.sin(math.radians(a0 + (a1 - a0) * i / 6))) for i in range(7)]
+    join("mudguard_front", *patch("m", [arc(0.275, 0, 22, 160), arc(0.268, 0.05, 21, 161), arc(0.24, 0.088, 20, 162), arc(0.185, 0.098, 26, 156)], "paint", 0.006, soft=True))
+
+    # Shield: rows from the middle outwards, each from the top down to the floor.
+    join("body", *patch("shield", [
+        [(0.42, 0, 0.99), (0.475, 0, 0.85), (0.525, 0, 0.7), (0.56, 0, 0.56), (0.55, 0, 0.45)],
+        [(0.405, 0.1, 0.985), (0.455, 0.12, 0.85), (0.5, 0.125, 0.7), (0.525, 0.12, 0.55), (0.51, 0.115, 0.42)],
+        [(0.37, 0.18, 0.955), (0.405, 0.225, 0.84), (0.435, 0.235, 0.7), (0.445, 0.225, 0.54), (0.43, 0.2, 0.37)],
+        [(0.34, 0.205, 0.93), (0.365, 0.26, 0.83), (0.39, 0.27, 0.7), (0.395, 0.255, 0.53), (0.36, 0.215, 0.32)]], "paint", 0.012, soft=True),
+         # Floor edge from the shield to the rear body.
+         *patch("sill", [[(0.41, 0.2, 0.36), (0.25, 0.205, 0.305), (0.05, 0.2, 0.3), (-0.08, 0.2, 0.33)],
+                         [(0.4, 0.21, 0.32), (0.25, 0.215, 0.265), (0.05, 0.21, 0.26), (-0.08, 0.21, 0.29)],
+                         [(0.38, 0.12, 0.29), (0.25, 0.12, 0.235), (0.05, 0.12, 0.23), (-0.08, 0.12, 0.26)]], "paint", soft=True),
+         # Rear body: a round cheek on each side that runs to a point over the wheel.
+         *patch("cheek", [
+             [(0.03, 0.085, 0.765), (-0.15, 0.14, 0.775), (-0.4, 0.165, 0.785), (-0.65, 0.13, 0.785), (-0.86, 0.05, 0.76)],
+             [(0.0, 0.105, 0.68), (-0.15, 0.185, 0.68), (-0.4, 0.232, 0.69), (-0.66, 0.19, 0.69), (-0.92, 0.075, 0.68)],
+             [(-0.02, 0.115, 0.55), (-0.15, 0.205, 0.545), (-0.4, 0.262, 0.55), (-0.68, 0.215, 0.56), (-0.95, 0.085, 0.575)],
+             [(-0.02, 0.12, 0.4), (-0.15, 0.205, 0.4), (-0.4, 0.25, 0.42), (-0.68, 0.2, 0.455), (-0.935, 0.08, 0.485)],
+             [(0.0, 0.13, 0.3), (-0.15, 0.19, 0.315), (-0.4, 0.225, 0.36), (-0.66, 0.18, 0.42), (-0.9, 0.07, 0.455)]], "paint", soft=True),
+         *patch("tail_end", [[(-0.86, 0, 0.765), (-0.86, 0.05, 0.76)], [(-0.925, 0, 0.68), (-0.92, 0.075, 0.68)], [(-0.955, 0, 0.575), (-0.95, 0.085, 0.575)],
+                             [(-0.905, 0, 0.455), (-0.9, 0.07, 0.455)]], "paint"),
+         *patch("knee", [[(0.035, 0, 0.765), (0.03, 0.085, 0.765)], [(0.01, 0, 0.68), (0.0, 0.105, 0.68)], [(-0.01, 0, 0.55), (-0.02, 0.115, 0.55)], [(-0.01, 0, 0.4), (-0.02, 0.12, 0.4)], [(0.01, 0, 0.3), (0.0, 0.13, 0.3)]], "paint"),
+         tube("rail", [(-0.5, 0.17, 0.82), (-0.72, 0.15, 0.845), (-0.87, 0.07, 0.85), (-0.89, 0, 0.85), (-0.87, -0.07, 0.85), (-0.72, -0.15, 0.845), (-0.5, -0.17, 0.82)], 0.0095, "steel"),
+         box("tail_lamp", (-0.945, 0, 0.665), (0.03, 0.12, 0.05), "tail_lamp", tilt=14, bevel=0.012))
+    join("trim", *patch("tie", [[(0.45, 0, 0.92), (0.505, 0, 0.77), (0.55, 0, 0.6)], [(0.447, 0.018, 0.92), (0.5, 0.028, 0.77), (0.544, 0.018, 0.6)]], "black", 0.02),
+         *both(lambda k: [tube("edge", [(0.41, 0.09 * k, 0.99), (0.35, 0.2 * k, 0.94), (0.362, 0.262 * k, 0.83), (0.388, 0.274 * k, 0.7), (0.393, 0.258 * k, 0.53), (0.36, 0.218 * k, 0.33)], 0.0075, "steel"),
+                          box("grille", (0.475, 0.175 * k, 0.6), (0.012, 0.05, 0.13), "black", bevel=0.005),
+                          box("indicator", (0.425, 0.222 * k, 0.8), (0.025, 0.045, 0.028), "gold", tilt=-15, bevel=0.01),
+                          box("indicator", (-0.905, 0.095 * k, 0.665), (0.05, 0.03, 0.028), "gold", bevel=0.01)]))
+    join("floor", box("mat", (0.16, 0, 0.3), (0.5, 0.39, 0.02), "rubber", bevel=0.008), box("tunnel", (0.18, 0, 0.33), (0.44, 0.1, 0.07), "plastic", bevel=0.025),
+         *patch("glove_box", [[(0.36, 0, 0.93), (0.36, 0.17, 0.91)], [(0.34, 0, 0.75), (0.34, 0.23, 0.75)], [(0.38, 0, 0.45), (0.37, 0.215, 0.45)], [(0.38, 0, 0.32), (0.36, 0.19, 0.32)]], "plastic", 0.014))
+    join("seat", *patch("seat", [
+        [(0.06, 0, 0.815), (-0.12, 0, 0.83), (-0.32, 0, 0.835), (-0.44, 0, 0.87), (-0.62, 0, 0.88), (-0.78, 0, 0.855)],
+        [(0.05, 0.07, 0.81), (-0.12, 0.115, 0.822), (-0.32, 0.135, 0.827), (-0.44, 0.135, 0.862), (-0.62, 0.115, 0.872), (-0.77, 0.055, 0.85)],
+        [(0.04, 0.095, 0.77), (-0.12, 0.15, 0.775), (-0.32, 0.168, 0.782), (-0.44, 0.166, 0.79), (-0.62, 0.142, 0.795), (-0.78, 0.07, 0.8)]], "seat", 0.012))
+
+    # Handlebar with the round lamp in it.
+    h = V((0.37, 0, 1.06))
+    bits = [loft("head", [(0.27, 1.045, 0.05, 0.035), (0.31, 1.05, 0.085, 0.055), (0.4, 1.05, 0.1, 0.07), (0.455, 1.045, 0.085, 0.072), (0.47, 1.045, 0.078, 0.066)], "paint")]
+    for k in (1, -1):
+        end = V((0.25, 0.36 * k, 1.06))
+        inner = V((0.31, 0.225 * k, 1.06))
+        bits += [rod("arm", (0.36, 0.05 * k, 1.05), inner, 0.03, "paint", 24), rod("grip", inner, end, 0.018, "rubber"), rod("switch", inner, inner.lerp(end, 0.12), 0.026, "black", 24),
+                 tube("lever", [inner + V((0.03, 0, 0)), inner + V((0.045, 0.06 * k, 0)), end + V((0.055, 0, -0.005))], 0.005, "steel"),
+                 tube("stem", [(0.33, 0.15 * k, 1.08), (0.34, 0.2 * k, 1.17), (0.33, 0.27 * k, 1.235)], 0.0055, "steel"),
+                 rod("mirror", (0.325, 0.29 * k, 1.25), (0.35, 0.29 * k, 1.253), 0.052, "steel", 32), rod("glass", (0.32, 0.29 * k, 1.25), (0.326, 0.29 * k, 1.25), 0.046, "screen", 32)]
+    join("handlebar", *bits)
+    join("headlight", rod("ring", (0.45, 0, 1.045), (0.487, 0, 1.041), 0.068, "steel", 44), rod("lamp", (0.47, 0, 1.043), (0.496, 0, 1.04), 0.056, "lamp", 44))
+
+    # Engine, belt case and rear wheel swing together.
+    join("engine", loft("block", [(-0.12, 0.3, 0.07, 0.06), (-0.18, 0.3, 0.1, 0.09), (-0.34, 0.29, 0.115, 0.105), (-0.46, 0.27, 0.09, 0.08), (-0.5, 0.26, 0.06, 0.05)], "engine", power=4),
+         *[box("fin", (-0.12 - 0.02 * i, 0, 0.3), (0.007, 0.2, 0.15), "engine", bevel=0.002) for i in range(4)],
+         box("sump", (-0.36, -0.02, 0.18), (0.17, 0.16, 0.05), "dark_metal", bevel=0.018))
+    y = 0.135
+    join("swingarm", *[rod("case", (r.x + 0.4 - 0.05 * i, y - 0.03, 0.29 - 0.006 * i), (r.x + 0.4 - 0.05 * i, y + 0.03, 0.29 - 0.006 * i), 0.1 - 0.0035 * i, "dark_metal", 36) for i in range(9)],
+         rod("cover", (r.x + 0.38, y + 0.02, 0.29), (r.x + 0.38, y + 0.045, 0.29), 0.07, "engine", 36), rod("hub", (r.x, y - 0.02, r.z), (r.x, y + 0.04, r.z), 0.055, "engine", 32),
+         box("arm", (r.x + 0.19, -0.125, 0.265), (0.42, 0.022, 0.05), "dark_metal", tilt=6, bevel=0.01),
+         *both(lambda k: [rod("damper", (r.x + 0.01, 0.15 * k, r.z + 0.03), (r.x + 0.1, 0.15 * k, 0.6), 0.016, "steel"),
+                          *[rod("coil", (r.x + 0.03 + 0.0065 * i, 0.15 * k, 0.35 + 0.026 * i), (r.x + 0.032 + 0.0065 * i, 0.15 * k, 0.361 + 0.026 * i), 0.031, "cream", 20) for i in range(8)]]))
+    filt = V((-0.4, -0.11, 0.2))
+    join("oil_filter", rod("can", filt, filt + V((0, -0.075, -0.012)), 0.036, "cream", 32), rod("end", filt + V((0, -0.07, -0.011)), filt + V((0, -0.084, -0.0135)), 0.022, "black", 12))
+    join("headers", tube("pipe", [(-0.14, -0.03, 0.24), (-0.16, -0.08, 0.17), (-0.3, -0.15, 0.15), (-0.45, -0.18, 0.2)], 0.017, "steel"))
+    a, b = V((-0.44, -0.2, 0.225)), V((-0.86, -0.21, 0.33))
+    join("exhaust", rod("can", a, b, 0.066, "dark_metal", 36), rod("tip", b, b + (b - a).normalized() * 0.04, 0.026, "steel", 24),
+         rod("guard", a.lerp(b, 0.2) + V((0, -0.03, 0.02)), a.lerp(b, 0.85) + V((0, -0.03, 0.02)), 0.045, "steel", 32))
+    join("mudguard_rear", kit.mudguard("m", r, s["rear_radius"] + 0.03, 60, 175, 0.07, "black"),
+         rod("holder", (-0.88, 0, 0.47), (-0.97, 0, 0.33), 0.014, "black", 12), box("plate", (-0.985, 0, 0.36), (0.008, 0.18, 0.14), "cream", tilt=-14, bevel=0.003))
+    join("stand", *both(lambda k: [rod("leg", (-0.3, 0.09 * k, 0.17), (-0.42, 0.13 * k, 0.1), 0.012, "black", 12)]), rod("bar", (-0.42, -0.13, 0.1), (-0.42, 0.13, 0.1), 0.012, "black", 12))
+    return h
+
+
+# --- the ten ---------------------------------------------------------------
 
 SPORT = dict(front_radius=0.3, rear_radius=0.315, rear_half=0.085, rake=24.5, front_disc=0.155, rear_disc=0.12, rear_disc_side=-1, shaft=False,
              swing=0.13, clip_ons=False, fork_colour="dark_metal", guard="paint", filter_y=-0.05, lean=22)
@@ -517,12 +747,35 @@ BIKES = {
                  pivot=(-0.19, 0, 0.42), engine=(0.08, 0.43), engine_half=0.14, cylinders=2, lean=16, head=(0.39, 0, 0.85), tail_end=(-0.74, 0.925), sprocket=(-0.14, 0.42), front_disc=0.148, rear_disc=0.108,
                  mask=(0.54, 0.865), muffler=([(0.08, -0.03, 0.23), (-0.05, -0.06, 0.205), (-0.13, -0.09, 0.205)], 0.06, (-0.36, -0.14, 0.235)),
                  mirror=(0.31, 0.32, 1.19), mirror_foot=(0.34, 0.22, 1.02), screen=(0.42, 0, 1.03), phone=(0.3, -0.17, 1.1), sensor=(-0.2, 0, 0.67), antenna=(-0.67, 0, 0.955)),
+    "vespa": dict(SPORT, scooter=True, front=V((0.69, 0, 0.236)), rear=V((-0.69, 0, 0.243)), front_radius=0.236, rear_radius=0.243, rear_half=0.062, rake=27, front_disc=0.11, rear_disc=0.11,
+                  front_discs=(-0.072,), arm_side=-1, swing=0.12, screen=(0.3, 0, 1.115), phone=(0.27, -0.13, 1.14), sensor=(0.3, 0, 0.62), antenna=(-0.86, 0, 0.885)),
+    "mt07": dict(SPORT, body=street_body, face="round", front=V((0.69, 0, 0.3)), rear=V((-0.7, 0, 0.315)), fork=0.65, bar=(-0.02, 0, 0.08), bar_half=0.38, bar_rise=0.06, rear_half=0.088, rake=24.5,
+                 pivot=(-0.19, 0, 0.42), engine=(0.08, 0.43), engine_half=0.135, cylinders=2, lean=26, head=(0.38, 0, 0.86), tail_end=(-0.75, 0.915), sprocket=(-0.14, 0.42), front_disc=0.149, rear_disc=0.1225,
+                 mask=(0.55, 0.88), muffler=([(0.08, -0.03, 0.23), (-0.04, -0.06, 0.205), (-0.12, -0.09, 0.21)], 0.058, (-0.33, -0.15, 0.27)),
+                 mirror=(0.31, 0.33, 1.2), mirror_foot=(0.33, 0.23, 1.04), screen=(0.42, 0, 1.06), phone=(0.3, -0.17, 1.11), sensor=(-0.2, 0, 0.67), antenna=(-0.68, 0, 0.95)),
+    "hornet": dict(SPORT, body=street_body, face="sharp", front=V((0.71, 0, 0.3)), rear=V((-0.71, 0, 0.315)), fork=0.64, bar=(-0.02, 0, 0.06), bar_half=0.375, bar_rise=0.05, rear_half=0.08, rake=25,
+                   fork_colour="gold", pivot=(-0.19, 0, 0.42), engine=(0.08, 0.43), engine_half=0.145, cylinders=2, lean=20, head=(0.39, 0, 0.85), tail_end=(-0.77, 0.94), sprocket=(-0.14, 0.42),
+                   front_disc=0.148, rear_disc=0.12, mask=(0.56, 0.885), muffler=([(0.08, -0.03, 0.23), (-0.08, -0.09, 0.225), (-0.2, -0.14, 0.26)], 0.054, (-0.46, -0.18, 0.36)),
+                   mirror=(0.32, 0.32, 1.17), mirror_foot=(0.35, 0.22, 1.01), screen=(0.43, 0, 1.03), phone=(0.31, -0.17, 1.09), sensor=(-0.2, 0, 0.67), antenna=(-0.7, 0, 0.97)),
+    "tenere": dict(SPORT, body=rally_body, face="tower", wire=True, front=V((0.83, 0, 0.348)), rear=V((-0.765, 0, 0.333)), front_radius=0.348, rear_radius=0.333, front_half=0.046, rear_half=0.074, rake=27,
+                   fork=0.79, bar=(-0.03, 0, 0.1), bar_half=0.43, bar_rise=0.055, guard="black", guard_arc=(75, 135), pivot=(-0.21, 0, 0.47), engine=(0.07, 0.49), engine_half=0.135, cylinders=2, lean=26,
+                   head=(0.41, 0, 0.96), tail_end=(-0.84, 0.985), sprocket=(-0.16, 0.47), front_disc=0.141, rear_disc=0.1225,
+                   muffler=([(0.08, -0.03, 0.29), (-0.14, -0.13, 0.33), (-0.3, -0.18, 0.5)], 0.052, (-0.72, -0.2, 0.74)),
+                   mirror=(0.28, 0.33, 1.36), mirror_foot=(0.32, 0.25, 1.23), screen=(0.41, 0, 1.23), phone=(0.32, -0.17, 1.25), sensor=(-0.2, 0, 0.74), antenna=(-0.8, 0, 1.075)),
+    "mt450": dict(SPORT, body=rally_body, face="beak", wire=True, front=V((0.78, 0, 0.348)), rear=V((-0.725, 0, 0.333)), front_radius=0.348, rear_radius=0.333, front_half=0.046, rear_half=0.07, rake=25.5,
+                  fork=0.76, bar=(-0.03, 0, 0.1), bar_half=0.42, bar_rise=0.055, front_discs=(0.078,), pivot=(-0.2, 0, 0.46), engine=(0.07, 0.47), engine_half=0.115, cylinders=2, lean=18, head=(0.41, 0, 0.95),
+                  tail_end=(-0.82, 0.985), sprocket=(-0.15, 0.46), front_disc=0.16, rear_disc=0.12,
+                  muffler=([(0.08, -0.03, 0.27), (-0.14, -0.12, 0.29), (-0.28, -0.17, 0.38)], 0.056, (-0.64, -0.2, 0.55)),
+                  mirror=(0.3, 0.33, 1.34), mirror_foot=(0.33, 0.25, 1.2), screen=(0.42, 0, 1.2), phone=(0.33, -0.17, 1.22), sensor=(-0.2, 0, 0.72), antenna=(-0.78, 0, 1.075)),
 }
 
 
 def build(name, s):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     wheels(s)
+    if s.get("scooter"):
+        electronics(s, scooter(s))
+        return export(name, s)
     top = front_end(s)
     rear_end(s)
     if s["shaft"]:
@@ -541,7 +794,7 @@ def build(name, s):
 
 def export(name, s):
     objects = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    wanted = [p for p in kit.PARTS + SPOTS if not (p == "chain" and s["shaft"])]
+    wanted = [p for p in kit.PARTS + SPOTS if not (p == "chain" and (s["shaft"] or s.get("scooter")))]
     missing = [p for p in wanted if p not in {o.name for o in objects}]
     if missing:
         raise RuntimeError(f"{name}: parts missing: {missing}")

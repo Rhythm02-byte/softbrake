@@ -28,7 +28,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - **Voice:** ElevenLabs agent via `@elevenlabs/react` (`ConversationProvider`, `useConversation`, client tools). Client tools must be *blocking* (`expects_response`), otherwise the agent does not wait for their result. Tool names and parameters in `agent/config.mjs` must match `src/lib/voice-call.ts`; a test checks the names.
 - **Sorting:** the existing service in `../llm-ticket-triage` (`POST /triage {text}` returns `category`, `urgency`, `language`, `summary`, `safety_terms`, `model`, `latency_ms`; `GET /health`). It has no CORS, so the browser never calls it directly: always go through the Next.js route `/api/triage`.
 - **Routing rule:** same as `llm-ticket-triage/src/triage/routing.py`. `escalate` if category is `safety`, urgency is `high`, or `safety_terms` is non-empty; `product_backlog` for `feedback`; otherwise `support_queue`. Keep the TypeScript copy in sync, and keep a test that checks both agree.
-- **3D:** ten stylised motorcycles and cars, built in Blender by the scripts in `blender/` and exported to `public/models/`. Every part the app can highlight is a separate, named object (see the part map in plan.md).
+- **3D:** fifteen stylised motorcycles, scooters and cars, built in Blender by the scripts in `blender/` and exported to `public/models/`. Every part the app can highlight is a separate, named object (see the part map in plan.md).
 
 ## Rules
 
@@ -54,7 +54,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `src/lib/vehicles.ts`: the motorcycles and cars the picture can show, chosen in `VehiclePicker.tsx`. Sources, licences and how to add one: `blender/vehicles.md`.
 - `src/lib/vehicle-match.ts`: which of them to show for a real name the rider says, such as "VW Golf". After adding a model, add its name to `src/lib/real-vehicles.ts`.
 
-- `src/lib/vehicle-parts.json`: original part numbers and main specs for the ten vehicles, one list per version since 2021 (the one in the picture first), shown by `PartsList.tsx`, by clicking the model, and by the voice tool `find_parts`. Read every number and spec from an open catalogue page and save that page as its `source`. Never guess one, and don't read shops that block automated access.
+- `src/lib/vehicle-parts.json`: original part numbers and main specs for the fifteen vehicles, one list per version since 2021 (the one in the picture first), shown by `PartsList.tsx`, by clicking the model, and by the voice tool `find_parts`. Read every number and spec from an open catalogue page and save that page as its `source`. Never guess one, and don't read shops that block automated access.
 - `scripts/patch_elevenlabs.mjs`: fixes an error in the ElevenLabs library after every `npm install`.
 
 ## Working with Blender
@@ -62,7 +62,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - Blender must be running with the MCP add-on server started (`localhost:9876`). Check with `lsof -nP -iTCP:9876 -sTCP:LISTEN`.
 - Build in a dedicated file, `blender/bike.blend`, not the user's other scenes. Name objects exactly as in the part map. Save after each step.
 - `blender/build_bike.py` made the first bike, which the app no longer shows. The other scripts still use its helpers. Change the script, not only the `.blend`, because a rebuild replaces everything in the `Bike` collection.
-- The five bikes come from `blender/build_top_bikes.py`, the five cars from `blender/build_fleet.py`, run in the background (command at its top). Each needs the objects in `SPOTS` (`src/lib/vehicle-parts.ts`), so that riders can click them.
+- The ten bikes come from `blender/build_top_bikes.py`, the five cars from `blender/build_fleet.py`, run in the background (command at its top). Each needs the objects in `SPOTS` (`src/lib/vehicle-parts.ts`), so that riders can click them.
 - Export with the glTF exporter to `public/models/`. Apply modifiers on export, keep object names.
 - The user is a Blender beginner and prefers to watch while Claude builds: explain each step in plain words and show a screenshot.
 

@@ -1,6 +1,6 @@
 # Vehicle models
 
-Ten vehicles, all our own designs. They follow the type and layout of the real vehicle but are simplified drawings without logos or signature looks, not replicas.
+Fifteen vehicles, all our own designs. They follow the type and layout of the real vehicle but are simplified drawings without logos or signature looks, not replicas.
 
 | App id | Vehicle | Rank in Germany, 2026 | Script |
 |---|---|---|---|
@@ -9,6 +9,11 @@ Ten vehicles, all our own designs. They follow the type and layout of the real v
 | `cbr` | Honda CBR 650 R | Motorcycles 3 | `build_top_bikes.py` |
 | `sr` | CFMoto 675 SR-R | Motorcycles 4 | `build_top_bikes.py` |
 | `z650` | Kawasaki Z 650 | Motorcycles 5 | `build_top_bikes.py` |
+| `vespa` | Vespa GTS 310 | Scooters 1 | `build_top_bikes.py` |
+| `mt07` | Yamaha MT-07 | Motorcycles 6 | `build_top_bikes.py` |
+| `hornet` | Honda CB 750 Hornet | Motorcycles 7 | `build_top_bikes.py` |
+| `tenere` | Yamaha Ténéré 700 | Motorcycles 8 | `build_top_bikes.py` |
+| `mt450` | CFMoto 450 MT | Motorcycles 11 | `build_top_bikes.py` |
 | `golf` | VW Golf 8 | Cars 1 | `build_fleet.py` |
 | `t_roc` | VW T-Roc | Cars 2 | `build_fleet.py` |
 | `tiguan` | VW Tiguan | Cars 3 | `build_fleet.py` |

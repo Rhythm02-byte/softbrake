@@ -634,7 +634,7 @@ export function BikeViewer({
   const marked = useMemo<readonly Mark[]>(() => (chosen ? [chosen] : highlight), [chosen, highlight]);
   return (
     <figure className="relative flex w-full flex-col gap-2 lg:h-full">
-      <div className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-120 lg:flex-1">
+      <div className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-96 lg:flex-1">
         <div role="img" aria-label={t.picture} className="absolute inset-0">
           <PictureBoundary message={t.noPicture} model={vehicle.model}>
             {/* "demand": draw only when something changes, not 60 times a second. */}
