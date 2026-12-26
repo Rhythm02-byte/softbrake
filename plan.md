@@ -152,7 +152,8 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ### Phase 7: demo and README (half a day)
 - [x] README: problem, flow, GIF, results table, privacy note, rider-safety note, limits
 - [x] Recording of the typed flow, made by a script so it can be redone after a design change (`npm run demo`)
-- [ ] Short demo video: one safety call, one normal call
+- [x] Feature tour as a video, made by a script (`npm run demo:video`): vehicles, turning, parts, a typed report, dashboard
+- [ ] Short demo video of the voice agent: one safety call, one normal call
 - [ ] Optional: Higgsfield clips for the demo video and landing visuals (see section 7)
 - [x] Add the project to `Scheduled_Projects.md`
 - [ ] After the first real calls: fill in `eval/voice-log.md`, then update the status, results and limits in the README
