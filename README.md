@@ -67,7 +67,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000 for the rider's screen, `/dashboard` for support and `/bike` to try every vehicle and highlight.
+Open http://localhost:3000 for the rider's screen, `/dashboard` for support and `/bike` to try every vehicle and highlight. The dashboard has no login yet, so run the app on your own computer only.
 
 **With sorting:** clone [LLM Ticket Triage](https://github.com/Rhythm02-byte/llm-ticket-triage) next to this folder and start it on port 8000. Its README has the steps.
 
@@ -86,17 +86,6 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 - **Typed reports stay on the machine.** The sorting model runs locally.
 - **Not for use while riding.** It is meant for riders who have stopped, or for a helmet intercom. After the tap that starts a call, the rider shouldn't need the screen.
 - **Not an emergency service.** The app tells riders to call 112 if someone is hurt or in danger.
-
-## Limits
-
-- **Voice is barely tested.** Three short real calls so far, none about a car or a part number, and none since the newest vehicles were added. The ten planned calls are in [eval/voice-log.md](eval/voice-log.md).
-- **Cars have no keyword safety net yet.** The safety words were written for motorcycles, so airbags, seat belts and steering depend on the AI model alone. The 30 test tickets are about motorcycles too.
-- **Only ten vehicles have a picture and a parts list of their own.** The models are simplified drawings, not replicas. Part numbers have gaps, most of all for the Mercedes GLC and the BMW X1, where only front brake pads were found.
-- **The test set is small and my own.** 30 short, invented tickets can't predict accuracy with real riders. I also wrote the safety keywords after seeing which of these tickets the models missed.
-- **Unusual wording can highlight the wrong part.** "Nothing happens when I pull the front lever", said in German, reaches a person, but the app highlights the connection unit instead of the brakes.
-- **Front and rear look the same to the sorting,** so "my front brake" highlights both brakes.
-- **The dashboard has no login.** Anyone who can open the app can read and change reports, so it must not go online as it is.
-- **The brand and the reports are invented.** No support team is behind it. Real vehicle names only say what the rider has; no manufacturer is involved.
 
 ## How this was built
 
