@@ -7,11 +7,11 @@ test.describe("choosing", () => {
   test.beforeEach(({ page }) => openWithPicture(page));
 
   test("the language buttons switch every text", async ({ page }) => {
-    await page.getByRole("button", { name: "Deutsch (DE)" }).click();
+    await page.getByRole("button", { name: /Deutsch$/ }).click();
     await expect(heading(page, "Was stimmt mit deinem Motorrad nicht?")).toBeVisible();
     await expect(page.getByRole("button", { name: "Mit Nico sprechen" })).toBeVisible();
     await expect(page.locator("main")).toHaveAttribute("lang", "de");
-    await page.getByRole("button", { name: "English (EN)" }).click();
+    await page.getByRole("button", { name: /English$/ }).click();
     await expect(heading(page, "What's wrong with your bike?")).toBeVisible();
   });
 

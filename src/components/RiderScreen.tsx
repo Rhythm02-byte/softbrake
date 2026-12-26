@@ -155,12 +155,15 @@ export function RiderScreen() {
             key={code}
             type="button"
             lang={code}
-            aria-label={code === "de" ? "Deutsch (DE)" : "English (EN)"}
             aria-pressed={lang === code}
             onClick={() => setChosenLang(code)}
             className="min-h-11 min-w-11 px-2 text-note text-quiet underline-offset-8 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
           >
-            <span className="sm:hidden">{code.toUpperCase()}</span>
+            {/* Voice control needs a name that starts with the text on the button. */}
+            <span className="sm:hidden">
+              {code.toUpperCase()}
+              <span className="sr-only">, {code === "de" ? "Deutsch" : "English"}</span>
+            </span>
             <span className="hidden sm:inline">{code === "de" ? "Deutsch" : "English"}</span>
           </button>
         ))}
