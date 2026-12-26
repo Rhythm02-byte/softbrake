@@ -3,7 +3,7 @@
 // is dangerous.
 import data from "./vehicle-parts.json";
 import type { Lang } from "./messages";
-import { findRealVehicle } from "./real-vehicles";
+import { findRealVehicle, squash } from "./real-vehicles";
 import type { Kind } from "./vehicles";
 
 type Text = Record<Lang, string>;
@@ -41,6 +41,12 @@ export type PartsVehicle = {
   name: string;
   /** Model years the catalogue pages were for. Empty if the catalogue gives none. */
   years: number[];
+  /** Which version this is, if two of them were built in the same year. Then the year is not enough. */
+  version?: Text;
+  /** A pattern for the squashed name of a rider who said the version, such as "Tiguan 2". */
+  said?: string;
+  /** The 3D picture shows another version. */
+  otherPicture?: boolean;
   /** Country of the catalogue. Vehicles sold in Germany can differ. */
   market: string;
   parts: VehiclePart[];
@@ -64,11 +70,24 @@ const CLICKED: Record<string, Spot> = {
 export const spotOf = (objectName: string): Spot | null =>
   SPOTS.find((spot) => spot === objectName) ?? CLICKED[objectName] ?? null;
 
-/** The parts list for a spoken name, or null. Never the list of a similar vehicle. */
-export function partsVehicle(spoken: string): PartsVehicle | null {
+/** All parts lists for a spoken name, the version in the picture first. Never those of a similar vehicle. */
+export function partsVersions(spoken: string): PartsVehicle[] {
   const name = findRealVehicle(spoken);
-  return PARTS_LISTS.find((vehicle) => vehicle.name === name) ?? null;
+  return PARTS_LISTS.filter((vehicle) => vehicle.name === name);
 }
+
+export const partsVehicle = (spoken: string): PartsVehicle | null => partsVersions(spoken)[0] ?? null;
+
+/** The lists that can fit what the rider said. None: we don't cover that year. Several: ask the rider. */
+export function fittingVersions(spoken: string, year: string): PartsVehicle[] {
+  const all = partsVersions(spoken);
+  const named = all.filter(({ said }) => said && new RegExp(said).test(squash(spoken)));
+  const versions = named.length > 0 ? named : all;
+  // A catalogue without a year stays in: the page then says that the year is unknown.
+  return year ? versions.filter((list) => list.years.length === 0 || !otherYear(list, year)) : versions;
+}
+
+export const versionName = (list: PartsVehicle, lang: Lang) => list.version?.[lang] ?? yearsOf(list);
 
 /** A car's wheels sit on hubs, and its engine drives them without a chain. */
 const BIKES_ONLY: readonly Spot[] = ["axle_front", "axle_rear", "chain"];

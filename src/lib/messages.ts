@@ -43,6 +43,11 @@ const en = {
     source: "Catalogue page",
     axle: "A motorcycle wheel usually sits on an axle, not on studs and lug nuts like a car wheel.",
     otherYear: "These numbers may be from another model year than yours.",
+    version: "Model year",
+    whichVersion: (year: string) => `Two versions were sold in ${year}. Which one is yours?`,
+    noYear: (name: string, year: string) =>
+      `We have no part numbers for a ${name} from ${year}. A dealer can look them up with your VIN.`,
+    otherPicture: "The picture shows another version of this model.",
     catalogue: (market: string, years: string) =>
       `Numbers from parts catalogues (market: ${market}${years && `, model year ${years}`}).`,
     check:
@@ -112,6 +117,11 @@ export const MESSAGES: Record<Lang, typeof en> = {
       source: "Katalogseite",
       axle: "Ein Motorradrad sitzt meist auf einer Achse, nicht auf Radbolzen und Muttern wie beim Auto.",
       otherYear: "Diese Nummern sind vielleicht von einem anderen Modelljahr als deinem.",
+      version: "Modelljahr",
+      whichVersion: (year: string) => `${year} gab es zwei Versionen. Welche hast du?`,
+      noYear: (name: string, year: string) =>
+        `Für ${name} von ${year} haben wir keine Teilenummern. Ein Händler findet sie mit deiner Fahrgestellnummer.`,
+      otherPicture: "Das Bild zeigt eine andere Version dieses Modells.",
       catalogue: (market: string, years: string) =>
         `Nummern aus Teilekatalogen (Markt: ${{ US: "USA", UK: "Großbritannien", Germany: "Deutschland" }[market] ?? market}${years && `, Modelljahr ${years}`}).`,
       check:

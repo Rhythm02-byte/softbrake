@@ -187,4 +187,6 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] The 28 general types are removed. Ten vehicles are left: the five motorcycles, and the five most registered cars in Germany in 2026 (VW Golf 8, T-Roc, Tiguan, Mercedes GLC, BMW X1)
 - [x] Cars have parts to click too: headlight, brakes, tyres and oil filter
 - [x] A chosen part is shown close up with its main spec. The parts list is on the right, above the question
-- [ ] Missing numbers: all car tyres, Mercedes GLC and BMW X1 (all but front brake pads), T-Roc front brakes, Tiguan headlight
+- [x] Model years 2021 to 2026: a list per version, chosen by the year. 17 lists, 165 numbers. In 2022 (GLC, X1), 2024 (Tiguan) and 2025 (T-Roc) two versions were sold, so the app asks which
+- [ ] Missing years: Honda CBR 650 R and Kawasaki Z 650 for 2026. The catalogues for the BMW R 1300 GS and the CFMoto 675 SR-R name no year
+- [ ] Missing numbers: all car tyres, headlights of the Tiguan, GLC, X1 and new T-Roc, brakes of the new T-Roc, BMW X1 discs and the oil filter of the new X1, Honda headlight for 2023

@@ -14,6 +14,10 @@ it.each([
   ["Golf 8 1.5 TSI", "VW Golf 8"],
   ["VW T-Roc", "VW T-Roc"],
   ["Tiguan", "VW Tiguan"],
+  ["VW Tiguan 2", "VW Tiguan"],
+  ["Tiguan II", "VW Tiguan"],
+  ["Tiguan III", "VW Tiguan"],
+  ["BMW X1 F48", "BMW X1"],
   ["Mercedes-Benz GLC 200", "Mercedes GLC"],
   ["BMW X1 18i", "BMW X1"],
 ])("recognises %s", (spoken, name) => {
@@ -23,7 +27,7 @@ it.each([
 it.each([
   "BMW R 1250 GS", "Kawasaki Z 900 RS", "Kawasaki Ninja 650", "Honda CB 650 R", "Kawasaki", "",
   "Golf 7", "Golf VII", "Golf 4", "VW Golf 7 Variant", "Golf Variant", "Golf Plus", "Golf Cabrio", "VW e-Golf",
-  "T-Roc Cabrio", "Tiguan Allspace", "VW Tiguan 1", "VW Tiguan 2", "Mercedes GLC Coupé", "Mercedes GLB", "BMW iX1", "BMW X1 E84", "BMW X3", "VW",
+  "T-Roc Cabrio", "Tiguan Allspace", "VW Tiguan 1", "Tiguan I", "Mercedes GLC Coupé", "Mercedes GLB", "BMW iX1", "BMW X1 E84", "BMW X3", "VW",
 ])("does not guess for %j", (spoken) => {
   expect(findRealVehicle(spoken)).toBeNull();
 });
