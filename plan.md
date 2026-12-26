@@ -114,6 +114,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Real call in German (2026-12-25): a soft front brake reached a person 3.0 s after the sentence, and a hard seat was filed as feedback in the same call. 67 s, 1,062 credits.
 - [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
 - [x] The assistant is called Nico and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
+- [x] Third real call, in English (2026-12-25): "My wheels feel weak", on a BMW R 1300 GS, reached a person 3.1 s after the sentence. No part was highlighted, because "wheels" is not a safety word. The rider then asked which part to buy, and the agent could not say.
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
 - [x] Models for the types adventure and naked
 - [ ] A general model for the type sport. Only the CBR 650 R and the 675 SR-R have one

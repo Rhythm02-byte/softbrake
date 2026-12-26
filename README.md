@@ -2,7 +2,7 @@
 
 Support for motorcycle riders and car drivers who break down and can't type a ticket. They describe the problem in German or English, by voice or by typing. The app sorts it, shows the affected part on a 3D motorcycle or car and passes anything about safety to a person. Support staff see the report on a live dashboard.
 
-**Status:** the typed flow, the 3D pictures and the dashboard work, and the typed flow is measured below. The voice agent has handled **two real calls**, one in English and one in German, both about a motorcycle. The ten planned test calls and a first call about a car are still to do.
+**Status:** the typed flow, the 3D pictures and the dashboard work, and the typed flow is measured below. The voice agent has filed reports in **three short real calls**, two in English and one in German, all about a motorcycle. The ten planned test calls and a first call about a car are still to do.
 
 ![A rider types that the front brake feels soft. Both brakes turn red on the 3D bike, red lines lead to the label "Brakes", and the report appears at the top of the support dashboard.](docs/demo.gif)
 
@@ -24,11 +24,11 @@ A rider at the roadside wears gloves and a helmet, and often can't name the faul
 | Correct route, all tickets | none set | 27 of 30 |
 | Sorting service switched off | all go to a person | **30 of 30**, all saved |
 | Sorting service never answers | all go to a person | **30 of 30**, all saved, after 15 s |
-| Time to a person by voice, two calls | none set | **4.1 s** (English) and **3.0 s** (German) |
+| Time to a person by voice, three calls | none set | **4.1 s** and **3.1 s** (English), **3.0 s** (German) |
 
 The three wrong routes all sent a harmless ticket to a person, which costs staff time but is safe. Every ticket is listed in [eval/results.md](eval/results.md).
 
-Both calls reported a soft front brake. The time runs from the rider's last finished sentence until the report is saved. The calls are logged in [plan.md](plan.md); two calls are a first check, not a measurement.
+Two calls reported a soft front brake, the third wheels that felt weak. That one reached a person too, but no part was highlighted. The time runs from the rider's last finished sentence until the report is saved. The calls are logged in [plan.md](plan.md); three calls are a first check, not a measurement.
 
 ## How it works
 
@@ -71,7 +71,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 277 unit and API tests; no model or key needed |
+| `npm test` | 581 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
 
@@ -84,7 +84,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 ## Limits
 
-- **Voice is barely tested.** Two real calls so far, none about a car. The ten planned calls are in [eval/voice-log.md](eval/voice-log.md).
+- **Voice is barely tested.** Three short real calls so far, none about a car or a part number, and none since the newest vehicles were added. The ten planned calls are in [eval/voice-log.md](eval/voice-log.md).
 - **Cars have no keyword safety net yet.** The safety words were written for motorcycles, so airbags, seat belts and steering depend on the AI model alone. The 30 test tickets are about motorcycles too.
 - **The picture shows a type, not the exact vehicle.** A VW Golf appears as a neutral hatchback, for example, and most sports bikes still appear as the roadster.
 - **The test set is small and my own.** 30 short, invented tickets can't predict accuracy with real riders. I also wrote the safety keywords after seeing which of these tickets the models missed.
