@@ -3,6 +3,7 @@ import type { Ticket } from "@/lib/ticket";
 import { ticketStore } from "@/lib/tickets";
 import { triageText } from "@/lib/triage";
 import type { TriageReply } from "@/lib/triage-reply";
+import { narrowToEnd } from "@/lib/which-end";
 
 const MAX_LENGTH = 4000; // the triage service's own limit
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   }
 
   const { triage, route } = await triageText(text);
-  const parts = triage ? partsFor(triage.category, triage.safety_terms) : [];
+  const parts = triage ? narrowToEnd(partsFor(triage.category, triage.safety_terms), text) : [];
 
   try {
     return saved(ticketStore().create({ id, text, triage, route, parts }), text);

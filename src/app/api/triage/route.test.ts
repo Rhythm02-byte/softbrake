@@ -40,6 +40,13 @@ describe("POST /api/triage", () => {
     });
   });
 
+  it("marks only the end the rider named, and still sends it to a person", async () => {
+    triageAnswers({ category: "safety", urgency: "high", language: "en", summary: "x", safety_terms: ["brakes"] });
+    const reply = await (await report("My front brake feels soft")).json();
+    expect(reply).toMatchObject({ route: "escalate", parts: ["brake_front"] });
+    expect(ticketStore().get(reply.ticket_id)?.parts).toEqual(["brake_front"]);
+  });
+
   it("still saves and escalates the ticket when triage is down", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
     const response = await report("My phone won't pair");

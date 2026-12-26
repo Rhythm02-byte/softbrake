@@ -72,7 +72,7 @@ export function createCall({
     if (shown?.route === "escalate" && reply.route !== "escalate") return;
     shown = reply;
     onReply(reply);
-    // Triage can't tell front from rear, but a rider who said "front brake" can. The ticket
+    // The report's words may leave both brakes marked although the rider named one. The ticket
     // keeps both.
     if (named && reply.parts.includes(named)) onHighlight([named]);
   }

@@ -108,7 +108,7 @@ The whole vehicle stays in the picture in every view, on every screen shape (`sr
 
 Turning: the vehicle turns all the way round, and can be seen from above, down to ground level but not from below. Drag it, or swipe with two fingers on a trackpad, as in Blender; a pinch or a mouse wheel zooms. The arrows under the picture turn it an eighth of a round, for keyboards and for hands that cannot drag. On phones they move to the top of the picture while a report marks a part, so that they never cover the red line. "Drag to turn it" stands between them until a part is marked. While it turns, the camera keeps the whole vehicle in the picture and the rider's own zoom. A new part always turns it the short way round. Close to a part, the camera stays outside the vehicle; of a car's left and right brake, tyre or headlight, it follows the one on the side the rider looks at.
 
-Highlight: the affected part turns red and the rest of the bike stays as it is. Brakes and tyres get one line each to front and rear, because sorting cannot tell them apart. The label says "Brakes", not "Front brake".
+Highlight: the affected part turns red and the rest of the bike stays as it is. If the rider's words clearly name one end, only that part is marked: "Front brake". Otherwise brakes and tyres get one line each to front and rear, and the label says "Brakes", because sorting cannot tell them apart.
 
 Fallback: a still render of the same view while the model loads, plus the existing text if 3D is unavailable.
 

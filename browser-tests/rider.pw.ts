@@ -106,11 +106,16 @@ test.describe("typing a report", () => {
   test("a safety problem goes to a person and shows the part", async ({ page }) => {
     await report(page, "My front brake feels soft");
     await expect(heading(page, "A person is taking over")).toBeVisible();
-    await expect(page.getByText("Affected: Brakes").filter({ visible: true })).toHaveCount(1);
+    await expect(page.getByText("Affected: Front brake").filter({ visible: true })).toHaveCount(1);
     await expect(page.getByRole("button", { name: "Talk to Nico" })).toBeHidden();
     await page.getByRole("button", { name: "Report another problem" }).click();
     await expect(heading(page, "What's wrong with your bike?")).toBeVisible();
     await expect(problemBox(page)).toHaveValue("");
+  });
+
+  test("without front or rear both brakes are marked", async ({ page }) => {
+    await report(page, "My brakes feel soft");
+    await expect(page.getByText("Affected: Brakes").filter({ visible: true })).toHaveCount(1);
   });
 
   for (const [text, title] of [

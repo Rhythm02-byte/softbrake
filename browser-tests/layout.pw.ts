@@ -56,7 +56,7 @@ const PAGES: Record<string, (page: Page) => Promise<void>> = {
   },
   "rider-sent": async (page) => {
     await openWithPicture(page);
-    await report(page, "My front brake feels soft");
+    await report(page, "My brakes feel soft");
     await expect(page.getByRole("button", { name: "Report another problem" })).toBeVisible();
   },
   "rider-sent-turned": async (page) => {

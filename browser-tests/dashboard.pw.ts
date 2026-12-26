@@ -17,7 +17,7 @@ test("a rider's report arrives and support works through it", async ({ page, isM
   await row.click();
   const detail = page.getByRole("article");
   await expect(detail.getByText(`Kawasaki Z 900, ${years}`)).toBeVisible();
-  await expect(detail.getByText("Brakes", { exact: true })).toBeVisible();
+  await expect(detail.getByText("Front brake", { exact: true })).toBeVisible();
 
   await detail.getByRole("button", { name: "Pick up" }).click();
   await detail.getByRole("button", { name: "Put back in the queue" }).click();

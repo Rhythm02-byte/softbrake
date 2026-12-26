@@ -165,7 +165,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ## 8. Risks and limits
 
-- **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
+- **Front or rear comes from a word list:** the triage service only reports "brakes" or "tyres". The app marks one end if the rider's words clearly name it (`src/lib/which-end.ts`). Misspelled or unusual wording marks both.
 - **Wrong part for unusual wording:** "nothing happens when I pull the front lever" reaches a person, but the app highlights the connection unit, because the sentence never says "brake". On a call the agent can correct it with `show_part`; typed reports can't.
 - **No login on the dashboard:** anyone who can open the app can read and change tickets, including others on the same Wi-Fi. Fine for invented test data on your own machine. Add a login before putting the app online.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
