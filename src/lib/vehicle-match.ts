@@ -1,8 +1,9 @@
 // Finds the picture closest to the vehicle a rider names, for example "VW Golf" -> small car.
 // The pictures are our own unbranded models, by type, never copies of the real vehicle.
-// The closest type is not always exact: five motorcycles have a model of their own, and there is
-// no general sports bike yet (shown as the roadster).
-import { ofKind, vehicleById, type Kind, type Vehicle, type VehicleId } from "./vehicles";
+// The five bikes in real-bikes.ts have a model of their own. For all others the closest type is not
+// always exact: there is no general sports bike yet (shown as the roadster).
+import { findRealBike } from "./real-bikes";
+import { ofKind, VEHICLES, vehicleById, type Kind, type Vehicle, type VehicleId } from "./vehicles";
 
 // The first rule that fits wins, so exact models come before body types, and makes come last.
 const MODELS: [VehicleId, RegExp][] = [
@@ -12,21 +13,15 @@ const MODELS: [VehicleId, RegExp][] = [
   ["moped", /\b(moped|mofa|simson|schwalbe)\b/],
   ["scooter", /\b(vespa|primavera|gts ?\d{3}|(motor)?roller|scooter|sh ?(125|150|350)|vision|medley|liberty)\b/],
   ["cafe", /\b(bonneville|thruxton|royal enfield|z ?(650|900) ?rs|w ?800|gb ?350|r ?(12 )?nine ?t|cafe racer|caferacer)\b/],
-  // The five bikes with a parts list. Only these exact ones: the picker shows the name.
-  ["gs", /\b(bmw )?r ?1300 ?gs\b/],
-  ["z900", /\bz ?900\b/],
-  ["z650", /\bz ?650\b/],
-  ["cbr", /\bcbr ?650\b/],
-  ["sr", /\b675 ?sr\b/],
   ["supermoto", /\b(supermoto|sm ?[cr]|hypermotard)\b/],
   ["rally", /\b(tenere|450 ?mt|crf ?(250|300|450)( ?[lr]| rally)?|690 enduro|enduro|wr ?\d{3}f?|kle ?500|klx ?\d+)\b/],
   ["tourer", /\b([rk] ?\d{4} ?(rt|gtl?)|gold ?wing|nt ?1100|electra glide|street glide|road glide)\b/],
   ["adventure", /\b([rf] ?\d{2,4} ?gs|africa twin|crf ?1100|transalp|xl ?750|adventure|v ?strom|tiger|(800|1000) ?mt x?|ds ?\d{3} ?x|pan america)\b/],
   ["crosstourer", /\b([sf] ?\d{3,4} ?xr|tracer|versys|nc ?750|multistrada)\b/],
   ["cruiser", /\b(rebel|cmx ?\d+|vulcan|eliminator|chopper|(?<!land )cruiser|bobber|r ?18|harley|street bob|fat boy|sportster|nightster)\b/],
-  ["twin", /\b(z ?(125|400|500|1000|1100)|mt ?\d{2,3}|hornet|cb ?(125|500|650|750|1000) ?[rf]?|duke|monster|street triple|speed triple|trident|sv ?650|(675|800) ?nk|[sf] ?\d{3,4} ?r|naked bike)\b/],
+  ["twin", /\b(z ?(125|400|500|650|900|1000|1100)|mt ?\d{2,3}|hornet|cb ?(125|500|650|750|1000) ?[rf]?|duke|monster|street triple|speed triple|trident|sv ?650|(675|800) ?nk|[sf] ?\d{3,4} ?r|naked bike)\b/],
   ["standard", /\bbmw (r|f|s|g|k) ?(12|18|\d{3,4})\b|\b(r|f|s|g|k) ?\d{3,4} ?(r|rr|rs|gt)\b/],
-  ["standard", /\b(zx ?\d+ ?rr?|ninja|cbr ?\d{3,4}|msx|yzf|r ?125|gsx|hayabusa|panigale|speed twin|rs ?(457|660))\b/],
+  ["standard", /\b(zx ?\d+ ?rr?|ninja|cbr ?\d{3,4} ?(f|rr?)?|msx|yzf|r ?125|gsx|hayabusa|panigale|speed twin|675 ?sr|rs ?(457|660))\b/],
 
   ["transporter", /\b(transporter|crafter|sprinter|vito|transit|ducato|vivaro|trafic|jumpy|expert|proace|kastenwagen|lieferwagen|panel van)\b/],
   ["van", /\b(van|minivan|bus|bulli|multivan|california|t[4-7]|touran|sharan|caddy|buzz|viano|[vb] klasse|[vb] class|tourneo|galaxy|s max|zafira|combo|berlingo|kangoo|scenic|espace|rifter|partner|doblo|dokker|jogger|staria)\b/],
@@ -66,6 +61,10 @@ function normalise(spoken: string): string {
 
 /** The vehicle to show. Stays at `current` if the name says nothing we know. */
 export function matchVehicle(spoken: string, current: Vehicle): Vehicle {
+  // Exact bikes first, from the same list as the parts, so picture and part numbers always agree.
+  const exact = findRealBike(spoken)?.name;
+  const own = VEHICLES.find((vehicle) => vehicle.name.en === exact);
+  if (own) return own;
   const name = normalise(spoken);
   const model = MODELS.find(([, pattern]) => pattern.test(name));
   if (model) return vehicleById(model[0]);
