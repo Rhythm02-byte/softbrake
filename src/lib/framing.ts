@@ -1,5 +1,5 @@
 // Where the camera has to stand so that the whole bike fits in the picture.
-import { Vector3 } from "three";
+import { Vector3, type Box3 } from "three";
 
 const UP = new Vector3(0, 1, 0);
 /** Share of the picture the bike may fill. The rest is room for its shadow. */
@@ -41,4 +41,19 @@ export function fitCamera(
     .addScaledVector(up, (toTop - toBottom) / 2)
     .addScaledVector(forward, back);
   return { position, target: position.clone().addScaledVector(forward, depth - back) };
+}
+
+/** How far it is from `from`, inside the box, to the box's surface along `direction`. */
+export function distanceOut(box: Box3, from: Vector3, direction: Vector3): number {
+  const { x, y, z } = direction.clone().normalize();
+  const along = (step: number, min: number, max: number, at: number) =>
+    step === 0 ? Infinity : ((step > 0 ? max : min) - at) / step;
+  return Math.max(
+    0,
+    Math.min(
+      along(x, box.min.x, box.max.x, from.x),
+      along(y, box.min.y, box.max.y, from.y),
+      along(z, box.min.z, box.max.z, from.z),
+    ),
+  );
 }
