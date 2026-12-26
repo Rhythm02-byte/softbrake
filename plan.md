@@ -70,7 +70,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 ### Phase 0: context and plan (2026-11-11)
 - [x] Problem brief, success measures, user flow
 - [x] `CLAUDE.md` and `plan.md`
-- [ ] Choose the fictional brand name for the app
+- [x] Choose the fictional brand name for the app: Softbrake (2026-12-26)
 - [x] `git init`, `.gitignore`, first commit, GitHub repository
 
 ### Phase 1: scaffold (half a day)
@@ -159,7 +159,6 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ## 7. Decisions still open
 
-- **Brand name** for the fictional motorcycle and app.
 - **Higgsfield (images and video):** possible for concept art of the bike before Phase 2 and for a short intro clip in the demo video. It does not replace ElevenLabs (live voice) or Blender (named, highlightable parts). Needs an account and credits: Free includes no monthly credits, Starter is $19/month for 270 (checked 2026-12-25). Label its output as AI-generated and never present it as footage of the app.
 - **Real phone calls** (for example via Twilio) are out of scope for now; possible later extension.
 
