@@ -155,6 +155,15 @@ describe("find_parts", () => {
     expect(result.parts.every((part: { version: unknown }) => part.version)).toBe(true);
   });
 
+  it("says that an electric car has no oil filter instead of sending the rider to a dealer", () => {
+    const { app, call } = setup();
+    call.tools.set_vehicle({ name: "Skoda Elroq", year: "2025" });
+    const { error } = JSON.parse(call.tools.find_parts({ part: "oil_filter" }));
+    expect(error).toContain("The Skoda Elroq has no such part");
+    expect(error).not.toContain("no numbers");
+    expect(app.onParts).not.toHaveBeenCalled();
+  });
+
   it("gives no numbers without a known bike and part", () => {
     const { app, call } = setup();
     expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which vehicle");

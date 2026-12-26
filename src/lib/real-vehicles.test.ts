@@ -29,6 +29,21 @@ it.each([
   ["BMW X1 F48", "BMW X1"],
   ["Mercedes-Benz GLC 200", "Mercedes GLC"],
   ["BMW X1 18i", "BMW X1"],
+  ["Opel Corsa", "Opel Corsa"],
+  ["Corsa F 1.2 Turbo", "Opel Corsa"],
+  ["Opel Corsa Edition", "Opel Corsa"],
+  ["Corsa Diesel", "Opel Corsa"],
+  ["BMW X3", "BMW X3"],
+  ["X3 xDrive 20d", "BMW X3"],
+  ["BMW X3 G01", "BMW X3"],
+  ["BMW X3 M40i", "BMW X3"],
+  ["Audi A6 Avant", "Audi A6"],
+  ["Audi A 6 45 TDI", "Audi A6"],
+  ["Audi A6 C8", "Audi A6"],
+  ["Tesla Model Y Performance", "Tesla Model Y"],
+  ["Tesla Y", "Tesla Model Y"],
+  ["Model Y Juniper", "Tesla Model Y"],
+  ["Škoda Elroq 85", "Skoda Elroq"],
 ])("recognises %s", (spoken, name) => {
   expect(findRealVehicle(spoken)).toBe(name);
 });
@@ -38,7 +53,11 @@ it.each([
   "Vespa GTS 300", "Vespa GTS 125", "Yamaha MT-09", "Yamaha MT-07 Y-AMT", "Yamaha MT-07 Tracer", "Yamaha MT-10", "Honda CB 1000 Hornet",
   "Honda Hornet 600", "Honda CB 750", "Yamaha Ténéré 700 World Raid", "Yamaha Ténéré 700 Rally", "Yamaha XT 700", "CFMoto 800 MT", "CFMoto 450 SR",
   "Golf 7", "Golf VII", "Golf 4", "VW Golf 7 Variant", "Golf Variant", "Golf Plus", "Golf Cabrio", "VW e-Golf",
-  "T-Roc Cabrio", "Tiguan Allspace", "VW Tiguan 1", "Tiguan I", "Mercedes GLC Coupé", "Mercedes GLB", "BMW iX1", "BMW X1 E84", "BMW X3", "VW",
+  "T-Roc Cabrio", "Tiguan Allspace", "VW Tiguan 1", "Tiguan I", "Mercedes GLC Coupé", "Mercedes GLB", "BMW iX1", "BMW X1 E84", "VW",
+  "Opel Corsa-e", "Corsa Electric", "Opel Corsa Elektro", "e-Corsa", "Opel Corsa D", "Corsa D 1.2", "Corsa E", "Corsa OPC", "Opel Astra",
+  "BMW iX3", "BMW X3 M", "BMW X3 M Competition", "BMW X3 E83", "BMW X3 20d F25", "BMW X4", "Mazda CX-3", "BMW 320d",
+  "Audi A6 e-tron", "Audi A6 Avant e-tron", "Audi A6 allroad", "Audi RS 6", "Audi S6", "Audi A6 C7", "Audi A6 Avant C6", "Audi A6 4G", "Audi A4", "Audi Q6",
+  "Tesla Model 3", "Tesla Model X", "Tesla Model S", "Tesla", "Toyota Model Yaris", "Skoda Enyaq", "Skoda Kodiaq",
 ])("does not guess for %j", (spoken) => {
   expect(findRealVehicle(spoken)).toBeNull();
 });

@@ -37,6 +37,7 @@ it("never offers a similar bike's parts", () => {
   for (const other of [
     "Yamaha MT-09", "Yamaha MT-07 Y-AMT", "Yamaha Tracer 7", "Yamaha Ténéré 700 World Raid", "Yamaha Ténéré 700 Rally",
     "Honda CB 750", "Honda CB 500 Hornet", "Honda CB 1000 Hornet", "Vespa GTS 300", "Vespa GTS 125", "CFMoto 800 MT", "VW T7",
+    "Opel Corsa-e", "BMW iX3", "BMW X3 M", "Audi A6 e-tron", "Audi A6 allroad", "Tesla Model 3", "Skoda Enyaq",
   ])
     expect(partsVehicle(other), other).toBeNull();
 });
@@ -48,6 +49,15 @@ it("offers no chain for a bike with a drive shaft or a belt, and no chain or axl
   expect(spotsOf(partsVehicle("VW Golf 8"), "car")).toEqual([
     "headlight", "brake_front", "tyre_front", "oil_filter", "brake_rear", "tyre_rear",
   ]);
+});
+
+it("offers no oil filter for an electric car", () => {
+  for (const name of ["Tesla Model Y", "Skoda Elroq"])
+    for (const list of partsVersions(name)) {
+      expect(spotsOf(list, "car")).toEqual(["headlight", "brake_front", "tyre_front", "brake_rear", "tyre_rear"]);
+      expect(partsAt(list, "oil_filter")).toEqual([]);
+    }
+  for (const name of ["Opel Corsa", "BMW X3", "Audi A6"]) expect(spotsOf(partsVehicle(name), "car")).toContain("oil_filter");
 });
 
 it("knows what was clicked", () => {
@@ -119,6 +129,14 @@ describe("the versions of one vehicle", () => {
     expect(versions("BMW X1 F48", "2022")).toEqual(["Old X1 (F48), until August 2022"]);
     expect(versions("Mercedes GLC", "2022")).toHaveLength(2);
     expect(versions("VW T-Roc 2", "")).toEqual(["Second T-Roc, from autumn 2025"]);
+    expect(versions("BMW X3", "2024")).toEqual(["New X3 (G45), from late 2024", "Previous X3 (G01), until late 2024"]);
+    expect(versions("BMW X3 G01", "2024")).toEqual(["Previous X3 (G01), until late 2024"]);
+    expect(versions("Audi A6", "2025")).toHaveLength(2);
+    expect(versions("Audi A6 C8", "2025")).toEqual(["Previous A6 (C8), until 2025"]);
+    expect(versions("Tesla Model Y", "2025")).toHaveLength(2);
+    expect(versions("Tesla Model Y Juniper", "2025")).toEqual(["New Model Y (Juniper), from 2025"]);
+    expect(versions("Tesla Model Y pre-Juniper", "2025")).toEqual(["First Model Y, until early 2025"]);
+    expect(versions("Tesla Model Y", "2023")).toEqual(["First Model Y, until early 2025"]);
   });
 
   it("stay possible when the catalogue names no year", () => {

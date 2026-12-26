@@ -162,6 +162,11 @@ export function createCall({
         });
       }
       const spot = part as Spot;
+      if (versions.every((list) => list.without?.includes(spot))) {
+        return answer({
+          error: `The ${known[0].name} has no such part. Say so. Don't send the rider to a dealer for it, and never guess.`,
+        });
+      }
       const parts = versions.flatMap((list) =>
         partsAt(list, spot).map(({ name, number, note }) => ({ version: list.version, name, number, note })),
       );

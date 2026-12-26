@@ -36,11 +36,14 @@ def add_car_parts(spec, body):
              kit.box("lid", at + Vector((0.036, 0, 0)), (0.006, 0.12, 0.06), "plastic", bevel=0.002))
 
 
-def export(name):
+def export(name, electric=False):
     objects = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    missing = [p for p in [*kit.PARTS, *SPOTS] if p not in {o.name for o in objects}]
+    names = {o.name for o in objects}
+    missing = [p for p in [*kit.PARTS, *SPOTS] if p not in names and not (electric and p == "oil_filter")]
     if missing:
         raise RuntimeError(f"{name}: parts missing: {missing}")
+    if electric and names & {"engine", "oil_filter"}:
+        raise RuntimeError(f"{name}: an electric car has no engine and no oil filter")
     kit.select(*objects)
     target = REPO / f"public/models/{name}.glb"
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", use_selection=True,

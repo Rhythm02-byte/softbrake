@@ -19,11 +19,31 @@ test.describe("choosing", () => {
     const model = page.getByRole("combobox", { name: "Model", exact: true });
     await page.getByRole("button", { name: "Car", exact: true }).click();
     await expect(heading(page, "What's wrong with your car?")).toBeVisible();
-    await expect(model.locator("option")).toHaveCount(5);
+    await expect(model.locator("option")).toHaveCount(10);
     await model.selectOption("BMW X1");
     await expect(page.getByRole("heading", { name: "Part numbers: BMW X1" })).toBeVisible();
     await page.getByRole("button", { name: "Motorcycle", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Part numbers: BMW R 1300 GS" })).toBeVisible();
+  });
+
+  test("a short parts list says which numbers are missing", async ({ page }) => {
+    await page.getByRole("button", { name: "Car", exact: true }).click();
+    await page.getByRole("combobox", { name: "Model", exact: true }).selectOption("BMW X3");
+    const numbers = page.locator("#parts");
+    await expect(numbers).toContainText("No number yet for: Headlight, Front brake, Front tyre, Oil filter, Rear tyre.");
+    await page.getByRole("region", { name: "Pick a part" }).getByRole("button", { name: "Rear brake" }).click();
+    await expect(numbers).not.toContainText("No number yet");
+  });
+
+  test("an electric car offers no oil filter", async ({ page }) => {
+    await page.getByRole("button", { name: "Car", exact: true }).click();
+    const oil = page.getByRole("region", { name: "Pick a part" }).getByRole("button", { name: "Oil filter" });
+    await expect(oil).toBeVisible();
+    for (const name of ["Tesla Model Y", "Skoda Elroq"]) {
+      await page.getByRole("combobox", { name: "Model", exact: true }).selectOption(name);
+      await expect(page.getByRole("heading", { name: `Part numbers: ${name}` })).toBeVisible();
+      await expect(oil).toHaveCount(0);
+    }
   });
 
   test("the model year changes the part numbers", async ({ page }) => {

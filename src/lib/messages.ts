@@ -54,6 +54,7 @@ const en = {
     check:
       "Vehicles sold in Germany can differ. Before you buy, ask a dealer to check the number with your VIN, and have a workshop fit brake and wheel parts.",
     missing: "We have no number for this part yet. A dealer can look it up with your VIN.",
+    gaps: (names: string) => `No number yet for: ${names}. A dealer can look them up with your VIN.`,
     independent: (date: string) =>
       `Looked up on ${date}. This demo is independent of the manufacturers, the shops and eBay.`,
   },
@@ -124,10 +125,11 @@ export const MESSAGES: Record<Lang, typeof en> = {
         `Für ${name} von ${year} haben wir keine Teilenummern. Ein Händler findet sie mit deiner Fahrgestellnummer.`,
       otherPicture: "Das Bild zeigt eine andere Version dieses Modells.",
       catalogue: (market: string, years: string) =>
-        `Nummern aus Teilekatalogen (Markt: ${{ US: "USA", UK: "Großbritannien", Germany: "Deutschland" }[market] ?? market}${years && `, Modelljahr ${years}`}).`,
+        `Nummern aus Teilekatalogen (Markt: ${{ US: "USA", UK: "Großbritannien", Germany: "Deutschland", Sweden: "Schweden" }[market] ?? market}${years && `, Modelljahr ${years}`}).`,
       check:
         "In Deutschland verkaufte Fahrzeuge können abweichen. Lass die Nummer vor dem Kauf beim Händler mit deiner Fahrgestellnummer prüfen und Brems- und Radteile in der Werkstatt einbauen.",
       missing: "Für dieses Teil haben wir noch keine Nummer. Ein Händler findet sie mit deiner Fahrgestellnummer.",
+      gaps: (names: string) => `Noch keine Nummer für: ${names}. Ein Händler findet sie mit deiner Fahrgestellnummer.`,
       independent: (date: string) =>
         `Nachgeschlagen am ${date}. Diese Demo ist unabhängig von den Herstellern, den Shops und eBay.`,
     },

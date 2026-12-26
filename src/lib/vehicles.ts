@@ -21,6 +21,11 @@ export const VEHICLES = [
   { id: "tiguan", kind: "car", model: "/models/tiguan.glb", name: "VW Tiguan", paint: "#1f3f6e" },
   { id: "glc", kind: "car", model: "/models/glc.glb", name: "Mercedes GLC", paint: "#8f979b" },
   { id: "x1", kind: "car", model: "/models/x1.glb", name: "BMW X1", paint: "#4a5a34" },
+  { id: "corsa", kind: "car", model: "/models/corsa.glb", name: "Opel Corsa", paint: "#b9a27a" },
+  { id: "x3", kind: "car", model: "/models/x3.glb", name: "BMW X3", paint: "#5b4636" },
+  { id: "a6", kind: "car", model: "/models/a6.glb", name: "Audi A6", paint: "#5a7590" },
+  { id: "model_y", kind: "car", model: "/models/model_y.glb", name: "Tesla Model Y", paint: "#a08d84" },
+  { id: "elroq", kind: "car", model: "/models/elroq.glb", name: "Skoda Elroq", paint: "#6b5876" },
 ] as const satisfies readonly {
   id: string;
   kind: Kind;

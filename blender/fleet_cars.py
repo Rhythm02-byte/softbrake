@@ -1,4 +1,4 @@
-"""Measurements of our five cars, in metres. Each follows the type and size of the real car, as a
+"""Measurements of our ten cars, in metres. Each follows the type and size of the real car, as a
 simplified drawing without logos, not a replica. Front is +X. See car_kit.py for what each value does.
 
 `top`, `belt` and `bottom` are side-view lines (roof, window line, sill), `plan` is the half width,
@@ -149,3 +149,128 @@ CARS["x1"] = {
         plate("front", .57), plate("rear", .8)],
     "screen": (.56, 0, 1.075), "phone": (.56, -.3, 1.075), "antenna": (-1.5, 0, 1.605),
 }
+
+# Opel Corsa: the smallest one, with a short bonnet and an upright tail
+CARS["corsa"] = dict(
+    front=2.03, rear=-2.03, axles=(1.24, -1.298), wheel=.315, arch=.357, track=.758, tyre=.205, rim=.217, style="split",
+    top=[(-2.03, .94), (-1.985, 1.02), (-1.7, 1.335), (-1.38, 1.4), (-.4, 1.433), (.22, 1.392), (.98, .97), (1.42, .9), (1.86, .785), (2.03, .73)],
+    belt=[(-2.03, .99), (-1.3, .965), (0, .91), (1.05, .87), (2.03, .765)],
+    bottom=[(-2.03, .33), (-1.6, .19), (-1, .155), (1, .155), (1.58, .18), (2.03, .23)],
+    plan=[(-2.03, .77), (-1.3, .872), (0, .875), (1.24, .872), (2.03, .765)],
+    nose=[(.17, .1), (.3, .025), (.5, 0), (.65, .01), (.77, .05)], tail=[(.25, .07), (.45, 0), (.8, .012), (.98, .06)],
+    cowl=.96, deck=-1.6, windows=(.69, .1, -1.06, -1.3), pillars=[(-.2, -.03, .075), (-1.0, -.05, .06)], rear_corner=.05,
+    screen_front=(.94, .28), screen_rear=(-1.92, -1.73), doors=(.83, -.2, -.99), bonnet=(.96, 1.87),
+    gate=(.6, .55, .5, 1.31), gate_x=-1.45, flap=(-1.5, .78), dash=.57, seats=(-.32, -1.06), seat_tall=.5, mirror=(.58, .955),
+    spoiler=(-1.68, .15, .5),
+    details=[
+        dict(at="front", pair=True, shape=quad((.44, .615), (.77, .6), (.81, .725), (.5, .7)), mat="gloss_black",
+             strips=[strip(quad((.465, .62), (.485, .62), (.525, .69), (.79, .708), (.795, .72), (.51, .702), r=.003)), *eyes(.65, .57, .67)]),
+        dict(at="front", shape=bar(-.36, .36, .665, .05), mat="gloss_black", strips=slats(.34, (.665,), .008, "alloy")),
+        dict(at="front", shape=quad((-.6, .25), (.6, .25), (.68, .41), (-.68, .41), r=.05), mat="cladding", out=-.02, strips=slats(.6, (.3, .35))),
+        dict(at="rear", pair=True, shape=quad((.5, .8), (.86, .78), (.86, .925), (.58, .915)), mat="red_lens", out=.006, reach=.32,
+             strips=[strip(quad((.57, .85), (.85, .84), (.85, .855), (.575, .865), r=.004), "drl", .008)]),
+        dict(at="rear", shape=quad((-.64, .21), (.64, .21), (.56, .37), (-.56, .37), r=.04), mat="cladding", out=.004),
+        plate("front", .5), plate("rear", .62)],
+    screen=(.55, 0, .955), phone=(.55, -.3, .955), antenna=(-1.3, 0, 1.405))
+
+# BMW X3: a large SUV with a long, flat bonnet and a square tail
+CARS["x3"] = dict(
+    grid=.082,
+    front=2.37, rear=-2.385, axles=(1.46, -1.405), wheel=.366, arch=.417, track=.826, tyre=.24, rim=.263, style="five",
+    top=[(-2.385, 1.12), (-2.33, 1.2), (-2.05, 1.53), (-1.65, 1.615), (-.45, 1.66), (.2, 1.62), (.95, 1.155), (1.5, 1.12), (2.18, 1.05), (2.37, .98)],
+    belt=[(-2.385, 1.15), (-1.5, 1.12), (0, 1.075), (1.1, 1.05), (2.37, .99)],
+    bottom=[(-2.385, .4), (-1.9, .26), (-1, .21), (1, .21), (1.9, .24), (2.37, .3)],
+    plan=[(-2.385, .88), (-1.5, .955), (0, .95), (1.45, .955), (2.37, .89)],
+    nose=[(.22, .1), (.38, .03), (.6, 0), (.85, 0), (1.0, .03)], tail=[(.3, .08), (.55, 0), (.98, .012), (1.2, .06)],
+    nose_bow=.12, flare=.034, crown=.04, cowl=.94, deck=-2.0, windows=(.68, .1, -1.72, -1.95), pillars=[(-.28, -.03, .08), (-1.22, -.06, .08)], rear_corner=.09,
+    screen_front=(.92, .27), screen_rear=(-2.26, -2.06), doors=(.81, -.28, -1.18), bonnet=(.94, 2.22),
+    gate=(.7, .7, .58, 1.5), gate_x=-1.8, flap=(-1.8, .95), dash=.55, seats=(-.38, -1.26), seat_tall=.56, mirror=(.57, 1.125),
+    cladding=.045, clad_sill=.12, rails=(.02, -1.82, .06), rail_mat="gloss_black", spoiler=(-2.03, .19, .58), flush_handles=True,
+    side=[(0, .07), (.1, .03), (.35, .018), (.6, .004), (.74, 0), (.8, .012), (1, .035)],
+    details=[
+        dict(at="front", shape=quad((-.4, .66), (.4, .66), (.46, .78), (.4, .93), (-.4, .93), (-.46, .78), r=.035), mat="gloss_black", out=-.012,
+             strips=[strip(bar(-.43, .43, z, .016), "alloy_dark", -.003) for z in (.72, .78, .84, .89)]),
+        dict(at="front", pair=True, shape=quad((.54, .81), (.9, .84), (.92, .945), (.54, .92)), mat="gloss_black",
+             strips=[strip(quad((.555, .895), (.905, .92), (.905, .933), (.555, .908), r=.004)), strip(bar(.56, .7, .828, .009)), *eyes(.862, .65, .76, r=.022)]),
+        dict(at="front", shape=quad((-.5, .33), (.5, .33), (.44, .5), (-.44, .5), r=.04), mat="cladding", out=-.02, strips=slats(.44, (.39, .44))),
+        dict(at="front", pair=True, shape=quad((.68, .36), (.8, .4), (.8, .62), (.72, .58)), mat="gloss_black", out=-.012),
+        dict(at="rear", pair=True, shape=quad((.38, 1.0), (.94, .95), (.94, 1.09), (.42, 1.075)), mat="red_lens", out=.006, reach=.36,
+             strips=[strip(quad((.44, 1.03), (.925, .99), (.925, 1.005), (.44, 1.045), r=.004), "drl", .008)]),
+        dict(at="rear", shape=quad((-.78, .32), (.78, .32), (.7, .54), (-.7, .54), r=.04), mat="cladding", out=.004, strips=[strip(bar(-.5, .5, .39, .05), "alloy_dark", .008)]),
+        plate("front", .575), plate("rear", .84)],
+    screen=(.53, 0, 1.09), phone=(.53, -.3, 1.09), antenna=(-1.55, 0, 1.625))
+
+# Audi A6: the estate, long and low, as most of them are in Germany
+CARS["a6"] = dict(
+    grid=.086,
+    front=2.47, rear=-2.53, axles=(1.5, -1.423), wheel=.342, arch=.388, track=.806, tyre=.23, rim=.25, style="multi",
+    top=[(-2.53, .95), (-2.47, 1.03), (-2.12, 1.33), (-1.7, 1.415), (-.55, 1.465), (.15, 1.428), (1.04, .965), (1.6, .91), (2.26, .8), (2.47, .74)],
+    belt=[(-2.53, .985), (-1.6, .965), (0, .92), (1.1, .88), (2.47, .77)],
+    bottom=[(-2.53, .34), (-2.0, .2), (-1, .16), (1, .16), (1.95, .19), (2.47, .24)],
+    plan=[(-2.53, .82), (-1.6, .925), (0, .93), (1.5, .925), (2.47, .82)],
+    nose=[(.18, .1), (.32, .025), (.52, 0), (.68, .005), (.8, .05)], tail=[(.26, .08), (.48, 0), (.82, .012), (1.0, .07)],
+    cowl=1.02, deck=-2.1, windows=(.74, .06, -1.62, -2.02), pillars=[(-.28, -.03, .075), (-1.27, -.08, .065)], rear_corner=.06,
+    screen_front=(1.0, .23), screen_rear=(-2.37, -2.12), doors=(.88, -.27, -1.2), bonnet=(1.02, 2.3),
+    gate=(.68, .6, .56, 1.31), gate_x=-1.85, flap=(-1.9, .8), dash=.6, seats=(-.38, -1.26), seat_tall=.5, mirror=(.62, .97),
+    rails=(-.05, -1.95, .06), rail_mat="alloy", spoiler=(-2.09, .18, .55), flush_handles=True,
+    details=[
+        dict(at="front", shape=quad((-.42, .4), (.42, .4), (.5, .5), (.46, .66), (-.46, .66), (-.5, .5), r=.04), mat="gloss_black", out=-.014,
+             strips=slats(.44, (.45, .5, .56, .61), .01, "alloy_dark")),
+        dict(at="front", pair=True, shape=quad((.5, .63), (.85, .655), (.87, .745), (.5, .7)), mat="gloss_black",
+             strips=[*[strip(quad((y, .695 + (y - .5) * .1), (y + .035, .698 + (y - .5) * .1), (y + .035, .71 + (y - .5) * .1), (y, .707 + (y - .5) * .1), r=.002)) for y in (.525, .585, .645, .705, .765)],
+                     *eyes(.672, .63, .74, r=.018)]),
+        dict(at="front", pair=True, shape=quad((.62, .28), (.82, .32), (.8, .47), (.66, .46)), mat="cladding", out=-.016),
+        dict(at="front", shape=bar(-.55, .55, .29, .07), mat="cladding", out=-.016),
+        dict(at="rear", shape=bar(-.8, .8, .885, .035), mat="red_lens", out=.005, reach=.34),
+        dict(at="rear", pair=True, shape=quad((.46, .84), (.92, .815), (.92, .925), (.5, .925)), mat="red_lens", out=.007, reach=.34, hole=False,
+             strips=[strip(quad((y, .86), (y + .012, .86), (y + .03, .905), (y + .018, .905), r=.002), "drl", .009) for y in (.55, .62, .69, .76, .83)]),
+        dict(at="rear", shape=quad((-.72, .22), (.72, .22), (.64, .38), (-.64, .38), r=.04), mat="cladding", out=.004, strips=[strip(bar(-.5, .5, .27, .03), "alloy", .008)]),
+        plate("front", .53), plate("rear", .66)],
+    screen=(.58, 0, .975), phone=(.58, -.3, .975), antenna=(-1.6, 0, 1.425))
+
+# Tesla Model Y: electric, one long curve from nose to tail, no grille
+CARS["model_y"] = dict(
+    electric=True, grid=.084, soft=.09,
+    front=2.33, rear=-2.46, axles=(1.47, -1.42), wheel=.354, arch=.4, track=.818, tyre=.25, rim=.26, style="aero", dark_rims=True,
+    top=[(-2.46, 1.03), (-2.4, 1.1), (-2.0, 1.27), (-1.5, 1.455), (-.9, 1.58), (-.25, 1.624), (.35, 1.57), (1.2, 1.06), (1.65, .965), (2.15, .81), (2.33, .74)],
+    belt=[(-2.46, 1.06), (-1.6, 1.07), (0, 1.01), (1.2, .955), (2.33, .77)],
+    bottom=[(-2.46, .36), (-1.95, .22), (-1, .175), (1, .175), (1.85, .2), (2.33, .26)],
+    plan=[(-2.46, .84), (-1.5, .95), (0, .945), (1.45, .945), (2.33, .82)],
+    nose=[(.18, .1), (.34, .025), (.5, 0), (.62, .015), (.78, .08)], tail=[(.3, .08), (.55, 0), (.92, .01), (1.1, .05)],
+    nose_bow=.26, cowl=1.16, deck=-1.6, windows=(.88, .2, -1.3, -1.92), pillars=[(-.2, -.03, .075), (-1.16, -.08, .06)], rear_corner=.05,
+    screen_front=(1.14, .36), screen_rear=(-2.12, -1.42), doors=(.94, -.19, -1.1), bonnet=(1.16, 2.13),
+    gate=(.7, .7, .6, 1.44), gate_x=-1.35, flap=(-1.9, .93), dash=.72, seats=(-.26, -1.1), seat_tall=.54, mirror=(.72, 1.06),
+    cladding=.03, clad_sill=.09, flush_handles=True,
+    details=[
+        dict(at="front", pair=True, shape=quad((.5, .69), (.86, .7), (.88, .765), (.5, .725), r=.015), mat="gloss_black",
+             strips=[strip(quad((.51, .712), (.86, .742), (.865, .754), (.51, .721), r=.003)), *eyes(.71, .66, .76, r=.013)]),
+        dict(at="front", shape=quad((-.58, .28), (.58, .28), (.5, .37), (-.5, .37), r=.035), mat="cladding", out=-.02, strips=slats(.5, (.325,))),
+        dict(at="rear", pair=True, shape=quad((.44, .965), (.93, .94), (.93, 1.05), (.5, 1.045)), mat="red_lens", out=.006, reach=.36,
+             strips=[strip(quad((.53, 1.018), (.92, 1.02), (.92, 1.034), (.53, 1.031), r=.003), "drl", .008)]),
+        dict(at="rear", shape=quad((-.74, .24), (.74, .24), (.66, .45), (-.66, .45), r=.05), mat="cladding", out=.004),
+        plate("front", .47), plate("rear", .8)],
+    screen=(.7, 0, 1.03), phone=(.7, -.3, 1.03), antenna=(-1.05, 0, 1.555))
+
+# Skoda Elroq: electric, short and upright, with a closed panel instead of a grille
+CARS["elroq"] = dict(
+    electric=True, rear_drums=True,
+    front=2.19, rear=-2.298, axles=(1.385, -1.38), wheel=.36, arch=.41, track=.812, tyre=.235, rim=.26, style="turbine",
+    top=[(-2.298, 1.08), (-2.245, 1.16), (-1.93, 1.5), (-1.55, 1.585), (-.4, 1.625), (.3, 1.58), (1.08, 1.105), (1.5, 1.055), (2.02, .96), (2.19, .89)],
+    belt=[(-2.298, 1.11), (-1.5, 1.1), (0, 1.04), (1.1, 1.005), (2.19, .92)],
+    bottom=[(-2.298, .38), (-1.8, .24), (-1, .19), (1, .19), (1.8, .23), (2.19, .3)],
+    plan=[(-2.298, .85), (-1.4, .938), (0, .935), (1.38, .938), (2.19, .86)],
+    nose=[(.22, .1), (.38, .03), (.6, 0), (.78, .01), (.93, .05)], tail=[(.3, .08), (.55, 0), (.95, .015), (1.15, .07)],
+    nose_bow=.15, crown=.042, cowl=1.05, deck=-1.88, windows=(.79, .18, -1.5, -1.82), pillars=[(-.2, -.03, .08), (-1.12, -.08, .09)], rear_corner=.05,
+    screen_front=(1.03, .35), screen_rear=(-2.18, -1.95), doors=(.9, -.2, -1.1), bonnet=(1.05, 2.02),
+    gate=(.67, .66, .55, 1.47), gate_x=-1.68, flap=(-1.72, .92), dash=.64, seats=(-.3, -1.16), seat_tall=.55, mirror=(.66, 1.09),
+    cladding=.06, clad_sill=.14, rails=(.1, -1.65, .06), rail_mat="gloss_black", spoiler=(-1.9, .18, .56),
+    details=[
+        dict(at="front", shape=quad((-.5, .745), (.5, .745), (.52, .86), (-.52, .86), r=.02), mat="gloss_black", out=.003),
+        dict(at="front", pair=True, shape=quad((.55, .74), (.86, .765), (.89, .875), (.55, .86)), mat="gloss_black",
+             strips=[strip(quad((.56, .838), (.875, .85), (.88, .863), (.56, .85), r=.004)), *eyes(.795, .64, .75, r=.024)]),
+        dict(at="front", shape=quad((-.62, .32), (.62, .32), (.56, .5), (-.56, .5), r=.05), mat="cladding", out=-.02, strips=slats(.54, (.38, .44))),
+        dict(at="rear", pair=True, shape=quad((.46, .99), (.92, .94), (.92, 1.075), (.72, 1.075), (.68, 1.035), (.46, 1.04)), mat="red_lens", out=.006, reach=.33,
+             strips=[strip(quad((.5, 1.005), (.9, .975), (.9, .99), (.5, 1.02), r=.004), "drl", .008)]),
+        dict(at="rear", shape=quad((-.76, .3), (.76, .3), (.68, .53), (-.68, .53), r=.04), mat="cladding", out=.004, strips=[strip(bar(-.4, .4, .37, .05), "alloy_dark", .008)]),
+        plate("front", .59), plate("rear", .8)],
+    screen=(.62, 0, 1.055), phone=(.62, -.3, 1.055), antenna=(-1.4, 0, 1.59))

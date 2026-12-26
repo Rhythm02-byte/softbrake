@@ -299,6 +299,7 @@ export function RiderScreen() {
           <PartNumbers
             versions={versions}
             list={list}
+            kind={vehicle.kind}
             year={spoken?.year ?? ""}
             spot={spot}
             lang={lang}
