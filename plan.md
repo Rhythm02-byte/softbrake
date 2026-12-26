@@ -113,10 +113,14 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] A line that moves with the rider's and the assistant's voice, so the rider sees the call is alive
 - [x] Real call in German (2026-12-25): a soft front brake reached a person 3.0 s after the sentence, and a hard seat was filed as feedback in the same call. 67 s, 1,062 credits.
 - [x] Fixed after that call: the agent said "Fahr vorsichtig" after a brake report, and called seat feedback something for the app team
-- [x] The assistant is called Mika and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
+- [x] The assistant is called Nico and still says it is an AI. It asks for the vehicle and its year; both are saved with the report. A problem is filed first, even without the vehicle.
 - [x] Real vehicle names allowed as plain text. `src/lib/real-bikes.ts` recognises the five most registered motorcycles in Germany and gives the type of our own model
 - [ ] Models for the types adventure and sport; naked can use the roadster
 - [x] When the rider names a bike, the name appears over the picture. The picture switches to the closest of our eight models, for motorcycles and cars (`src/lib/vehicle-match.ts`); an unknown name changes nothing
+- [x] Parts database for the five bikes (`src/lib/bike-parts.json`), shown under the 3D bike, and the voice tool `find_parts`. Every number has its catalogue page. Not covered: BMW rear wheel bolts and tyres, Honda tyres and chain
+- [x] A 3D model for each of the five bikes (`blender/build_top_bikes.py`). Clicking a part on it shows its number and an eBay search
+- [ ] Try a parts question in a real call
+- [ ] Later: a full 360° view, so the rider can turn the vehicle freely as in Blender, not only zoom
 - [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)

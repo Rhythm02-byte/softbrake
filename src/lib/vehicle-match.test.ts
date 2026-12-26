@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PARTS_BIKES } from "./bike-parts";
 import { matchVehicle } from "./vehicle-match";
 import { DEFAULT_VEHICLE, vehicleById } from "./vehicles";
 
@@ -7,16 +8,18 @@ const match = (spoken: string, current = "moped") => matchVehicle(spoken, vehicl
 describe("matchVehicle", () => {
   it.each([
     // The most registered motorcycles and cars in Germany in 2026, and names that are easy to mix up.
-    ["BMW R 1300 GS", "standard"],
+    ["BMW R 1300 GS", "gs"],
     ["bmw r1250gs adventure", "standard"],
     ["BMW S 1000 RR", "standard"],
     ["BMW C 400 GT", "moped"],
     ["BMW R 12 nineT", "cafe"],
-    ["Kawasaki Z900", "standard"],
-    ["Zett 900", "standard"],
+    ["Kawasaki Z900", "z900"],
+    ["Zett 900", "z900"],
     ["Kawasaki Z 900 RS", "cafe"],
-    ["Honda CBR-650 R", "standard"],
-    ["CFMoto 675 SR-R", "standard"],
+    ["Honda CBR-650 R", "cbr"],
+    ["CFMoto 675 SR-R", "sr"],
+    ["Kawasaki Z 650", "z650"],
+    ["BMW R 1250 RT", "standard"],
     ["Yamaha MT-07", "standard"],
     ["Royal Enfield Classic 350", "cafe"],
     ["Honda Forza 125", "moped"],
@@ -48,6 +51,10 @@ describe("matchVehicle", () => {
   ])("shows %s as %s", (spoken, id) => {
     expect(match(spoken)).toBe(id);
     expect(match(spoken, "van")).toBe(id);
+  });
+
+  it("shows every bike with a parts list as itself", () => {
+    for (const { name } of PARTS_BIKES) expect(matchVehicle(name, DEFAULT_VEHICLE).name.en).toBe(name);
   });
 
   it("gets motorcycle or car right when only the make is known, and keeps a chosen type", () => {

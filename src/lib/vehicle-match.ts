@@ -1,7 +1,7 @@
 // Finds the picture closest to the vehicle a rider names, for example "VW Golf" -> small car.
 // The pictures are our own unbranded models, by type, never copies of the real vehicle.
-// The closest type is not always exact: there is no SUV (shown as an estate), and no adventure or
-// sports bike (shown as the roadster).
+// The closest type is not always exact: there is no SUV (shown as an estate), and only
+// five motorcycles have a model of their own (others are shown as the roadster).
 import { ofKind, vehicleById, type Kind, type Vehicle, type VehicleId } from "./vehicles";
 
 // The first rule that fits wins, so exact models come before body types, and makes come last.
@@ -9,6 +9,12 @@ const MODELS: [VehicleId, RegExp][] = [
   // Motorcycles first: "BMW R 1250 GS" must not be read as a BMW car.
   ["moped", /\b(vespa|moped|mofa|roller|scooter|simson|schwalbe|forza|pcx|nmax|xmax|tmax|sh ?(125|150|350)|bmw c ?\d{3})\b/],
   ["cafe", /\b(bonneville|thruxton|royal enfield|z ?(650|900) ?rs|w ?800|gb ?350|r ?(12 )?nine ?t|cafe racer|caferacer)\b/],
+  // The five bikes with a parts list. Only these exact ones: the picker shows the name.
+  ["gs", /\b(bmw )?r ?1300 ?gs\b/],
+  ["z900", /\bz ?900\b/],
+  ["z650", /\bz ?650\b/],
+  ["cbr", /\bcbr ?650\b/],
+  ["sr", /\b675 ?sr\b/],
   ["standard", /\bbmw (r|f|s|g|k) ?(12|18|\d{3,4})\b|\b(r|f|s|g|k) ?\d{3,4} ?(gs|r|rr|rs|rt|xr|gt|gtl)\b/],
   ["standard", /\b(z ?(125|400|500|650|900|1000|1100)|zx ?\d+ ?rr?|ninja|versys|vulcan|cbr? ?\d{3,4}|cmx ?\d+|crf ?\d+|xl ?750|nc ?750|msx|rebel|hornet|africa twin|transalp|gold ?wing|mt ?\d{2,3}|yzf|r ?125|tracer|tenere|gsx|sv ?650|v ?strom|hayabusa|duke|monster|multistrada|panigale|street bob|fat boy|sportster|street triple|speed triple|speed twin|tiger|(675|800) ?(sr|mt|nk))\b/],
 

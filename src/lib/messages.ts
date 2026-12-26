@@ -9,13 +9,13 @@ const en = {
   intro: "Describe it in your own words, in German or English.",
   placeholder: "For example: the front brake feels soft",
   inputLabel: "Your problem",
-  talk: "Talk to Mika",
+  talk: "Talk to Nico",
   voiceNotice:
-    "Voice calls go through ElevenLabs, a cloud service: it processes what you say and the transcript. Tap only if that's fine with you. You talk to Mika, an AI assistant.",
+    "Voice calls go through ElevenLabs, a cloud service: it processes what you say and the transcript. Tap only if that's fine with you. You talk to Nico, an AI assistant.",
   orType: "Or type it",
   connecting: "Connecting…",
   listening: "I'm listening",
-  speaking: "Mika is speaking",
+  speaking: "Nico is speaking",
   endCall: "End call",
   micBlocked: "The app can't use your microphone. Allow it in your browser, or type your problem below.",
   voiceOff: "Voice isn't available right now. Please type your problem below.",
@@ -29,6 +29,24 @@ const en = {
   kinds: { bike: "Motorcycle", car: "Car" },
   noPicture: "The 3D picture can't be shown on this device.",
   emergency: "Someone hurt or in danger? Call 112.",
+  parts: {
+    title: "Find the part that fits",
+    bikes: "Motorcycles",
+    spots: "Parts of the motorcycle",
+    choose: "Choose your motorcycle. Then tap a part on the picture or in the list to see its number.",
+    all: "All parts",
+    ebay: "Search on eBay",
+    source: "Catalogue page",
+    axle: "A motorcycle wheel usually sits on an axle, not on studs and lug nuts like a car wheel.",
+    otherYear: "These numbers may be from another model year than yours.",
+    catalogue: (market: string, years: string) =>
+      `Numbers from a parts catalogue (market: ${market}${years && `, model year ${years}`}).`,
+    check:
+      "Bikes sold in Germany can differ. Before you buy, ask a dealer to check the number with your VIN, and have a workshop fit brake and wheel parts.",
+    missing: "We have no number for this part yet. A dealer can look it up with your VIN.",
+    independent: (date: string) =>
+      `Looked up on ${date}. This demo is independent of the manufacturers, the shops and eBay.`,
+  },
   demo: "Demo with an invented brand. No real support team reads these reports. Stop before you type.",
   escalate: {
     title: "A person is taking over",
@@ -55,13 +73,13 @@ export const MESSAGES: Record<Lang, typeof en> = {
     intro: "Beschreib es mit deinen Worten, auf Deutsch oder Englisch.",
     placeholder: "Zum Beispiel: Die Vorderbremse fühlt sich weich an",
     inputLabel: "Dein Problem",
-    talk: "Mit Mika sprechen",
+    talk: "Mit Nico sprechen",
     voiceNotice:
-      "Anrufe laufen über ElevenLabs, einen Cloud-Dienst: Er verarbeitet, was du sagst, und das Transkript. Tippe nur, wenn das für dich in Ordnung ist. Du sprichst mit Mika, einer KI-Assistenz.",
+      "Anrufe laufen über ElevenLabs, einen Cloud-Dienst: Er verarbeitet, was du sagst, und das Transkript. Tippe nur, wenn das für dich in Ordnung ist. Du sprichst mit Nico, einer KI-Assistenz.",
     orType: "Oder schreib es",
     connecting: "Verbinde…",
     listening: "Ich höre zu",
-    speaking: "Mika spricht",
+    speaking: "Nico spricht",
     endCall: "Anruf beenden",
     micBlocked:
       "Die App kann dein Mikrofon nicht nutzen. Erlaube es im Browser oder schreib dein Problem unten.",
@@ -76,6 +94,24 @@ export const MESSAGES: Record<Lang, typeof en> = {
     kinds: { bike: "Motorrad", car: "Auto" },
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
+    parts: {
+      title: "Finde das passende Teil",
+      bikes: "Motorräder",
+      spots: "Teile des Motorrads",
+      choose: "Wähle dein Motorrad. Tippe dann auf ein Teil im Bild oder in der Liste, um die Nummer zu sehen.",
+      all: "Alle Teile",
+      ebay: "Bei eBay suchen",
+      source: "Katalogseite",
+      axle: "Ein Motorradrad sitzt meist auf einer Achse, nicht auf Radbolzen und Muttern wie beim Auto.",
+      otherYear: "Diese Nummern sind vielleicht von einem anderen Modelljahr als deinem.",
+      catalogue: (market: string, years: string) =>
+        `Nummern aus einem Teilekatalog (Markt: ${market === "US" ? "USA" : market}${years && `, Modelljahr ${years}`}).`,
+      check:
+        "In Deutschland verkaufte Motorräder können abweichen. Lass die Nummer vor dem Kauf beim Händler mit deiner Fahrgestellnummer prüfen und Brems- und Radteile in der Werkstatt einbauen.",
+      missing: "Für dieses Teil haben wir noch keine Nummer. Ein Händler findet sie mit deiner Fahrgestellnummer.",
+      independent: (date: string) =>
+        `Nachgeschlagen am ${date}. Diese Demo ist unabhängig von den Herstellern, den Shops und eBay.`,
+    },
     demo: "Demo mit erfundener Marke. Kein echtes Support-Team liest diese Meldungen. Halte an, bevor du tippst.",
     escalate: {
       title: "Ein Mensch übernimmt",
