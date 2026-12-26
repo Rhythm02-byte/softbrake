@@ -30,6 +30,8 @@ import type { Kind, Vehicle } from "@/lib/vehicles";
 // Directions to look from. Every vehicle faces +x and its right side is +z.
 // The distance is worked out from the picture's shape, so the vehicle is never cut off.
 const WHOLE = new Vector3(2.2, 0.88, 2.75);
+/** How far the rider can zoom out, as a multiple of the distance that just fits the vehicle. */
+const MAX_ZOOM_OUT = 2.15;
 
 /** An object of the model that can be marked: a part a report is about, or one the rider looks up. */
 type Mark = Part | Spot;
@@ -242,6 +244,11 @@ function Camera({
   const invalidate = useThree((state) => state.invalidate);
   const fov = useThree((state) => (state.camera as PerspectiveCamera).fov);
   const aspect = useThree(({ size }) => size.width / size.height);
+  // Relative to the vehicle, so a bike and a car both stop at the same size in the picture.
+  const maxDistance = useMemo(() => {
+    const { position, target } = fitCamera(points, WHOLE, fov, aspect);
+    return position.distanceTo(target) * MAX_ZOOM_OUT;
+  }, [points, fov, aspect]);
 
   useEffect(() => {
     const { position, target } = fitCamera(points, viewFrom(highlight, kind), fov, aspect);
@@ -284,7 +291,7 @@ function Camera({
       ref={controls}
       smoothTime={0.18}
       minDistance={1.2}
-      maxDistance={25}
+      maxDistance={maxDistance}
       maxPolarAngle={Math.PI / 2}
     />
   );
