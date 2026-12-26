@@ -76,6 +76,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 | Command | What it does |
 |---|---|
 | `npm test` | 424 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
+| `npm run test:browsers` | Tests the pages in Chromium, Firefox, WebKit and two phone sizes, about 2 minutes; needs `npx playwright install` once |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
 | `npm run demo:video` | Records the feature tour again; needs the same |

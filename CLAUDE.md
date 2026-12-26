@@ -81,6 +81,7 @@ npm test                     # unit tests (Vitest)
 npm run lint
 npm run typecheck
 npm run build
+npm run test:browsers        # five browsers and phones, about 2 minutes. GitHub runs only Chromium, without a graphics card
 npm run eval                 # 30 labelled tickets through the app, about 2 minutes; needs the triage service
 npm run demo                 # record docs/demo.gif again; needs the triage service, Chrome and ffmpeg
 npm run demo:video           # record docs/demo.mp4, the feature tour, again; needs the same

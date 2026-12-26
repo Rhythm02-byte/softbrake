@@ -19,7 +19,7 @@ Draft from 26 December 2026, from reading the code on `main` (`e4ad314`). Nothin
 ## Quality
 
 - [x] **7. Automatic accessibility check.** Add axe to the browser tests for the rider page, `/bike` and the dashboard, and fix what it finds.
-- [ ] **8. Browser tests in GitHub Actions.** CI runs lint, types, unit tests and build, but not the browser tests. *Done when:* a Chromium job is set up. It can only be proven after a push, so it stays marked "not yet run".
+- [x] **8. Browser tests in GitHub Actions (not yet run there).** CI runs lint, types, unit tests and build, but not the browser tests. *Done when:* a Chromium job is set up. It can only be proven after a push, so it stays marked "not yet run".
 - [ ] **9. Correct the test count in the README.** It says 424 unit and API tests; on 26 December 2026, 697 passed on `main` and 10 were skipped. Do this last, because the tasks above add tests. If the run stops early, still do this one. *Done when:* the number matches a fresh `npm test`. No new test needed.
 
 ## Not for an unattended run

@@ -1,0 +1,38 @@
+name: Browser tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Only Chromium: GitHub's machines draw 3D on the processor, which is slow. Run all five browsers
+  # and phones on your own computer with `npm run test:browsers`.
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    name: chromium ${{ matrix.shard }} of 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browsers -- --project=chromium --shard=${{ matrix.shard }}/3
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-tests-${{ matrix.shard }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

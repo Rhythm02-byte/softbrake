@@ -21,11 +21,12 @@ export default defineConfig({
   testDir: "browser-tests",
   testMatch: "*.pw.ts",
   fullyParallel: true,
-  workers: 3, // each draws a 3D vehicle; more of them slow each other down
+  workers: process.env.CI ? 2 : 3, // each draws a 3D vehicle; more of them slow each other down
   retries: 0, // a test that fails only sometimes is a problem to look at, not to hide
   forbidOnly: !!process.env.CI,
-  timeout: 45_000,
-  expect: { timeout: 10_000 },
+  // Without a graphics card, one test that shows all vehicles takes over 45 seconds.
+  timeout: process.env.CI ? 180_000 : 45_000,
+  expect: { timeout: process.env.CI ? 30_000 : 10_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: RUNNING || `http://localhost:${PORT}`,
