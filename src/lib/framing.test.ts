@@ -1,6 +1,6 @@
-import { PerspectiveCamera, Vector3 } from "three";
+import { Box3, PerspectiveCamera, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
-import { fitCamera } from "./framing";
+import { distanceOut, fitCamera } from "./framing";
 
 // Roughly the bike: 2 m long, 1.2 m high, 0.8 m wide.
 const corners = [-1, 1].flatMap((x) =>
@@ -25,4 +25,15 @@ describe("fitCamera", () => {
       expect(Math.max(...reach)).toBeCloseTo(0.84, 5);
     },
   );
+});
+
+describe("distanceOut", () => {
+  const car = new Box3(new Vector3(-2, 0, -0.9), new Vector3(2, 1.5, 0.9));
+  const wheel = new Vector3(1.3, 0.3, 0.8);
+
+  it("is short on the wheel's own side and goes through the car on the other", () => {
+    expect(distanceOut(car, wheel, new Vector3(0, 0, 5))).toBeCloseTo(0.1);
+    expect(distanceOut(car, wheel, new Vector3(0, 0, -5))).toBeCloseTo(1.7);
+    expect(distanceOut(car, wheel, new Vector3(0, 1, -1))).toBeCloseTo(1.2 * Math.SQRT2);
+  });
 });

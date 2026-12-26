@@ -106,6 +106,8 @@ Lighting and camera angle: soft, even studio light with one quiet contact shadow
 
 The whole vehicle stays in the picture in every view, on every screen shape (`src/lib/framing.ts` works out the distance). The exception is a part the rider looks up, which is shown close up. Zooming out stops when the vehicle is a little under half its normal size.
 
+Turning: the vehicle turns all the way round, and can be seen from above, down to ground level but not from below. Drag it, or swipe with two fingers on a trackpad, as in Blender; a pinch or a mouse wheel zooms. The arrows under the picture turn it an eighth of a round, for keyboards and for hands that cannot drag. "Drag to turn it" stands between them until a part is marked. While it turns, the camera keeps the whole vehicle in the picture and the rider's own zoom. A new part always turns it the short way round. Close to a part, the camera stays outside the vehicle; of a car's left and right brake, tyre or headlight, it follows the one on the side the rider looks at.
+
 Highlight: the affected part turns red and the rest of the bike stays as it is. Brakes and tyres get one line each to front and rear, because sorting cannot tell them apart. The label says "Brakes", not "Front brake".
 
 Fallback: a still render of the same view while the model loads, plus the existing text if 3D is unavailable.

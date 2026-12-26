@@ -5,33 +5,44 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   Component,
   Suspense,
+  useCallback,
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
   type ReactNode,
+  type Ref,
   type RefObject,
 } from "react";
 import {
   Box3,
   Color,
   Mesh,
+  MathUtils,
   MeshStandardMaterial,
+  Spherical,
   Vector3,
   type Object3D,
   type PerspectiveCamera,
 } from "three";
-import { fitCamera } from "@/lib/framing";
+import { distanceOut, fitCamera } from "@/lib/framing";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { SPOT_NAMES, spotOf, type Spot } from "@/lib/vehicle-parts";
 import { describeParts, type Part } from "@/lib/parts";
 import type { Kind, Vehicle } from "@/lib/vehicles";
+import { nearestTurn, wheelMeans } from "@/lib/wheel";
 
 // Directions to look from. Every vehicle faces +x and its right side is +z.
 // The distance is worked out from the picture's shape, so the vehicle is never cut off.
 const WHOLE = new Vector3(2.2, 0.88, 2.75);
 /** How far the rider can zoom out, as a multiple of the distance that just fits the vehicle. */
 const MAX_ZOOM_OUT = 2.15;
+
+/** One press of a turn button: eight presses go all the way round. */
+const TURN_STEP = Math.PI / 4;
+/** Turns the camera around the vehicle by an angle. */
+type Turn = (angle: number) => void;
 
 /** An object of the model that can be marked: a part a report is about, or one the rider looks up. */
 type Mark = Part | Spot;
@@ -68,6 +79,8 @@ const CAR_VIEWS: Partial<Record<Mark, Vector3>> = {
 const CLOSE_UP = 2.6;
 /** Small parts such as an axle: never nearer than this share of the distance that fits the vehicle. */
 const NEAREST = 0.42;
+/** Room between the camera and the vehicle in a close-up, in metres. */
+const CLEARANCE = 0.5;
 // What hides a part. It is taken off while the part is highlighted. Not every bike has all of them.
 const COVERS: Record<Kind, Partial<Record<Mark, string[]>>> = {
   car: {
@@ -97,6 +110,18 @@ const CHOSEN = new Color("#12a594"); // Accent, lighter so that it shows on blac
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * The first frame after a pause counts the whole pause as elapsed time, which would finish a turn
+ * at once. So draw one frame first, then start. Returns a function that cancels it.
+ */
+function afterOneFrame(invalidate: () => void, start: () => void) {
+  invalidate();
+  let wait = requestAnimationFrame(() => {
+    wait = requestAnimationFrame(start);
+  });
+  return () => cancelAnimationFrame(wait);
 }
 
 /** Gives every mesh its own materials, so lighting up one part leaves the others alone. */
@@ -133,15 +158,20 @@ function outline(bike: Object3D): Vector3[] {
 
 const isPair = (part: Mark, kind: Kind) => kind === "car" && /^(tyre|brake|headlight)/.test(part);
 
-/** The corners of one part. Of a car's left and right one, only the side we look at. */
+/**
+ * The corners of one part. Of a car's left and right one, only the side we look at. Seen from the
+ * front or the back it moves across, so that the camera doesn't jump while the car turns.
+ */
 function outlineOf(vehicle: Object3D, part: Mark, kind: Kind, view: Vector3): Vector3[] {
   const object = vehicle.getObjectByName(part);
   if (!object) return [];
   vehicle.updateMatrixWorld(true);
   const { min, max } = new Box3().setFromObject(object);
   if (isPair(part, kind)) {
-    if (view.z > 0) min.z = max.z * 0.55;
-    else max.z = min.z * 0.55;
+    const side = MathUtils.clamp((view.z / view.length()) * 3, -1, 1);
+    const outer = max.z;
+    min.z = outer * (side * 0.775 - 0.225);
+    max.z = outer * (side * 0.775 + 0.225);
   }
   return [min.x, max.x].flatMap((x) =>
     [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))),
@@ -160,15 +190,23 @@ function Scene({
   glow,
   close,
   onSpot,
+  turn,
   ...overlay
-}: { vehicle: Vehicle; highlight: readonly Mark[]; glow: Color; close: boolean; onSpot?: (spot: Spot) => void } & Overlay) {
+}: {
+  vehicle: Vehicle;
+  highlight: readonly Mark[];
+  glow: Color;
+  close: boolean;
+  onSpot?: (spot: Spot) => void;
+  turn: Ref<Turn>;
+} & Overlay) {
   const { scene } = useGLTF(vehicle.model, false, false);
   const { kind } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
   return (
     <>
       <Bike bike={bike} kind={kind} highlight={highlight} glow={glow} onSpot={onSpot} />
-      <Camera bike={bike} kind={kind} highlight={highlight} close={close} lines={overlay.lines} />
+      <Camera bike={bike} kind={kind} highlight={highlight} close={close} lines={overlay.lines} turn={turn} />
       <Lines bike={bike} kind={kind} highlight={highlight} {...overlay} />
     </>
   );
@@ -275,6 +313,7 @@ function Camera({
   highlight,
   close,
   lines,
+  turn: turnRef,
 }: {
   bike: Object3D;
   kind: Kind;
@@ -282,29 +321,59 @@ function Camera({
   /** Go up to the marked part instead of showing the whole vehicle. */
   close: boolean;
   lines: Overlay["lines"];
+  turn: Ref<Turn>;
 }) {
   const controls = useRef<CameraControls>(null);
   const shown = useRef<readonly Mark[] | null>(null);
   const points = useMemo(() => outline(bike), [bike]);
+  const framed = useRef({ target: new Vector3(), distance: 1 });
   const invalidate = useThree((state) => state.invalidate);
   const fov = useThree((state) => (state.camera as PerspectiveCamera).fov);
   const aspect = useThree(({ size }) => size.width / size.height);
+  const element = useThree(({ events, gl }) => (events.connected as HTMLElement | undefined) ?? gl.domElement);
   // Relative to the vehicle, so a bike and a car both stop at the same size in the picture.
   const maxDistance = useMemo(() => {
     const { position, target } = fitCamera(points, WHOLE, fov, aspect);
     return position.distanceTo(target) * MAX_ZOOM_OUT;
   }, [points, fov, aspect]);
 
+  /** Where to stand to look from `direction`: at the whole vehicle, or close to the chosen part. */
+  const frame = useCallback(
+    (direction: Vector3) => {
+      const part = close ? outlineOf(bike, highlight[0], kind, direction) : [];
+      const near = part.length > 0;
+      const { position, target } = fitCamera(near ? part : points, direction, fov, aspect);
+      let distance = position.distanceTo(target);
+      if (near) {
+        const nearest = (maxDistance / MAX_ZOOM_OUT) * NEAREST;
+        // Seen from the far side, the vehicle is in between: stay outside it.
+        const outside = distanceOut(new Box3().setFromPoints(points), target, direction) + CLEARANCE;
+        distance = Math.min(Math.max(distance * CLOSE_UP, nearest, outside), maxDistance);
+      }
+      return { target, distance };
+    },
+    [bike, points, kind, highlight, close, fov, aspect, maxDistance],
+  );
+
+  // While the rider turns it, move the camera so that the vehicle, or the chosen part, stays in the
+  // picture. Their own zoom and shift are kept.
+  const reframe = useCallback(
+    (smooth: boolean) => {
+      const camera = controls.current;
+      if (!camera) return;
+      const now = camera.getSpherical(new Spherical(), true);
+      const { target, distance } = frame(new Vector3().setFromSpherical(now));
+      const shifted = camera.getTarget(new Vector3(), true).sub(framed.current.target).add(target);
+      void camera.moveTo(...shifted.toArray(), smooth);
+      void camera.dollyTo((now.radius / framed.current.distance) * distance, smooth);
+      framed.current = { target, distance };
+    },
+    [frame],
+  );
+
   useEffect(() => {
-    const view = viewFrom(highlight, kind);
-    const part = close ? outlineOf(bike, highlight[0], kind, view) : [];
-    const near = part.length > 0;
-    const { position, target } = fitCamera(near ? part : points, view, fov, aspect);
-    if (near) {
-      const back = position.distanceTo(target) * CLOSE_UP;
-      const nearest = (maxDistance / MAX_ZOOM_OUT) * NEAREST;
-      position.sub(target).setLength(Math.min(Math.max(back, nearest), maxDistance)).add(target);
-    }
+    const { target, distance } = frame(viewFrom(highlight, kind));
+    const position = viewFrom(highlight, kind).clone().setLength(distance).add(target);
     // Turn smoothly to a new part, but don't drift on load or when the window changes size.
     const isNew = shown.current !== highlight;
     const turn = isNew && shown.current !== null && !prefersReducedMotion();
@@ -315,29 +384,79 @@ function Camera({
     let current = true;
     // The line draws once the camera has arrived, so it doesn't sweep across the page.
     const move = () => {
-      void controls.current
+      const camera = controls.current;
+      if (camera) {
+        // The rider may have turned it several times round: take the short way back.
+        const goal = Math.atan2(position.x - target.x, position.z - target.z);
+        void camera.rotateTo(nearestTurn(camera.azimuthAngle, goal), camera.polarAngle);
+      }
+      framed.current = { target, distance };
+      void camera
         ?.setLookAt(...position.toArray(), ...target.toArray(), turn)
         .then(() => {
           if (current) svg?.setAttribute("data-drawn", "");
         });
       invalidate();
     };
-    // The first frame after a pause counts the whole pause as elapsed time, which would finish
-    // the turn at once. So draw one frame first, then start turning.
-    let wait = 0;
-    if (turn) {
-      invalidate();
-      wait = requestAnimationFrame(() => {
-        wait = requestAnimationFrame(move);
-      });
-    } else {
-      move();
-    }
+    const cancel = turn ? afterOneFrame(invalidate, move) : move();
     return () => {
       current = false;
-      cancelAnimationFrame(wait);
+      cancel?.();
     };
-  }, [bike, points, kind, highlight, close, fov, aspect, maxDistance, lines, invalidate]);
+  }, [frame, kind, highlight, lines, invalidate]);
+
+  useImperativeHandle(
+    turnRef,
+    () => (angle) => {
+      const turnIt = (smooth: boolean) => {
+        void controls.current?.rotate(angle, 0, smooth);
+        reframe(smooth);
+        invalidate();
+      };
+      if (prefersReducedMotion()) turnIt(false);
+      else afterOneFrame(invalidate, () => turnIt(true));
+    },
+    [reframe, invalidate],
+  );
+
+  // Trackpads as in Blender: two fingers turn, a pinch zooms. The library would zoom for both, and
+  // its pinch ignores maxDistance. "capture": before the library sees the event.
+  useEffect(() => {
+    const onWheel = (event: WheelEvent) => {
+      const camera = controls.current;
+      const meaning = wheelMeans(event);
+      if (!camera || meaning === "wheel") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (meaning === "pinch") {
+        void camera.dollyTo(camera.distance * Math.exp(event.deltaY / 100));
+      } else {
+        const perPixel = (2 * Math.PI) / element.clientHeight; // as fast as dragging
+        void camera.rotate(event.deltaX * perPixel, event.deltaY * perPixel);
+        reframe(false);
+      }
+      invalidate();
+    };
+    // Safari on a Mac sends its own events for a pinch, with the scale since it began.
+    let from = 0;
+    const onPinch = (event: Event) => {
+      const camera = controls.current;
+      if (!camera || navigator.maxTouchPoints > 0) return; // touch screens: the library does it
+      event.preventDefault();
+      if (event.type === "gesturestart") from = camera.distance;
+      else void camera.dollyTo(from / (event as Event & { scale: number }).scale);
+      invalidate();
+    };
+    const options = { capture: true, passive: false };
+    element.addEventListener("wheel", onWheel, options);
+    element.addEventListener("gesturestart", onPinch, options);
+    element.addEventListener("gesturechange", onPinch, options);
+    return () => {
+      element.removeEventListener("wheel", onWheel, options);
+      element.removeEventListener("gesturestart", onPinch, options);
+      element.removeEventListener("gesturechange", onPinch, options);
+    };
+  }, [element, reframe, invalidate]);
 
   return (
     <CameraControls
@@ -345,7 +464,10 @@ function Camera({
       smoothTime={0.18}
       minDistance={0.4}
       maxDistance={maxDistance}
+      // From above down to the ground. Exactly above, "up" has no direction.
+      minPolarAngle={0.01}
       maxPolarAngle={Math.PI / 2}
+      onControl={() => reframe(true)}
     />
   );
 }
@@ -410,7 +532,9 @@ function Lines({
       label.height,
     );
     anchors.forEach((anchor, index) => {
-      const { x, y } = anchor.clone().project(camera);
+      const point = anchor.clone();
+      if (isPair(highlight[index], kind)) point.z = Math.abs(point.z) * (camera.position.z < 0 ? -1 : 1);
+      const { x, y } = point.project(camera);
       const path = pathTo(
         box,
         picture.x - origin.x + ((x + 1) / 2) * picture.width,
@@ -438,6 +562,22 @@ class PictureBoundary extends Component<
     }
     return this.props.children;
   }
+}
+
+function TurnButton({ label, arrow, onClick }: { label: string; arrow: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="grid size-11 place-items-center hover:text-foreground"
+    >
+      <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2">
+        <path d={arrow} />
+      </svg>
+    </button>
+  );
 }
 
 /**
@@ -468,54 +608,60 @@ export function BikeViewer({
   const t = messagesFor(lang, vehicle.kind);
   const lines = useRef<SVGSVGElement>(null);
   const caption = useRef<HTMLSpanElement>(null);
+  const turn = useRef<Turn>(null);
   const beside = chosen ? undefined : sideLabel;
   const labels = useMemo(() => (beside ? [beside, caption] : [caption]), [beside]);
   const marked = useMemo<readonly Mark[]>(() => (chosen ? [chosen] : highlight), [chosen, highlight]);
   return (
     <figure className="relative flex w-full flex-col gap-2 lg:h-full">
-      <div
-        role="img"
-        aria-label={t.picture}
-        className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-120 lg:flex-1"
-      >
-        <PictureBoundary message={t.noPicture} model={vehicle.model}>
-          {/* "demand": draw only when something changes, not 60 times a second. */}
-          <Canvas
-            frameloop="demand"
-            className="!absolute inset-0"
-            camera={{ position: WHOLE.toArray(), fov: 32 }}
-            dpr={[1, 2]}
-          >
-            {/* The key starts each vehicle with its own camera and shadow. */}
-            <Suspense key={vehicle.id} fallback={null}>
-              <Scene
-                vehicle={vehicle}
-                highlight={marked}
-                glow={chosen ? CHOSEN : ALERT}
-                close={chosen !== null}
-                onSpot={onSpot}
-                lines={lines}
-                labels={labels}
-              />
-              <ContactShadows
-                frames={1}
-                position={[0, 0, 0]}
-                scale={vehicle.kind === "car" ? 8 : 4}
-                far={1}
-                blur={2.2}
-                opacity={0.45}
-                color="#16211f"
-              />
-              {/* Built from shapes, so nothing is downloaded from another server. */}
-              <Environment resolution={128}>
-                <color attach="background" args={["#8b9698"]} />
-                <Lightformer intensity={3} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
-                <Lightformer intensity={2} position={[4, 2, 4]} target={[0, 0, 0]} scale={[4, 3, 1]} />
-                <Lightformer intensity={2} position={[-4, 2, -4]} target={[0, 0, 0]} scale={[4, 3, 1]} />
-              </Environment>
-            </Suspense>
-          </Canvas>
-        </PictureBoundary>
+      <div className="relative h-[40svh] min-h-60 w-full lg:h-auto lg:min-h-120 lg:flex-1">
+        <div role="img" aria-label={t.picture} className="absolute inset-0">
+          <PictureBoundary message={t.noPicture} model={vehicle.model}>
+            {/* "demand": draw only when something changes, not 60 times a second. */}
+            <Canvas
+              frameloop="demand"
+              className="!absolute inset-0"
+              camera={{ position: WHOLE.toArray(), fov: 32 }}
+              dpr={[1, 2]}
+            >
+              {/* The key starts each vehicle with its own camera and shadow. */}
+              <Suspense key={vehicle.id} fallback={null}>
+                <Scene
+                  vehicle={vehicle}
+                  highlight={marked}
+                  glow={chosen ? CHOSEN : ALERT}
+                  close={chosen !== null}
+                  onSpot={onSpot}
+                  turn={turn}
+                  lines={lines}
+                  labels={labels}
+                />
+                <ContactShadows
+                  frames={1}
+                  position={[0, 0, 0]}
+                  scale={vehicle.kind === "car" ? 8 : 4}
+                  far={1}
+                  blur={2.2}
+                  opacity={0.45}
+                  color="#16211f"
+                />
+                {/* Built from shapes, so nothing is downloaded from another server. */}
+                <Environment resolution={128}>
+                  <color attach="background" args={["#8b9698"]} />
+                  <Lightformer intensity={3} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
+                  <Lightformer intensity={2} position={[4, 2, 4]} target={[0, 0, 0]} scale={[4, 3, 1]} />
+                  <Lightformer intensity={2} position={[-4, 2, -4]} target={[0, 0, 0]} scale={[4, 3, 1]} />
+                </Environment>
+              </Suspense>
+            </Canvas>
+          </PictureBoundary>
+        </div>
+        {/* Without dragging too: for keyboards, and for hands that can't drag. */}
+        <div className="absolute right-0 bottom-0 z-20 flex items-center bg-background text-note text-quiet">
+          <TurnButton label={t.turnLeft} arrow="M20 12H4m6-6-6 6 6 6" onClick={() => turn.current?.(TURN_STEP)} />
+          {marked.length === 0 && <span className="px-2">{t.dragToTurn}</span>}
+          <TurnButton label={t.turnRight} arrow="M4 12h16m-6-6 6 6-6 6" onClick={() => turn.current?.(-TURN_STEP)} />
+        </div>
       </div>
       <figcaption
         aria-live="polite"
