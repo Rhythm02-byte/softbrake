@@ -18,12 +18,12 @@ A rider at the roadside wears gloves and a helmet, and often can't name the faul
 
 ## Results
 
-30 labelled, invented motorcycle tickets went through the running app (`npm run eval`, 25 December 2026, Llama 3.1 8B):
+30 labelled, invented motorcycle tickets went through the running app (`npm run eval`, 26 December 2026, Llama 3.1 8B):
 
 | Measure | Target | Result |
 |---|---|---|
 | Urgent tickets sent to a person | 10 of 10 | **10 of 10** |
-| Slowest urgent ticket | under 10 s | **5.2 s** |
+| Slowest urgent ticket | under 10 s | **2.7 s** |
 | Right parts highlighted, urgent tickets | at least 9 of 10 | **10 of 10** (for 3, the right answer is no part) |
 | Correct route, all tickets | none set | 27 of 30 |
 | Sorting service switched off | all go to a person | **30 of 30**, all saved |
