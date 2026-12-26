@@ -50,7 +50,7 @@ Status, Headline, Part label and Action use Barlow Condensed. Body and Note use 
 | Background | `#F3F5F2` | The page, and the area behind the bike |
 | Text | `#16211F` | Text and part drawing lines |
 | Quiet text | `#4A5753` | Notes |
-| Accent | `#0E625A` | The talk button, focus ring, normal "with support" status. Matches the bike's teal. Also the part a rider looks up, with its line and name; red stays for the part a report is about |
+| Accent | `#0E625A` | The talk button, focus ring, normal "with support" status. Also the part a rider looks up, with its line and name; red stays for the part a report is about |
 | Alert | `#C4281B` | Only the affected part, its line and label, escalation, and a failed send |
 | Border | `#C9D0CC` | Decorative dividing lines |
 | Control border | `#6F7C78` | Text field outline |
@@ -94,7 +94,7 @@ With `prefers-reduced-motion`: the camera jumps, the line appears at once, and t
 
 ## Images and 3D
 
-Style: our own Blender models (`public/models/`). No stock photos. All wear the same teal, so they read as one brand.
+Style: our own Blender models (`public/models/`). No stock photos. Each vehicle has its own calm paint colour with a light varnish (`paint` in `src/lib/vehicles.ts`), so they are easy to tell apart. Never red, which marks the affected part, and never a maker's signature colour, such as a bright green Kawasaki.
 
 Clicking a part looks it up: the picture moves up to it, with its name and main spec below and the part numbers under the picture. The parts list on the right does the same as a click. On desktop it sits above the question, "What's wrong with your bike?"; on phones it follows the conversation, so that the talk button stays in reach. What hides a part (fairing, exhaust pipes) comes off while it is looked up.
 

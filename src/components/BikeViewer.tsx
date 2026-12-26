@@ -20,9 +20,11 @@ import {
   Color,
   Mesh,
   MathUtils,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
   Spherical,
   Vector3,
+  type Material,
   type Object3D,
   type PerspectiveCamera,
 } from "three";
@@ -124,11 +126,26 @@ function afterOneFrame(invalidate: () => void, start: () => void) {
   return () => cancelAnimationFrame(wait);
 }
 
+/** Bodywork: the vehicle's own colour under a layer of clear varnish. */
+function paintOf(material: Material, paint: string) {
+  return new MeshPhysicalMaterial({
+    name: material.name,
+    side: material.side,
+    color: paint,
+    metalness: 0.2,
+    roughness: 0.42,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.12,
+  });
+}
+
 /** Gives every mesh its own materials, so lighting up one part leaves the others alone. */
-function copyWithOwnMaterials(scene: Object3D) {
+function copyWithOwnMaterials(scene: Object3D, paint: string) {
   const copy = scene.clone(true);
   copy.traverse((object) => {
-    if (object instanceof Mesh) object.material = object.material.clone();
+    if (!(object instanceof Mesh)) return;
+    object.material =
+      object.material.name === "paint" ? paintOf(object.material, paint) : object.material.clone();
   });
   return copy;
 }
@@ -201,8 +218,8 @@ function Scene({
   turn: Ref<Turn>;
 } & Overlay) {
   const { scene } = useGLTF(vehicle.model, false, false);
-  const { kind } = vehicle;
-  const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
+  const { kind, paint } = vehicle;
+  const bike = useMemo(() => copyWithOwnMaterials(scene, paint), [scene, paint]);
   return (
     <>
       <Bike bike={bike} kind={kind} highlight={highlight} glow={glow} onSpot={onSpot} />
