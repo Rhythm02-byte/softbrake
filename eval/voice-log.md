@@ -1,6 +1,6 @@
 # Voice log
 
-Ten real calls with the scenarios from `voice_scenarios.json`. **None of these ten has been called yet.** One trial call was made on 2026-12-25 (see Phase 4 in `plan.md`). Use invented problems only.
+Ten real calls with the scenarios from `voice_scenarios.json`. **None of these ten has been called yet.** Three trial calls were made on 2026-12-25 (see Phase 4 in `plan.md`). Use invented problems only.
 
 ## Before you start
 
