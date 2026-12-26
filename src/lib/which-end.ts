@@ -22,7 +22,7 @@ const WORDS: Record<End, { before: string; joined: string; after: string; any: R
   front: {
     before: "(?:front|vordere[nrsm]?)",
     joined: "(?:vorderrad|vorder|front)",
-    after: "(?:at the front|on the front|in front|vorne?)",
+    after: "(?:at the front|on the front|in front(?! of)|vorne?)",
     any: /(?<!\p{L})(?:front|vorn|vorder)/u,
   },
   rear: {
@@ -30,13 +30,13 @@ const WORDS: Record<End, { before: string; joined: string; after: string; any: R
     joined: "(?:hinterrad|hinter|heck)",
     after: "(?:at the (?:rear|back)|on the (?:rear|back)|hinten)",
     // Not every "back" or "hinter" is an end of the vehicle: "back home", "hinter mir".
-    any: /(?<!\p{L})(?:rear|back (?:one|wheel|brake|tyre|tire)|(?:at|on|in) the back|hinten|hintere|hinterrad|hinterreifen|hinterbrems)/u,
+    any: /(?<!\p{L})(?:rear|back (?:one|wheel|brake|tyre|tire|and front)|the back|hinten|hintere|hinterrad|hinterreifen|hinterbrems|hinter und vorder|heckbrems|heckreifen)/u,
   },
 };
 
-/** Words that make it unclear which end is meant: both of them, or one that is fine. */
+/** Words that make it unclear which end is meant: both of them, another one, or one that is fine. */
 const UNCLEAR =
-  /(?<!\p{L})(?:both|all|either|beide[nrs]?|alle[nr]?|fine|ok|okay|good|works|normal|in ordnung|gut|funktioniert(?! nicht)|geht noch|not (?:the|my)|nicht (?:die|der|das|den|meine?))(?!\p{L})/u;
+  /(?<!\p{L})(?:both|all|either|others?|beide[nrs]?|alle[nr]?|andere[nrsm]?|fine|ok|okay|good|works|(?:is|are|still) working|normal|in ordnung|gut|funktioniert(?! nicht)|geht(?! (?:nicht|um))|not (?:the|my)|nicht (?:die|der|das|den|meine?))(?!\p{L})/u;
 
 function endOf(text: string, noun: string, many: RegExp): End | null {
   if (UNCLEAR.test(text)) return null;
@@ -54,7 +54,11 @@ function endOf(text: string, noun: string, many: RegExp): End | null {
 
 /** Keeps only the front or the rear one of a pair if the rider's words clearly say which. */
 export function narrowToEnd(parts: readonly Part[], words: string): Part[] {
-  const text = words.toLowerCase().replace(/[^\p{L}]+/gu, " ");
+  // The end of a sentence stays a comma, so that "On my way back, brakes failed" has no "back brakes".
+  const text = words
+    .toLowerCase()
+    .replace(/[.,;:!?()\n–—]+/g, " , ")
+    .replace(/[^\p{L},]+/gu, " ");
   const dropped = PAIRS.flatMap(({ parts: pair, noun, many }) => {
     if (!parts.includes(pair.front) || !parts.includes(pair.rear)) return [];
     const end = endOf(text, noun, many);

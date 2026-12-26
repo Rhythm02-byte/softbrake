@@ -119,6 +119,14 @@ describe("POST /api/triage", () => {
       expect((await send("Other words", other)).status).toBe(409);
     });
 
+    it("is accepted, and found again, if it contains half an emoji", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+      const other = id.replace("3f", "7f");
+      const replies = [await send("Soft brake \ud83d", other), await send("Soft brake \ud83d", other)];
+      expect(replies.map(({ status }) => status)).toEqual([201, 201]);
+      expect((await replies[1].json()).ticket_id).toBe(other);
+    });
+
     it("is saved under a new id if its own is broken", async () => {
       vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
       const reply = await (await send("Broken id", "1 OR 1")).json();

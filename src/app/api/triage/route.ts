@@ -29,7 +29,8 @@ function saved(ticket: Ticket, text: string) {
 /** Files a report: { text, id? }. Sent twice with the same id, it is saved once. */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { text?: unknown; id?: unknown } | null;
-  const text = typeof body?.text === "string" ? body.text.trim() : "";
+  // Half an emoji can't be stored as it is. Replaced here, the saved words stay equal to the sent ones.
+  const text = typeof body?.text === "string" ? body.text.trim().toWellFormed() : "";
   if (!text || text.length > MAX_LENGTH) {
     return Response.json(
       { error: `text must be between 1 and ${MAX_LENGTH} characters` },

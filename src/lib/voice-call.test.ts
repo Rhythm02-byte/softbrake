@@ -205,6 +205,25 @@ describe("show_part", () => {
     expect(app.onHighlight).toHaveBeenLastCalledWith(["brake_front"]);
   });
 
+  it("keeps the rider's correction from front to rear when a person takes over", async () => {
+    const { app, call } = setup({
+      send: vi.fn(async () => reply({ route: "support_queue", parts: ["brake_front"] })),
+    });
+    await call.tools.triage_issue({ description: "My front brake is soft" });
+    call.tools.show_part({ part: "brake_rear" });
+    await call.tools.escalate_to_human({ reason: "asked" });
+    expect(app.onReply).toHaveBeenCalledTimes(2);
+    expect(app.onHighlight.mock.invocationCallOrder.at(-1)).toBeGreaterThan(app.onReply.mock.invocationCallOrder.at(-1)!);
+    expect(app.onHighlight).toHaveBeenLastCalledWith(["brake_rear"]);
+  });
+
+  it("does not carry a named end over to the next report", async () => {
+    const { app, call } = setup({ send: vi.fn(async () => reply({ parts: ["tyre_front"] })) });
+    call.tools.show_part({ part: "tyre_rear" });
+    await call.tools.triage_issue({ description: "The front tyre is flat too" });
+    expect(app.onHighlight).toHaveBeenCalledTimes(1);
+  });
+
   it("does not let a named part hide what triage found", async () => {
     const { app, call } = setup({ send: vi.fn(async () => reply({ parts: ["tyre_front", "tyre_rear"] })) });
     call.tools.show_part({ part: "phone_mount" });

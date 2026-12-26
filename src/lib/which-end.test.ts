@@ -20,6 +20,10 @@ describe("the end the rider names", () => {
     ["Die Hinterradbremse schleift", "brake_rear"],
     ["Die hinteren Bremsen schleifen", "brake_rear"],
     ["Bremse hinten ohne Wirkung", "brake_rear"],
+    ["Meine Heckbremse schleift", "brake_rear"],
+    ["My front brake isn't working", "brake_front"],
+    ["My front brake stopped working", "brake_front"],
+    ["Die Vorderbremse geht nicht mehr", "brake_front"],
   ])("%s", (words, part) => expect(narrowToEnd(BRAKES, words)).toEqual([part]));
 
   it.each([
@@ -50,6 +54,17 @@ describe("both stay marked if it is unclear", () => {
     "Nicht die Vorderbremse, die andere",
     "Das Auto hinter mir hat meine Bremse beschädigt",
     "nothing happens when I pull the front lever",
+    "The front brake is soft and so is the other one",
+    "My front brake squeals and the back too",
+    "Back and front brakes are soft",
+    "The front brake is working, but the bike won't stop",
+    "I had to brake in front of a traffic light and nothing happened",
+    "A car stopped in front. Brakes did not respond",
+    "On my way back, brakes failed",
+    "Vorderbremse und Heckbremse sind weich",
+    "Hinter- und Vorderbremse sind weich",
+    "Die Vorderbremse ist weich und die andere auch",
+    "Die Vorderbremse geht, aber das Motorrad hält nicht",
     "",
   ])("%s", (words) => expect(narrowToEnd(BRAKES, words)).toEqual(BRAKES));
 });

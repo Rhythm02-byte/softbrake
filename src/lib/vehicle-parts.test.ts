@@ -157,6 +157,10 @@ describe("the vehicle on a report", () => {
     expect(vehicleText("BMW X1", "2022", partsVersions("BMW X1")[0])).toBe("BMW X1, 2022, New X1 (U11), from autumn 2022");
   });
 
+  it("names both if the rider picked a version from other years than the one they said", () => {
+    expect(vehicleText("Kawasaki Z 900", "2022", newest)).toBe(`Kawasaki Z 900, 2022, ${yearsOf(newest)}`);
+  });
+
   it("adds nothing if neither is known", () => {
     expect(vehicleText("BMW R 1300 GS")).toBe("BMW R 1300 GS");
     expect(vehicleText("BMW R 1300 GS", "", null)).toBe("BMW R 1300 GS");

@@ -93,8 +93,9 @@ export const versionName = (list: PartsVehicle, lang: Lang) => list.version?.[la
 
 /** The vehicle as support reads it on a report: name, the year the rider said, the version they picked. */
 export function vehicleText(name: string, year = "", version?: PartsVehicle | null): string {
-  // A said year is more exact than the years of a version. A version's own name adds to it.
-  const picked = version && (version.version || !year) ? versionName(version, "en") : "";
+  // A said year is more exact than the years of its version. A version's own name adds to it, and so
+  // do the years of a version the rider picked although they said another year.
+  const picked = version && (version.version || otherYear(version, year)) ? versionName(version, "en") : "";
   return [name, year, picked].filter(Boolean).join(", ");
 }
 

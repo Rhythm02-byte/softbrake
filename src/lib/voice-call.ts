@@ -3,7 +3,7 @@
 // Safety does not depend on the voice agent: tickets, highlights and escalation come from
 // /api/triage, and if a call ends before the agent filed a report, the app files it.
 import { fittingVersions, otherYear, partsAt, PARTS_LISTS, partsVersions, SPOTS, versionName, type Spot } from "./vehicle-parts";
-import { PARTS, type Part } from "./parts";
+import { isOtherEnd, PARTS, type Part } from "./parts";
 import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
 
@@ -61,6 +61,7 @@ export function createCall({
   let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
   let named: Part | null = null;
+  let namedSinceReport = false;
   let vehicle: SpokenVehicle | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
@@ -72,9 +73,12 @@ export function createCall({
     if (shown?.route === "escalate" && reply.route !== "escalate") return;
     shown = reply;
     onReply(reply);
-    // The report's words may leave both brakes marked although the rider named one. The ticket
-    // keeps both.
-    if (named && reply.parts.includes(named)) onHighlight([named]);
+    // The report's words may leave both brakes marked although the rider named one, or name the front
+    // one before the rider corrects it to the rear. The ticket keeps the parts from its words.
+    const part = named;
+    if (!part) return;
+    const corrected = namedSinceReport && reply.parts.some((other) => isOtherEnd(part, other));
+    if (corrected || reply.parts.includes(part)) onHighlight([part]);
   }
 
   /** Support reads along during the call, so this runs after every sentence, one at a time. */
@@ -97,6 +101,7 @@ export function createCall({
 
   function file(text: string): Promise<TriageReply> {
     onItsWay = text;
+    namedSinceReport = false;
     const report = send(text).then((reply) => {
       latestTicket = reply.ticket_id;
       tickets.push(reply.ticket_id);
@@ -142,6 +147,7 @@ export function createCall({
         return answer({ error: `Unknown part. Use one of: ${PARTS.join(", ")}` });
       }
       named = part as Part;
+      namedSinceReport = true;
       onHighlight([named]);
       return answer({ ok: true });
     },
