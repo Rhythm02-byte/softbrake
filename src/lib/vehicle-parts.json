@@ -3,9 +3,7 @@
   "vehicles": [
     {
       "name": "BMW R 1300 GS",
-      "years": [
-        2023
-      ],
+      "years": [],
       "market": "US",
       "parts": [
         {
@@ -15,7 +13,7 @@
             "de": "Bremsbeläge vorn"
           },
           "number": "34117108409",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--front-wheel-brake"
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/34/34_3419/"
         },
         {
           "spot": "brake_front",
@@ -24,10 +22,10 @@
             "de": "Bremsscheibe vorn"
           },
           "number": "34118881343",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--front-wheel-brake",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/34/34_3419/",
           "note": {
-            "en": "Two versions exist, depending on the wheels. Ask a dealer to check your VIN.",
-            "de": "Es gibt zwei Ausführungen, je nach Felgen. Lass die Fahrgestellnummer beim Händler prüfen."
+            "en": "Not for the forged enduro wheels. Ask a dealer to check your VIN.",
+            "de": "Nicht für die geschmiedeten Enduro-Felgen. Lass die Fahrgestellnummer beim Händler prüfen."
           }
         },
         {
@@ -37,10 +35,10 @@
             "de": "Bremsscheibe vorn"
           },
           "number": "34117105037",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--front-wheel-brake?assembly=2",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/34/34_3433/",
           "note": {
-            "en": "Two versions exist, depending on the wheels. Ask a dealer to check your VIN.",
-            "de": "Es gibt zwei Ausführungen, je nach Felgen. Lass die Fahrgestellnummer beim Händler prüfen."
+            "en": "Only for the forged enduro wheels. Ask a dealer to check your VIN.",
+            "de": "Nur für die geschmiedeten Enduro-Felgen. Lass die Fahrgestellnummer beim Händler prüfen."
           }
         },
         {
@@ -50,7 +48,7 @@
             "de": "Bremsbeläge hinten"
           },
           "number": "34217108470",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--rear-wheel-brake"
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/34/34_3420/"
         },
         {
           "spot": "brake_rear",
@@ -59,7 +57,7 @@
             "de": "Bremsscheibe hinten"
           },
           "number": "34211627694",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/brakes--rear-wheel-brake"
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/34/34_3420/"
         },
         {
           "spot": "axle_front",
@@ -68,10 +66,10 @@
             "de": "Vorderachse"
           },
           "number": "36317107642",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/wheels-and-tires--wheels-with-bearings",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/36/36_3016/",
           "note": {
-            "en": "Quick-release axle. Not for the Option 719 wheels.",
-            "de": "Steckachse. Nicht für die Felgen Option 719."
+            "en": "Quick-release axle. Listed for the cast, spoked and forged enduro wheels.",
+            "de": "Steckachse. Im Katalog für die Guss-, Speichen- und geschmiedeten Enduro-Felgen."
           }
         },
         {
@@ -81,10 +79,10 @@
             "de": "Schraube der Vorderachse"
           },
           "number": "36318561528",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/wheels-and-tires--wheels-with-bearings",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/36/36_3016/",
           "note": {
-            "en": "M20 x 1.5. Not for the Option 719 wheels.",
-            "de": "M20 x 1,5. Nicht für die Felgen Option 719."
+            "en": "M20 x 1.5. Listed for the cast, spoked and forged enduro wheels.",
+            "de": "M20 x 1,5. Im Katalog für die Guss-, Speichen- und geschmiedeten Enduro-Felgen."
           }
         },
         {
@@ -93,11 +91,11 @@
             "en": "Headlight",
             "de": "Scheinwerfer"
           },
-          "number": "63128557253",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/lights--headlight",
+          "number": "63128557280",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/63/63_2584/",
           "note": {
-            "en": "Without the deluxe headlight.",
-            "de": "Ohne Komfortscheinwerfer."
+            "en": "Two versions exist and the catalogue does not say how they differ. Ask a dealer to check your VIN.",
+            "de": "Es gibt zwei Ausführungen, und der Katalog nennt den Unterschied nicht. Lass die Fahrgestellnummer beim Händler prüfen."
           }
         },
         {
@@ -106,11 +104,11 @@
             "en": "Headlight",
             "de": "Scheinwerfer"
           },
-          "number": "63128557254",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/lights--headlight",
+          "number": "63128557281",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/63/63_2584/",
           "note": {
-            "en": "With the deluxe headlight.",
-            "de": "Mit Komfortscheinwerfer."
+            "en": "Two versions exist and the catalogue does not say how they differ. Ask a dealer to check your VIN.",
+            "de": "Es gibt zwei Ausführungen, und der Katalog nennt den Unterschied nicht. Lass die Fahrgestellnummer beim Händler prüfen."
           }
         },
         {
@@ -120,7 +118,20 @@
             "de": "Ölfilter"
           },
           "number": "11427105320",
-          "source": "https://parts.kissellmotorsports.com/v/2023/bmw-motorrad/r-1300-gs/engine--oil-filter-and-lines"
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/11/11_9826/"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear wheel bolt",
+            "de": "Radschraube hinten"
+          },
+          "number": "36317673903",
+          "source": "https://www.bobsmotorcycles.com/microfiche/parts/r-1300-gs-0m210m23-usa/36/36_3017/",
+          "note": {
+            "en": "M10 x 1.25 x 40, five per wheel. The wheel is held by bolts.",
+            "de": "M10 x 1,25 x 40, fünf Stück pro Rad. Das Rad ist angeschraubt."
+          }
         }
       ],
       "without": [
@@ -339,6 +350,7 @@
     {
       "name": "Honda CBR 650 R",
       "years": [
+        2024,
         2025
       ],
       "market": "EU",
@@ -350,33 +362,25 @@
             "de": "Bremsbeläge vorn"
           },
           "number": "06455-MKN-D51",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-12-front-brake-caliper-4032233"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-BRAKE-CALIPER/109462/F12/2/46234"
         },
         {
           "spot": "brake_front",
           "name": {
-            "en": "Brake disc, front",
-            "de": "Bremsscheibe vorn"
+            "en": "Brake disc, front right",
+            "de": "Bremsscheibe vorn rechts"
           },
           "number": "45120-MKN-D51",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253",
-          "note": {
-            "en": "The two sides have different numbers. The catalogue does not say which is left.",
-            "de": "Die beiden Seiten haben verschiedene Nummern. Der Katalog sagt nicht, welche links ist."
-          }
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-WHEEL/109462/F1440/2/46234"
         },
         {
           "spot": "brake_front",
           "name": {
-            "en": "Brake disc, front",
-            "de": "Bremsscheibe vorn"
+            "en": "Brake disc, front left",
+            "de": "Bremsscheibe vorn links"
           },
           "number": "45220-MKN-D51",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253",
-          "note": {
-            "en": "The two sides have different numbers. The catalogue does not say which is left.",
-            "de": "Die beiden Seiten haben verschiedene Nummern. Der Katalog sagt nicht, welche links ist."
-          }
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-WHEEL/109462/F1440/2/46234"
         },
         {
           "spot": "brake_rear",
@@ -385,7 +389,7 @@
             "de": "Bremsbeläge hinten"
           },
           "number": "06435-MGZ-J02",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-17-rear-brake-caliper-4032270"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/REAR-BRAKE-CALIPER/109462/F17/2/46234"
         },
         {
           "spot": "brake_rear",
@@ -394,7 +398,7 @@
             "de": "Bremsscheibe hinten"
           },
           "number": "43251-MKY-D51",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-19-40-rear-wheel-4032275"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/REAR-WHEEL/109462/F1940/2/46234"
         },
         {
           "spot": "axle_front",
@@ -403,7 +407,7 @@
             "de": "Vorderachse"
           },
           "number": "44301-MKY-E00",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-WHEEL/109462/F1440/2/46234"
         },
         {
           "spot": "axle_front",
@@ -412,7 +416,7 @@
             "de": "Schraube der Vorderachse"
           },
           "number": "90112-MKN-D50",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-14-40-front-wheel-4032253"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-WHEEL/109462/F1440/2/46234"
         },
         {
           "spot": "axle_rear",
@@ -421,7 +425,7 @@
             "de": "Hinterachse"
           },
           "number": "42301-MKY-D50",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-19-40-rear-wheel-4032275"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/REAR-WHEEL/109462/F1940/2/46234"
         },
         {
           "spot": "headlight",
@@ -430,7 +434,11 @@
             "de": "Scheinwerfer"
           },
           "number": "33100-MKY-E03",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/f-1-1-headlight-4032256"
+          "source": "https://www.kawasakionlineparts.com.au/partFinder/fiche/honda/2025/cbr650ra-cbr650r/headlight",
+          "note": {
+            "en": "From the Australian catalogue for 2025.",
+            "de": "Aus dem australischen Katalog für 2025."
+          }
         },
         {
           "spot": "oil_filter",
@@ -439,7 +447,59 @@
             "de": "Ölfilter"
           },
           "number": "15410-MFJ-D02",
-          "source": "https://oem-bike-parts.hr/en/parts/honda/350cc-699cc/cbr-650-r/cbr650r-cbr650rar-2025/e-14-oil-pan-oil-pump-4032228"
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Engine/OIL-FILTER--OIL-PAN--OIL-PUMP/109462/E14/1/46234"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "44711-MKY-E01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/FRONT-WHEEL/109462/F1440/2/46234",
+          "note": {
+            "en": "Dunlop, 120/70 ZR17",
+            "de": "Dunlop, 120/70 ZR17"
+          }
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "42711-MKY-E01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/REAR-WHEEL/109462/F1940/2/46234",
+          "note": {
+            "en": "Dunlop, 180/55 ZR17",
+            "de": "Dunlop, 180/55 ZR17"
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MJE-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/SWING-ARM/109462/F32/2/46234",
+          "note": {
+            "en": "525 chain, 118 links. Two makes fit: this one is from DID.",
+            "de": "525er-Kette, 118 Glieder. Zwei Hersteller passen: Diese ist von DID."
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MJE-D02",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/SWING-ARM/109462/F32/2/46234",
+          "note": {
+            "en": "525 chain, 118 links. Two makes fit: this one is from RK.",
+            "de": "525er-Kette, 118 Glieder. Zwei Hersteller passen: Diese ist von RK."
+          }
         }
       ],
       "specs": [
