@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "test:browsers": "playwright test",
     "eval": "next build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate.mjs",
     "demo": "next build && node scripts/record_demo.mjs",
     "demo:video": "next build && node scripts/record_video.mjs",
@@ -26,6 +27,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19",

@@ -6,6 +6,7 @@
 # Node / Next.js
 node_modules/
 .next/
+.next-browser-tests/
 out/
 build/
 coverage/
@@ -16,6 +17,7 @@ npm-debug.log*
 # Tests
 playwright-report/
 test-results/
+/screenshots/
 
 # Local data (ticket database)
 data/*.db

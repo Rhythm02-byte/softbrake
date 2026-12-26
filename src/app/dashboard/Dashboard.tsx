@@ -58,7 +58,7 @@ export function Dashboard() {
   }, [needPerson]);
 
   return (
-    <div className="flex-1 bg-[#f3f5f2] text-[#16211f]">
+    <div className="flex-1 bg-[#f3f5f2] wrap-anywhere text-[#16211f]">
       <main className="mx-auto max-w-[1360px] px-5 py-8 lg:px-12">
         <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-[#c9d0cc] pb-5">
           <h1 className="text-3xl font-semibold">Support dashboard</h1>
