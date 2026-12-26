@@ -1,6 +1,6 @@
 # Vehicle models
 
-Fifteen vehicles, all our own designs. They follow the type and layout of the real vehicle but are simplified drawings without logos or signature looks, not replicas.
+Twenty vehicles, all our own designs. They follow the type and layout of the real vehicle but are simplified drawings without logos or signature looks, not replicas.
 
 | App id | Vehicle | Rank in Germany, 2026 | Script |
 |---|---|---|---|
@@ -19,10 +19,15 @@ Fifteen vehicles, all our own designs. They follow the type and layout of the re
 | `tiguan` | VW Tiguan | Cars 3 | `build_fleet.py` |
 | `glc` | Mercedes GLC | Cars 4 | `build_fleet.py` |
 | `x1` | BMW X1 | Cars 5 | `build_fleet.py` |
+| `corsa` | Opel Corsa | Cars 6 | `build_fleet.py` |
+| `x3` | BMW X3 | Cars 7 | `build_fleet.py` |
+| `a6` | Audi A6, as an estate | Cars 10 | `build_fleet.py` |
+| `model_y` | Tesla Model Y | Cars 11 | `build_fleet.py` |
+| `elroq` | Skoda Elroq | Cars 12 | `build_fleet.py` |
 
 New registrations: cars January to November 2026 ([focus2move](https://www.focus2move.com/germany-best-selling-cars/)), motorcycles January to September 2026 ([IVM](https://ivm-ev.de/assets/Uploads/IVM-Performance-2026-10.pdf)).
 
-Besides the parts of `parts.json`, each has the parts a rider can look up, such as the headlight and the oil filter. On cars the engine and oil filter are under the bonnet: the app fades the body to show them.
+Besides the parts of `parts.json`, each has the parts a rider can look up, such as the headlight and the oil filter. On cars the engine and oil filter are under the bonnet: the app fades the body to show them. The two electric cars (`electric=True` in `fleet_cars.py`) have neither, so their parts lists need `"without": ["oil_filter"]`. The Elroq has drum brakes at the rear (`rear_drums=True`).
 
 To add one: add it to `build_top_bikes.py` or `fleet_cars.py` and build it, then add it to `src/lib/vehicles.ts`, `src/lib/real-vehicles.ts` and `src/lib/vehicle-parts.json`, with the same name in all three. The tests check that every part is there.
 

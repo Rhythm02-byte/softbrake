@@ -1,4 +1,4 @@
-"""Builds our own models of the five most registered cars in Germany. The list: blender/vehicles.md.
+"""Builds our own models of ten cars that are common in Germany. The list: blender/vehicles.md.
 
 Run from the repo folder, in the background, so an open Blender window is not touched:
     blender -b --python-exit-code 1 -P blender/build_fleet.py -- [--preview FOLDER] [NAME ...]
@@ -22,7 +22,7 @@ def build(name):
     shop.add_car_parts(CARS[name], bpy.data.objects["body"])
     for o in sorted(bpy.context.scene.objects, key=lambda o: -len(o.data.polygons)):
         print("  ", o.name, sum(len(p.vertices) - 2 for p in o.data.polygons))
-    shop.export(name)
+    shop.export(name, CARS[name].get("electric", False))
     shrink(shop.REPO / f"public/models/{name}.glb")
 
 

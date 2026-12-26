@@ -65,6 +65,7 @@ export function PartsList({
 export function PartNumbers({
   versions,
   list,
+  kind,
   year,
   spot,
   lang,
@@ -73,6 +74,7 @@ export function PartNumbers({
   versions: PartsVehicle[];
   /** Null if the rider's year fits none of the versions, or two of them. */
   list: PartsVehicle | null;
+  kind: Kind;
   /** The rider's model year if they said it, otherwise empty. */
   year: string;
   spot: Spot | null;
@@ -81,6 +83,8 @@ export function PartNumbers({
 }) {
   const t = MESSAGES[lang].parts;
   const parts = list ? partsAt(list, spot) : [];
+  // Say what is missing, so that a short list does not look complete.
+  const gaps = list && !spot ? spotsOf(list, kind).filter((option) => partsAt(list, option).length === 0) : [];
   const spec = list && spot && specAt(list, spot);
   const { name } = versions[0];
   return (
@@ -151,6 +155,9 @@ export function PartNumbers({
               </li>
             ))}
           </ul>
+        )}
+        {parts.length > 0 && gaps.length > 0 && (
+          <p className="max-w-[60ch] text-note">{t.gaps(gaps.map((option) => SPOT_NAMES[option][lang]).join(", "))}</p>
         )}
         {spec && (
           <p className="text-note">

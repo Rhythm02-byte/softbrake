@@ -4005,6 +4005,1387 @@
           "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/f48-facelift/300064/"
         }
       ]
+    },
+    {
+      "name": "Opel Corsa",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1696257980",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11132807",
+          "note": {
+            "en": "For 266 x 22 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 266 x 22 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "9866880680",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11130746",
+          "note": {
+            "en": "Only for the hybrid with 101 hp, with 283 x 26 mm discs. Check your VIN.",
+            "de": "Nur für den Hybrid mit 101 PS, mit 283 x 26 mm Scheiben. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1647874180",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a6374781",
+          "note": {
+            "en": "Only up to organisation number 16212, a build number that a dealer can read. Check your VIN.",
+            "de": "Nur bis Organisationsnummer 16212, einer Baunummer, die ein Händler ablesen kann. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1681371180",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11136573",
+          "note": {
+            "en": "For 302 mm discs, from organisation number 16213, a build number that a dealer can read. Check your VIN.",
+            "de": "Für Scheiben mit 302 mm, ab Organisationsnummer 16213, einer Baunummer, die ein Händler ablesen kann. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1629058880",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a3617671",
+          "note": {
+            "en": "266 x 22 mm. Several sizes exist, so check your VIN.",
+            "de": "266 x 22 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "4249J6",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1126773",
+          "note": {
+            "en": "283 x 26 mm. Several sizes exist, so check your VIN.",
+            "de": "283 x 26 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "9809266280",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1224868",
+          "note": {
+            "en": "302 x 26 mm. Several sizes exist, so check your VIN.",
+            "de": "302 x 26 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "1680301680",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a6441998",
+          "note": {
+            "en": "Only for rear discs with the electric parking brake. Some Corsas have drums. Check your VIN.",
+            "de": "Nur für Scheibenbremsen hinten mit elektrischer Parkbremse. Manche Corsa haben Trommeln. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "1681449980",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11194863",
+          "note": {
+            "en": "Only for rear discs without the electric parking brake. Check your VIN.",
+            "de": "Nur für Scheibenbremsen hinten ohne elektrische Parkbremse. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1643574180",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a11228030",
+          "note": {
+            "en": "249 x 10 mm. Only for cars with rear discs. Check your VIN.",
+            "de": "249 x 10 mm. Nur für Autos mit Scheibenbremsen hinten. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "6507788980",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a11226425",
+          "note": {
+            "en": "249 x 10 mm. Only for cars with rear discs. Check your VIN.",
+            "de": "249 x 10 mm. Nur für Autos mit Scheibenbremsen hinten. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1109AL",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a1437624",
+          "note": {
+            "en": "For the petrol engines. The page does not name the hybrid. Check your VIN.",
+            "de": "Für die Benziner. Die Seite nennt den Hybrid nicht. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1680682480",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a6365239",
+          "note": {
+            "en": "For the diesel engine.",
+            "de": "Für den Diesel."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, right",
+            "de": "Scheinwerfer rechts"
+          },
+          "number": "9829465380",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/scheinwerfer-a6352417",
+          "note": {
+            "en": "Halogen. Not for cars with LED headlights.",
+            "de": "Halogen. Nicht für Autos mit LED-Scheinwerfern."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "195/55 R16 (basic wheels)",
+            "de": "195/55 R16 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/328864/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "195/55 R16 (basic wheels)",
+            "de": "195/55 R16 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/328864/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "Halogen or LED, depending on the version",
+            "de": "Halogen oder LED, je nach Ausführung"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f/301652/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/328864/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Discs or drums, depending on the version",
+            "de": "Scheiben oder Trommeln, je nach Ausführung"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/328864/"
+        }
+      ]
+    },
+    {
+      "name": "BMW X3",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "version": {
+        "en": "New X3 (G45), from late 2024",
+        "de": "Neuer X3 (G45), ab Ende 2024"
+      },
+      "said": "g45",
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34208842964",
+          "source": "https://www.myparto.com/de/i38124/bmw-mini-bremsbelaege-34208842964",
+          "note": {
+            "en": "Without the M sports package. Check your VIN.",
+            "de": "Ohne M-Paket. Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/60 R18 (basic wheels)",
+            "de": "225/60 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g45/335993/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/60 R18 (basic wheels)",
+            "de": "225/60 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g45/335993/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g45/335993/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g45/335993/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g45/335993/"
+        }
+      ]
+    },
+    {
+      "name": "BMW X3",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "version": {
+        "en": "Previous X3 (G01), until late 2024",
+        "de": "Voriger X3 (G01), bis Ende 2024"
+      },
+      "said": "g01",
+      "otherPicture": true,
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "34106884492",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelaege-asbestfrei-34106884492",
+          "note": {
+            "en": "For the 18d, 20d, 20i, 30e and 30i. Several versions exist, so check your VIN.",
+            "de": "Für 18d, 20d, 20i, 30e und 30i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "34106884497",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelage-asbestfrei-g01-g02-g30-34106884497",
+          "note": {
+            "en": "For the 20i and 30i. Several versions exist, so check your VIN.",
+            "de": "Für 20i und 30i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "34116883469",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelaege-asbestfrei-34116883469",
+          "note": {
+            "en": "For the 25d, 30d, 30e and 30i. Several versions exist, so check your VIN.",
+            "de": "Für 25d, 30d, 30e und 30i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "34116889570",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelage-asbestfrei-34116889570",
+          "note": {
+            "en": "For the 20d, 20i, 30d, 30e, 30i, M40d and M40i. Several versions exist, so check your VIN.",
+            "de": "Für 20d, 20i, 30d, 30e, 30i, M40d und M40i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "34108858705",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-bremsscheibe-leichtbau-beluftet-links-34108858705",
+          "note": {
+            "en": "Left side, 348 x 36 mm. Several sizes exist, so check your VIN.",
+            "de": "Linke Seite, 348 x 36 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "34108858706",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-bremsscheibe-leichtbau-beluftet-rechts-34108858706",
+          "note": {
+            "en": "Right side, 348 x 36 mm. Several sizes exist, so check your VIN.",
+            "de": "Rechte Seite, 348 x 36 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34216885451",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelaege-asbestfrei-34216885451",
+          "note": {
+            "en": "For most engines, not for the M40d and M40i. Several versions exist, so check your VIN.",
+            "de": "Für die meisten Motoren, nicht für M40d und M40i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34216885452",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelage-asbestfrei-34216885452",
+          "note": {
+            "en": "For the 30d and 30i. Several versions exist, so check your VIN.",
+            "de": "Für 30d und 30i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34216890353",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelage-asbestfrei-34216890353",
+          "note": {
+            "en": "For the 30d and M40d. Several versions exist, so check your VIN.",
+            "de": "Für 30d und M40d. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34216892641",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-reparatursatz-bremsbelage-asbestfrei-34216892641",
+          "note": {
+            "en": "For the 30d. Several versions exist, so check your VIN.",
+            "de": "Für den 30d. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "34208853554",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-bremsscheibe-34208853554",
+          "note": {
+            "en": "345 x 24 mm. Several sizes exist, so check your VIN.",
+            "de": "345 x 24 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear left",
+            "de": "Bremsscheibe hinten links"
+          },
+          "number": "34216882245",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-bremsscheibe-leichtbau-belueftet-links-34216882245",
+          "note": {
+            "en": "Not for the M40d and M40i. Several versions exist, so check your VIN.",
+            "de": "Nicht für M40d und M40i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear right",
+            "de": "Bremsscheibe hinten rechts"
+          },
+          "number": "34216882246",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-bremsscheibe-leichtbau-belueftet-rechts-34216882246",
+          "note": {
+            "en": "Not for the M40d and M40i. Several versions exist, so check your VIN.",
+            "de": "Nicht für M40d und M40i. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "11428575211",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-satz-oelfiltereinsatz-11428575211",
+          "note": {
+            "en": "For the four-cylinder engines (18d, 20d, 25d, 20i, 30e, 30i).",
+            "de": "Für die Vierzylinder (18d, 20d, 25d, 20i, 30e, 30i)."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, right",
+            "de": "Scheinwerfer rechts"
+          },
+          "number": "63117466130",
+          "source": "https://www.baum-bmwshop24.de/p/bmw-scheinwerfer-led-rechts-g01-63117466130",
+          "note": {
+            "en": "Basic LED headlight. The X3 got a new look in August 2021 and the page does not say for which one it is. Check your VIN.",
+            "de": "Einfacher LED-Scheinwerfer. Der X3 wurde im August 2021 überarbeitet, und die Seite nennt nicht, für welchen er ist. Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/60 R18 (basic wheels)",
+            "de": "225/60 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g01-f97-facelift/320927/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/60 R18 (basic wheels)",
+            "de": "225/60 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g01-f97-facelift/320927/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g01-f97-facelift/320927/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g01-f97-facelift/320927/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x3/g01-f97-facelift/320927/"
+        }
+      ]
+    },
+    {
+      "name": "Audi A6",
+      "years": [
+        2025,
+        2026
+      ],
+      "version": {
+        "en": "New A6 (C9), from 2025",
+        "de": "Neuer A6 (C9), ab 2025"
+      },
+      "said": "c9",
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "4M0698451BC",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11172200",
+          "note": {
+            "en": "For 330 x 22 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 330 x 22 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "8B3698451B",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11219975",
+          "note": {
+            "en": "For 350 x 28 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 350 x 28 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "05L115562",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a9029311",
+          "note": {
+            "en": "For the 2.0 TDI diesel engine.",
+            "de": "Für den Diesel 2.0 TDI."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "06M198405F",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a9036524",
+          "note": {
+            "en": "For the 3.0 TFSI petrol engine.",
+            "de": "Für den Benziner 3.0 TFSI."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/55 R18 (basic wheels)",
+            "de": "225/55 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/340064/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/55 R18 (basic wheels)",
+            "de": "225/55 R18 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/340064/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/340064/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/340064/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/340064/"
+        }
+      ]
+    },
+    {
+      "name": "Audi A6",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "version": {
+        "en": "Previous A6 (C8), until 2025",
+        "de": "Voriger A6 (C8), bis 2025"
+      },
+      "said": "c8",
+      "otherPicture": true,
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "4M0698151T",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a5060555",
+          "note": {
+            "en": "For 312 x 25 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 312 x 25 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8W0698151BB",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a5060476",
+          "note": {
+            "en": "For 338 x 30 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 338 x 30 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "4M0615301AN",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a5060616",
+          "note": {
+            "en": "350 mm. Several sizes exist, so check your VIN.",
+            "de": "350 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "4M0615301AS",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a9036642",
+          "note": {
+            "en": "375 x 36 mm. Several sizes exist, so check your VIN.",
+            "de": "375 x 36 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "4M0615301AP",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a5060359",
+          "note": {
+            "en": "400 x 38 mm. Several sizes exist, so check your VIN.",
+            "de": "400 x 38 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "4M0698451BC",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11172200",
+          "note": {
+            "en": "For 330 x 22 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 330 x 22 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "80A698451Q",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a9029597",
+          "note": {
+            "en": "For 330 x 22 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 330 x 22 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "8B3698451B",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11219975",
+          "note": {
+            "en": "For 350 x 28 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 350 x 28 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "8W0615601K",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a5060348",
+          "note": {
+            "en": "330 x 22 mm. Several sizes exist, so check your VIN.",
+            "de": "330 x 22 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "4M0615601P",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a6464047",
+          "note": {
+            "en": "350 x 28 mm. Several sizes exist, so check your VIN.",
+            "de": "350 x 28 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "05L115562",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a9029311",
+          "note": {
+            "en": "For the 2.0 TDI diesel engine.",
+            "de": "Für den Diesel 2.0 TDI."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "06M198405F",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a9036524",
+          "note": {
+            "en": "For the 3.0 TFSI petrol engine.",
+            "de": "Für den Benziner 3.0 TFSI."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/60 R17 (basic wheels)",
+            "de": "225/60 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/c8-facelift/328740/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/60 R17 (basic wheels)",
+            "de": "225/60 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/c8-facelift/328740/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/c8-facelift/328740/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/c8-facelift/328740/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/c8-facelift/328740/"
+        }
+      ]
+    },
+    {
+      "name": "Tesla Model Y",
+      "years": [
+        2025,
+        2026
+      ],
+      "version": {
+        "en": "New Model Y (Juniper), from 2025",
+        "de": "Neues Model Y (Juniper), ab 2025"
+      },
+      "said": "(?<!pre|before|vor)juniper",
+      "market": "Sweden",
+      "without": [
+        "oil_filter"
+      ],
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8008303-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330102-framre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Only for rear-wheel drive. Check your VIN.",
+            "de": "Nur für Hinterradantrieb. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8008363-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330102-framre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8008363-00-B",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330102-framre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1188617-01-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330102-framre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "2188611-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330102-framre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "8008249-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330101-bakre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Check your VIN.",
+            "de": "Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1188632-00-C",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330101-bakre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1188631-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-330101-bakre-bromsskivor-bromsok-och-bromsbelagg",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, left",
+            "de": "Scheinwerfer links"
+          },
+          "number": "2074463-00-F",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-174003-headlamps-standard",
+          "note": {
+            "en": "European version for left-hand drive.",
+            "de": "Europäische Ausführung für Linkslenker."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, right",
+            "de": "Scheinwerfer rechts"
+          },
+          "number": "2074464-00-F",
+          "source": "https://spareparts.hamphi.com/collections/model-y-juniper-2025-174003-headlamps-standard",
+          "note": {
+            "en": "European version for left-hand drive.",
+            "de": "Europäische Ausführung für Linkslenker."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "255/45 R19 (basic wheels)",
+            "de": "255/45 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "255/45 R19 (basic wheels)",
+            "de": "255/45 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
+        }
+      ]
+    },
+    {
+      "name": "Tesla Model Y",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "version": {
+        "en": "First Model Y, until early 2025",
+        "de": "Erstes Model Y, bis Anfang 2025"
+      },
+      "said": "(pre|before|vor)juniper",
+      "otherPicture": true,
+      "market": "Sweden",
+      "without": [
+        "oil_filter"
+      ],
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8008285-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330101-front-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "For the basic and Performance brakes. Check your VIN.",
+            "de": "Für die normalen und die Performance-Bremsen. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8008242-00-D",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330101-front-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "For the sports brakes. Check your VIN.",
+            "de": "Für die Sportbremsen. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1188611-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330101-front-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "8008245-00-B",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330102-rear-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "For the basic brakes. Check your VIN.",
+            "de": "Für die normalen Bremsen. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "8008246-00-D",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330102-rear-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "For the sports brakes. Check your VIN.",
+            "de": "Für die Sportbremsen. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1188631-00-A",
+          "source": "https://spareparts.hamphi.com/collections/model-y-330102-rear-brake-rotors-calipers-and-pads",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, left",
+            "de": "Scheinwerfer links"
+          },
+          "number": "1077375-00-C",
+          "source": "https://spareparts.hamphi.com/collections/model-y-174003-headlamps",
+          "note": {
+            "en": "European version for left-hand drive. Another version exists, so check your VIN.",
+            "de": "Europäische Ausführung für Linkslenker. Es gibt noch eine andere Ausführung, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, right",
+            "de": "Scheinwerfer rechts"
+          },
+          "number": "1077376-00-C",
+          "source": "https://spareparts.hamphi.com/collections/model-y-174003-headlamps",
+          "note": {
+            "en": "European version for left-hand drive. Another version exists, so check your VIN.",
+            "de": "Europäische Ausführung für Linkslenker. Es gibt noch eine andere Ausführung, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, left",
+            "de": "Scheinwerfer links"
+          },
+          "number": "1514952-00-D",
+          "source": "https://spareparts.hamphi.com/collections/model-y-174003-headlamps",
+          "note": {
+            "en": "The version called \"Global\". Another version exists, so check your VIN.",
+            "de": "Ausführung „Global“. Es gibt noch eine andere, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight, right",
+            "de": "Scheinwerfer rechts"
+          },
+          "number": "1514953-00-D",
+          "source": "https://spareparts.hamphi.com/collections/model-y-174003-headlamps",
+          "note": {
+            "en": "The version called \"Global\". Another version exists, so check your VIN.",
+            "de": "Ausführung „Global“. Es gibt noch eine andere, also Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "255/45 R19 (basic wheels)",
+            "de": "255/45 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation/297990/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "255/45 R19 (basic wheels)",
+            "de": "255/45 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation/297990/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation/297990/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation/297990/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation/297990/"
+        }
+      ]
+    },
+    {
+      "name": "Skoda Elroq",
+      "years": [
+        2025,
+        2026
+      ],
+      "market": "Germany",
+      "without": [
+        "oil_filter"
+      ],
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1EA698151A",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11184407",
+          "note": {
+            "en": "For 340 x 27 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 340 x 27 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1EA698151D",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11172204",
+          "note": {
+            "en": "For 358 x 30 mm discs. Check your VIN.",
+            "de": "Für Scheiben mit 358 x 30 mm. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1EA615301A",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a10993603",
+          "note": {
+            "en": "340 x 27 mm. Several sizes exist, so check your VIN.",
+            "de": "340 x 27 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1EA615301B",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a10993604",
+          "note": {
+            "en": "358 x 30 mm. Several sizes exist, so check your VIN.",
+            "de": "358 x 30 mm. Es gibt mehrere Größen, also Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "235/55 R19 (basic wheels)",
+            "de": "235/55 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "235/55 R19 (basic wheels)",
+            "de": "235/55 R19 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Drum brakes",
+            "de": "Trommelbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/"
+        }
+      ]
     }
   ]
 }

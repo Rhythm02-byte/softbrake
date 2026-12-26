@@ -189,7 +189,9 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] A chosen part is shown close up with its main spec. The parts list is on the right, above the question
 - [x] Model years 2021 to 2026: a list per version, chosen by the year. In 2022 (GLC, X1), 2024 (Tiguan) and 2025 (T-Roc) two versions were sold, so the app asks which
 - [x] Five more motorcycles, each with its own 3D model and parts: Vespa GTS 310, Yamaha MT-07, Honda CB 750 Hornet, Yamaha Ténéré 700, CFMoto 450 MT. In total 25 lists, 250 numbers
-- [ ] Five more cars: Opel Corsa, BMW X3, Audi A6, Tesla Model Y, Skoda Elroq. The two electric cars have no oil filter
+- [x] Five more cars, each with its own 3D model and parts: Opel Corsa, BMW X3, Audi A6, Tesla Model Y, Skoda Elroq. The two electric cars have no oil filter. In total 33 lists, 320 numbers. In 2024 (X3) and 2025 (A6, Model Y) two versions were sold, so the app asks which
+- [ ] Not covered on the new cars: Corsa Electric, BMW iX3 and X3 M, Audi A6 e-tron, allroad, S6 and RS 6
+- [ ] Missing numbers on the new cars: all tyres. New BMW X3 (G45): everything but the rear pads without the M package. Previous X3: oil filter of the six-cylinders, left headlight. Audi A6: headlights, oil filter of the 2.0 TFSI, front brakes of the new one. Corsa: left headlight, LED headlight, rear drums. Elroq: headlight, rear drums
 - [ ] Not covered on the new motorcycles: Vespa, MT-07 and Ténéré 2026, Hornet 2025 and 2026, 450 MT 2024 and 2025, the MT-07 Y-AMT and the special Ténérés (Rally, World Raid, Extreme, Explore)
 - [ ] Missing years: Honda CBR 650 R and Kawasaki Z 650 for 2026. The catalogues for the BMW R 1300 GS and the CFMoto 675 SR-R name no year
 - [ ] Missing numbers: all car tyres, headlights of the Tiguan, GLC, X1 and new T-Roc, brakes of the new T-Roc, BMW X1 discs and the oil filter of the new X1, Honda headlight for 2023, rear axles of the Yamahas, tyres of the MT-07 before 2025 and the Ténéré (only the rear one for 2021 and 2022 is there)

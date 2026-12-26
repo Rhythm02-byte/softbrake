@@ -414,6 +414,16 @@ def wheel(centre, sign, radius, width, rim, style, dark=False):
     return tyre, bits
 
 
+def drum(centre, sign, width, rim):
+    """A closed drum brake with cooling ribs, as on the rear wheels of some electric cars."""
+    c = Vector((centre[0], centre[1] + sign * (width / 2 - .085), centre[2]))
+    r = rim * .7
+    bits = [lathe("drum", [(.03, sign * .03), (r * .9, sign * .03), (r, sign * .018), (r, -sign * .05), (r * .5, -sign * .05)], c, "steel", 56),
+            lathe("plate", [(.03, -sign * .056), (r * 1.06, -sign * .056), (r * 1.06, -sign * .05), (.03, -sign * .05)], c, "dark_metal", 48)]
+    return bits + [lathe("rib", [(r, y - .003), (r + .007, y - .003), (r + .007, y + .003), (r, y + .003)], c, "dark_metal", 48)
+                   for y in (-sign * .034, -sign * .016, sign * .002)]
+
+
 def brake(centre, sign, width, rim, end):
     c = Vector((centre[0], centre[1] + sign * (width / 2 - .085), centre[2]))
     side, r = Vector((0, sign, 0)), rim * (.8 if end == "front" else .74)
@@ -673,11 +683,13 @@ def build_car(s):
             tyre, rim = wheel(c, sign, zw, s["tyre"], s["rim"], s["style"], s.get("dark_rims", False))
             tyres.append(tyre)
             rims += rim
-            brakes += brake(c, sign, s["tyre"], s["rim"], end)
+            brakes += (drum(c, sign, s["tyre"], s["rim"]) if end == "rear" and s.get("rear_drums")
+                       else brake(c, sign, s["tyre"], s["rim"], end))
         kit.join(f"tyre_{end}", *tyres)
         kit.join(f"rims_{end}", *rims)
         kit.join(f"brake_{end}", *brakes)
     kit.join("windows", *windows)
     kit.join("body", *parts)
     kit.join("headlight", *lights)
-    engine(front, float(sh.top(front)))
+    if not s.get("electric"):  # no engine and no oil filter: the app must not offer one
+        engine(front, float(sh.top(front)))
