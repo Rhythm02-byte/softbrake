@@ -37,11 +37,13 @@ export async function POST(request: Request) {
     );
   }
   // A report counts more than its id: with a broken one it is saved under a new id.
-  const id = typeof body?.id === "string" && UUID.test(body.id) ? body.id : undefined;
+  let id = typeof body?.id === "string" && UUID.test(body.id) ? body.id : undefined;
 
   try {
     const earlier = id && ticketStore().get(id);
-    if (earlier) return saved(earlier, text);
+    // Nobody looks at a resolved report any more, so then the same words are a new one.
+    if (earlier && earlier.status === "resolved" && earlier.text === text) id = undefined;
+    else if (earlier) return saved(earlier, text);
   } catch (error) {
     console.error("Could not look for an earlier report:", error);
   }

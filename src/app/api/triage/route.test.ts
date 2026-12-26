@@ -101,6 +101,17 @@ describe("POST /api/triage", () => {
       expect(waiting("Both at once")).toHaveLength(1);
     });
 
+    it("is a new report if support has already resolved the first one", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+      const other = id.replace("3f", "6f");
+      await send("It happened again", other);
+      ticketStore().move(other, "open", "picked_up");
+      ticketStore().move(other, "picked_up", "resolved");
+      const reply = await (await send("It happened again", other)).json();
+      expect(reply.ticket_id).not.toBe(other);
+      expect(ticketStore().get(reply.ticket_id)?.status).toBe("open");
+    });
+
     it("never gets the answer to another report", async () => {
       vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
       const other = id.replace("3f", "5f");
