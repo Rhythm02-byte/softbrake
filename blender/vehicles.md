@@ -5,6 +5,11 @@
 | `standard` | Roadster | `bike.glb` | Our own, `build_bike.py` |
 | `cafe` | Classic | `cafe.glb` | https://grab3d.com/models/vehicles/motorcycle/ |
 | `moped` | Moped | `moped.glb` | https://grab3d.com/models/vehicles/moped/ |
+| `gs` | BMW R 1300 GS | `gs.glb` | Our own, `build_top_bikes.py` |
+| `z900` | Kawasaki Z 900 | `z900.glb` | Our own, `build_top_bikes.py` |
+| `cbr` | Honda CBR 650 R | `cbr.glb` | Our own, `build_top_bikes.py` |
+| `sr` | CFMoto 675 SR-R | `sr.glb` | Our own, `build_top_bikes.py` |
+| `z650` | Kawasaki Z 650 | `z650.glb` | Our own, `build_top_bikes.py` |
 | `compact` | Small car | `compact.glb` | https://grab3d.com/models/vehicles/compact-car/ |
 | `estate` | Estate | `estate.glb` | https://grab3d.com/models/vehicles/station-wagon/ |
 | `electric` | Electric | `electric.glb` | https://grab3d.com/models/vehicles/electric-car/ |

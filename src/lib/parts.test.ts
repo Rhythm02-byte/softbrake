@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { PARTS_BIKES, SPOTS, spotsOf } from "./bike-parts";
 import data from "./parts.json";
 import { describeParts, PARTS, partsFor } from "./parts";
 import { CATEGORIES } from "./routing";
@@ -18,7 +19,7 @@ function readGlb(path: string): Gltf {
   return JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
 }
 
-describe.each(VEHICLES)("$id", ({ model, kind }) => {
+describe.each(VEHICLES)("$id", ({ model, kind, name }) => {
   const vehicle = readGlb(`public${model}`);
 
   it.each(PARTS)("has a visible object named %s", (part) => {
@@ -30,6 +31,12 @@ describe.each(VEHICLES)("$id", ({ model, kind }) => {
   it.runIf(kind === "car")("has the covers the app takes off to show brakes and dashboard", () => {
     const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
     expect(names).toEqual(expect.arrayContaining(["rims_front", "rims_rear", "windows"]));
+  });
+
+  const list = PARTS_BIKES.find(({ name: listed }) => listed === name.en);
+  it.runIf(list)("has everything a rider can look up", () => {
+    const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
+    expect(SPOTS.filter((spot) => names.includes(spot))).toEqual(spotsOf(list!));
   });
 
   it("stays light enough for a phone", () => {

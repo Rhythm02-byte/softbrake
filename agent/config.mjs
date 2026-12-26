@@ -6,6 +6,10 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const parts = Object.keys(JSON.parse(read("../src/lib/parts.json")).labels);
 
+const spareParts = [
+  "headlight", "brake_front", "tyre_front", "axle_front", "oil_filter", "chain", "brake_rear", "tyre_rear", "axle_rear",
+];
+
 const clientTool = (name, description, properties) => ({
   type: "client",
   name,
@@ -45,6 +49,17 @@ export const tools = [
     { part: { type: "string", description: "The part to highlight.", enum: parts } },
   ),
   clientTool(
+    "find_parts",
+    "Looks up which original parts fit the rider's bike and shows their numbers on the screen. Call set_vehicle first. Use it when the rider asks which part, model or number they need.",
+    {
+      part: {
+        type: "string",
+        description: "The part. Brake covers pads and discs; axle covers its bolts and nuts.",
+        enum: spareParts,
+      },
+    },
+  ),
+  clientTool(
     "escalate_to_human",
     "Hands the rider's report to a person. Use it whenever the rider asks for a person.",
     {
@@ -69,7 +84,7 @@ export const agent = (toolIds) => ({
   conversation_config: {
     agent: {
       language: "en",
-      first_message: "Hi, I'm Mika, your AI assistant, and I'm here to help with your bike. Which bike do you ride, what year is it, and what's wrong?",
+      first_message: "Hi, I'm Nico, your AI assistant, and I'm here to help with your bike. Which bike do you ride, what year is it, and what's wrong?",
       prompt: {
         prompt: read("./prompt.md"),
         tool_ids: toolIds,
@@ -84,7 +99,7 @@ export const agent = (toolIds) => ({
         overrides: {
           agent: {
             language: "de",
-            first_message: "Hi, ich bin Mika, deine KI-Assistenz, und ich helfe dir mit deinem Motorrad. Was fährst du, welches Baujahr, und was ist los?",
+            first_message: "Hi, ich bin Nico, deine KI-Assistenz, und ich helfe dir mit deinem Motorrad. Was fährst du, welches Baujahr, und was ist los?",
           },
         },
       },

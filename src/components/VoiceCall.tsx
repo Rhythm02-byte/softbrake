@@ -21,6 +21,8 @@ type Props = Pick<CallHandlers, "onReply" | "onHighlight" | "onFailed"> & {
   lang: Lang;
   /** The rider named their vehicle during the call. */
   onVehicle?: CallHandlers["onVehicle"];
+  /** The rider asked which part fits. */
+  onParts?: CallHandlers["onParts"];
   /** Hide the start button, for example while a result is on screen. */
   hidden: boolean;
   onActiveChange: (active: boolean) => void;
@@ -44,7 +46,7 @@ async function microphoneAllowed(): Promise<boolean> {
   }
 }
 
-function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVehicle, onFailed }: Props) {
+function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVehicle, onParts, onFailed }: Props) {
   const t = MESSAGES[lang];
   const { startSession, endSession, getInputVolume, getOutputVolume } = useConversationControls();
   const { isSpeaking } = useConversationMode();
@@ -65,6 +67,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVe
       onReply,
       onHighlight,
       onVehicle: (vehicle) => onVehicle?.(vehicle),
+      onParts: (asked) => onParts?.(asked),
       onFailed,
     });
     let over = false;

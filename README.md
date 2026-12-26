@@ -46,8 +46,8 @@ Rider types ──────────────────────�
 
 - **Safety doesn't depend on the voice agent.** The agent only passes on the rider's words. The route comes from `/api/triage`: a safety problem, high urgency or a word like "brake" always means a person.
 - **Failures go to a person.** If sorting is down, slow or returns nonsense, the ticket goes to a person. If a call ends before the agent filed a report, the app files the rider's words itself. If a report can't be saved, the rider is told so.
-- **The picture matches the vehicle.** There are three motorcycle and five car types. The rider picks one or names the vehicle in the call: "VW Golf" shows the small car. An unknown name changes nothing.
-- **The 3D models are built by code.** Python scripts build them in Blender and name every part. Twenty of the 28 are our own designs; the other eight are adapted from free CC0 models, listed in [blender/vehicles.md](blender/vehicles.md). A test checks that each part the app can highlight exists in every model.
+- **The picture matches the vehicle.** There are 18 motorcycles and scooters and 15 cars. Five of the motorcycles are specific models, the rest are general types. The rider picks one or names the vehicle in the call: "Kawasaki Z 900" shows that bike, "VW Golf" shows the hatchback. An unknown name changes nothing.
+- **The 3D models are built by code.** Python scripts build them in Blender and name every part. Twenty-five of the 33 are our own designs; the other eight are adapted from free CC0 models, listed in [blender/vehicles.md](blender/vehicles.md). A test checks that each part the app can highlight exists in every model.
 - **The voice agent is code too.** Its prompt and settings are in [`agent/`](agent/), and one command sends them to ElevenLabs.
 
 **Built with:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, Blender, ElevenLabs, SQLite (built into Node.js), Vitest and GitHub Actions.
