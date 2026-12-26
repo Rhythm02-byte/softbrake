@@ -7,7 +7,7 @@ import {
 } from "@elevenlabs/react";
 import { useEffect, useRef, useState } from "react";
 import { LevelLine } from "./LevelLine";
-import { escalateTicket, saveVehicle, saveTranscript, sendReport, voiceToken } from "@/lib/client-api";
+import { escalateTicket, saveVehicle, saveTranscript, sendLastReport, sendReport, voiceToken } from "@/lib/client-api";
 import { MESSAGES, type Lang } from "@/lib/messages";
 import { createCall, type CallHandlers } from "@/lib/voice-call";
 
@@ -61,6 +61,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVe
     if (finish.current) return;
     const call = createCall({
       send: sendReport,
+      sendLast: sendLastReport,
       escalate: escalateTicket,
       saveTranscript,
       saveVehicle,
@@ -80,6 +81,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVe
       endSession();
       setStatus("closing");
       await call.end();
+      window.removeEventListener("pagehide", call.leave);
       finish.current = null;
       setStatus("idle");
       setProblem(why);
@@ -87,6 +89,7 @@ function CallControls({ lang, hidden, onActiveChange, onReply, onHighlight, onVe
     }
 
     finish.current = end;
+    window.addEventListener("pagehide", call.leave);
     setProblem(null);
     setStatus("connecting");
     onActiveChange(true);

@@ -8,7 +8,7 @@ Draft from 26 December 2026, from reading the code on `main` (`e4ad314`). Nothin
 
 - [x] **1. Save the model year with a typed report.** The app saves only the vehicle name (`send` in `RiderScreen.tsx`), even if the rider picked a version. Support then can't tell which parts list applies. *Done when:* the dashboard shows the chosen version too.
 - [x] **2. No double reports after a slow send.** If the browser gives up after 20 s but the server still saves the report, the rider sees "failed" and sends it again. *Done when:* the browser sends an id with each report, and sending the same one twice gives one ticket.
-- [ ] **3. Keep the report when the page is closed during a call.** Listed as a known gap in `plan.md`. *Done when:* closing the page sends the rider's words if nothing has been filed yet, without a double report.
+- [x] **3. Keep the report when the page is closed during a call.** Listed as a known gap in `plan.md`. *Done when:* closing the page sends the rider's words if nothing has been filed yet, without a double report.
 - [ ] **4. Clear answers when the database fails.** The routes for the ticket list, status, transcript and vehicle don't catch database errors; the triage and escalation routes do. *Done when:* all of them log the error and send a JSON error, each with a test.
 
 ## Better for riders

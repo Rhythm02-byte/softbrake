@@ -206,6 +206,19 @@ test.describe("the call button", () => {
   });
 });
 
+test("the server takes a report that is sent while the page closes", async ({ page }) => {
+  // A call needs ElevenLabs, so this sends the report in the same way as sendLastReport.
+  const text = unique("My front brake feels soft");
+  await page.goto("/");
+  await page.evaluate((text) => {
+    addEventListener("pagehide", () => {
+      navigator.sendBeacon("/api/triage", new Blob([JSON.stringify({ text })], { type: "application/json" }));
+    });
+  }, text);
+  await page.goto("/dashboard");
+  await expect(page.getByRole("button", { name: text })).toBeVisible();
+});
+
 test.describe("a German browser", () => {
   test.use({ locale: "de-DE" });
   test("starts in German", async ({ page }) => {

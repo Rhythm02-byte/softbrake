@@ -41,6 +41,17 @@ export async function sendReport(words: string): Promise<TriageReply> {
   unanswered.delete(text); // the same problem can come up again later, as a new report
   return reply;
 }
+
+/**
+ * For the moment the page closes: the browser still delivers it, but nobody can read the answer.
+ * A report that was already on its way keeps its id, so it is not saved twice.
+ */
+export function sendLastReport(words: string) {
+  const text = words.trim().slice(0, 4000); // the server refuses more, and nobody could shorten it now
+  const body = new Blob([JSON.stringify({ id: reportId(text), text })], { type: "application/json" });
+  if (!navigator.sendBeacon("/api/triage", body)) console.error("The last report was not sent");
+}
+
 export const escalateTicket = (id: string) =>
   post<{ ok: true }>(`/api/tickets/${encodeURIComponent(id)}/escalate`);
 export const saveTranscript = (id: string, lines: TranscriptLine[]) =>

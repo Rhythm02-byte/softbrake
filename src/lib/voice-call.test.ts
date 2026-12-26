@@ -20,6 +20,7 @@ const reply = (over: Partial<TriageReply> = {}): TriageReply => ({
 function setup(over: Partial<CallHandlers> = {}) {
   const app = {
     send: vi.fn(async () => reply()),
+    sendLast: vi.fn(),
     escalate: vi.fn(async () => ({ ok: true })),
     saveTranscript: vi.fn(async () => ({ ok: true })),
     saveVehicle: vi.fn(async () => ({ ok: true })),
@@ -270,6 +271,44 @@ describe("transcript", () => {
     const result = JSON.parse(await call.tools.triage_issue({ description: "x" }));
     expect(result.ticket_id).toBe("t1");
     expect(app.onFailed).not.toHaveBeenCalled();
+  });
+});
+
+describe("when the page closes during a call", () => {
+  it("sends the rider's words if nothing was filed", () => {
+    const { app, call } = setup();
+    call.hear("the brake");
+    call.hear("How can I help?", "agent");
+    call.hear("is soft");
+    call.leave();
+    expect(app.sendLast).toHaveBeenCalledExactlyOnceWith("the brake is soft");
+  });
+
+  it("sends nothing if the report is filed, or the rider said nothing", async () => {
+    const { app, call } = setup();
+    call.leave();
+    call.hear("the brake is soft");
+    await call.tools.triage_issue({ description: "soft brake" });
+    call.leave();
+    expect(app.sendLast).not.toHaveBeenCalled();
+  });
+
+  it("sends a report that is still on its way again, in the same words", async () => {
+    const { app, call } = setup();
+    app.send.mockReturnValue(new Promise(() => {}));
+    call.hear("my brake is kind of soft");
+    void call.tools.triage_issue({ description: "soft brake" });
+    call.leave();
+    expect(app.sendLast).toHaveBeenCalledExactlyOnceWith("soft brake");
+  });
+
+  it("sends the rider's words if the agent's report failed", async () => {
+    const { app, call } = setup();
+    app.send.mockRejectedValue(new Error("down"));
+    call.hear("the brake is soft");
+    await call.tools.triage_issue({ description: "brake" });
+    call.leave();
+    expect(app.sendLast).toHaveBeenCalledExactlyOnceWith("the brake is soft");
   });
 });
 
