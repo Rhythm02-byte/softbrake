@@ -68,6 +68,47 @@ describe("POST /api/triage", () => {
     },
   );
 
+  describe("a report sent twice", () => {
+    const id = "3f0c1a52-7b8d-4e1f-9a2b-0c1d2e3f4a5b";
+    const send = (text: string, id: unknown) => post(JSON.stringify({ text, id }));
+    const waiting = (text: string) => ticketStore().list().filter((ticket) => ticket.text === text);
+
+    it("is saved once, with the same answer", async () => {
+      const text = "The app logs me out";
+      const triage = { category: "account", urgency: "low", language: "en", summary: "x", safety_terms: [] };
+      triageAnswers(triage);
+      const first = await (await send(text, id)).json();
+      triageAnswers({ ...triage, urgency: "high" });
+      const second = await send(text, id);
+      expect(second.status).toBe(201);
+      expect(await second.json()).toEqual(first);
+      expect(first.ticket_id).toBe(id);
+      expect(waiting(text)).toHaveLength(1);
+    });
+
+    it("is saved once even if both arrive at the same time", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+      const other = id.replace("3f", "4f");
+      const replies = await Promise.all([send("Both at once", other), send("Both at once", other)]);
+      expect(replies.map(({ status }) => status)).toEqual([201, 201]);
+      expect(waiting("Both at once")).toHaveLength(1);
+    });
+
+    it("never gets the answer to another report", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+      const other = id.replace("3f", "5f");
+      await send("First words", other);
+      expect((await send("Other words", other)).status).toBe(409);
+    });
+
+    it("is saved under a new id if its own is broken", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+      const reply = await (await send("Broken id", "1 OR 1")).json();
+      expect(reply.ticket_id).not.toBe("1 OR 1");
+      expect(ticketStore().get(reply.ticket_id)?.text).toBe("Broken id");
+    });
+  });
+
   it("rejects text that is too long for the triage service", async () => {
     expect((await report("x".repeat(4001))).status).toBe(400);
   });

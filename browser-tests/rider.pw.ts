@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openWithPicture, problemBox, report } from "./helpers";
+import { openWithPicture, problemBox, report, unique } from "./helpers";
 
 const heading = (page: Page, name: string) => page.getByRole("heading", { level: 1, name });
 
@@ -145,6 +145,18 @@ test.describe("typing a report", () => {
     await expect(problemBox(page)).toHaveValue("I can't change my password");
     await page.getByRole("button", { name: "Send", exact: true }).click();
     await expect(heading(page, "Your report is with support")).toBeVisible();
+  });
+
+  test("a report that was saved, but not answered, is not saved twice", async ({ page }) => {
+    const text = unique("I can't change my password");
+    // The server gets the first report, but its answer never reaches the rider.
+    await page.route("**/api/triage", async (route) => { await route.fetch(); await route.abort(); }, { times: 1 });
+    await report(page, text);
+    await expect(heading(page, "Your report was not sent")).toBeVisible();
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(heading(page, "Your report is with support")).toBeVisible();
+    const { tickets } = await (await page.request.get("/api/tickets")).json();
+    expect(tickets.filter((ticket: { text: string }) => ticket.text === text)).toHaveLength(1);
   });
 
   test("it works with the keyboard alone", async ({ page }) => {
