@@ -12,8 +12,8 @@ describe.each(PARTS_LISTS)("$name, $years", (bike) => {
     expect(new Set(numbers).size).toBe(numbers.length);
     for (const part of bike.parts) {
       expect(spotsOf(bike, kindOf(bike.name))).toContain(part.spot);
-      // Group references such as "41080" are not part numbers.
-      expect(part.number).toMatch(/^[A-Z0-9-]{7,}$/);
+      // Group references such as "41080" are not part numbers. Vespa's shortest have six characters.
+      expect(part.number).toMatch(/^[A-Z0-9-]{6,}$/);
       expect(part.source).toMatch(/^https:\/\//);
       expect(part.name.en && part.name.de).toBeTruthy();
     }
@@ -34,11 +34,16 @@ describe.each(PARTS_LISTS)("$name, $years", (bike) => {
 
 it("never offers a similar bike's parts", () => {
   expect(partsVehicle("Kawasaki Z 900 RS")).toBeNull();
-  expect(partsVehicle("Yamaha MT-07")).toBeNull();
+  for (const other of [
+    "Yamaha MT-09", "Yamaha MT-07 Y-AMT", "Yamaha Tracer 7", "Yamaha Ténéré 700 World Raid", "Yamaha Ténéré 700 Rally",
+    "Honda CB 750", "Honda CB 500 Hornet", "Honda CB 1000 Hornet", "Vespa GTS 300", "Vespa GTS 125", "CFMoto 800 MT", "VW T7",
+  ])
+    expect(partsVehicle(other), other).toBeNull();
 });
 
-it("offers no chain for a bike with a drive shaft, and no chain or axles for a car", () => {
+it("offers no chain for a bike with a drive shaft or a belt, and no chain or axles for a car", () => {
   expect(spotsOf(partsVehicle("BMW R 1300 GS"), "bike")).not.toContain("chain");
+  expect(spotsOf(partsVehicle("Vespa GTS 310"), "bike")).not.toContain("chain");
   expect(spotsOf(null, "bike")).toEqual([...SPOTS]);
   expect(spotsOf(partsVehicle("VW Golf 8"), "car")).toEqual([
     "headlight", "brake_front", "tyre_front", "oil_filter", "brake_rear", "tyre_rear",

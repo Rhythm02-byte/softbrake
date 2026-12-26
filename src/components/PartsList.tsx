@@ -114,7 +114,7 @@ export function PartNumbers({
           </p>
         )}
         {list?.otherPicture && <p className="text-note text-quiet">{t.otherPicture}</p>}
-        {spot?.startsWith("axle") && <p className="text-note text-quiet">{t.axle}</p>}
+        {spot?.startsWith("axle") && !list?.wheelsOnHub && <p className="text-note text-quiet">{t.axle}</p>}
         {list && parts.length === 0 && <p className="text-body">{t.missing}</p>}
         {list && parts.length > 0 && (
           <ul className="border-t border-line">
@@ -167,12 +167,12 @@ export function PartNumbers({
         )}
       </div>
       {list && (
-        <p className="max-w-[70ch] text-note">
+        <p className="max-w-[60ch] text-note">
           {year && otherYear(list, year) && `${t.otherYear} `}
           {t.catalogue(list.market, yearsOf(list))} {t.check}
         </p>
       )}
-      <p className="max-w-[70ch] text-note text-quiet">{t.independent(PARTS_CHECKED)}</p>
+      <p className="max-w-[60ch] text-note text-quiet">{t.independent(PARTS_CHECKED)}</p>
     </section>
   );
 }

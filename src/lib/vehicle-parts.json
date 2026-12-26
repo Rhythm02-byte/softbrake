@@ -1428,6 +1428,1228 @@
       ]
     },
     {
+      "name": "Vespa GTS 310",
+      "years": [
+        2025
+      ],
+      "market": "UK",
+      "without": [
+        "chain"
+      ],
+      "wheelsOnHub": true,
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1C000760",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38231-brakes-pipes-calipers-abs?machine_id=1679"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1C003293",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38202-forksteering-tube-steering-bearing-unit?machine_id=1679"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "1C006573",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38231-brakes-pipes-calipers-abs?machine_id=1679"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "56484R",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38223-rear-wheel?machine_id=1679"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Wheel screw",
+            "de": "Radschraube"
+          },
+          "number": "149104",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38224-front-wheel?machine_id=1679",
+          "note": {
+            "en": "This scooter's wheels are screwed to a hub, as on a car. The rear wheel uses the same screw.",
+            "de": "Bei diesem Roller sind die Räder an eine Nabe geschraubt, wie beim Auto. Hinten passt dieselbe Schraube."
+          }
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle nut",
+            "de": "Mutter der Vorderachse"
+          },
+          "number": "668001",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38202-forksteering-tube-steering-bearing-unit?machine_id=1679"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle nut",
+            "de": "Mutter der Hinterachse"
+          },
+          "number": "563728",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38223-rear-wheel?machine_id=1679"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "1D003883",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38197-headlight-indicators?machine_id=1679"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "82635R",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38192-flywheel-cover-oil-filter?machine_id=1679"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "1C006433",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38224-front-wheel?machine_id=1679"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "1C006434",
+          "source": "https://piaggio.genuine-parts-catalogue.com/diagram/38223-rear-wheel?machine_id=1679"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-12",
+            "de": "120/70-12"
+          },
+          "source": "https://wlassets.vespa.com/wlassets/vespa/master/tech_spec/2026/GTS-SuperTech/Vespa-GTS-SuperTech-310-tech-spec-EN/original/Vespa-GTS-SuperTech-310-tech-spec-EN.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "130/70-12",
+            "de": "130/70-12"
+          },
+          "source": "https://wlassets.vespa.com/wlassets/vespa/master/tech_spec/2026/GTS-SuperTech/Vespa-GTS-SuperTech-310-tech-spec-EN/original/Vespa-GTS-SuperTech-310-tech-spec-EN.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "1 disc, 220 mm",
+            "de": "1 Scheibe, 220 mm"
+          },
+          "source": "https://wlassets.vespa.com/wlassets/vespa/master/tech_spec/2026/GTS-SuperTech/Vespa-GTS-SuperTech-310-tech-spec-EN/original/Vespa-GTS-SuperTech-310-tech-spec-EN.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 220 mm",
+            "de": "1 Scheibe, 220 mm"
+          },
+          "source": "https://wlassets.vespa.com/wlassets/vespa/master/tech_spec/2026/GTS-SuperTech/Vespa-GTS-SuperTech-310-tech-spec-EN/original/Vespa-GTS-SuperTech-310-tech-spec-EN.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yamaha MT-07",
+      "years": [
+        2025
+      ],
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "5SL258050000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/FRONT-BRAKE-CALIPER/2025_82558-82558/30/0/88294"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "BAT2581T0000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/FRONT-BRAKE-CALIPER/2025_82558-82558/30/0/88294"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "5VX258060000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/REAR-BRAKE-CALIPER/2025_82558-82558/32/0/88294"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1RC2582W0000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/REAR-BRAKE-CALIPER/2025_82558-82558/32/0/88294"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "BLW251810000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/FRONT-WHEEL/2025_82558-82558/29/0/88294"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BME843000000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/HEADLIGHT/2025_82558-82558/42/0/88294"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1WDE34402000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/OIL-FILTER/2025_82558-82558/08/0/88294"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "941121781300",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/FRONT-WHEEL/2025_82558-82558/29/0/88294"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "941181780100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/REAR-WHEEL/2025_82558-82558/31/0/88294"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "94A402410800",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/MT/MTN690/REAR-WHEEL/2025_82558-82558/31/0/88294"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "180/55-17",
+            "de": "180/55-17"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 298 mm",
+            "de": "2 Scheiben, 298 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 245 mm",
+            "de": "1 Scheibe, 245 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yamaha MT-07",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "otherPicture": true,
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "1WS258050000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/FRONT-BRAKE-CALIPER/2020_81731-81731/30/0/87633"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "BAT2581T0000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/FRONT-BRAKE-CALIPER/2020_81731-81731/30/0/87633"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "5VX258060000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/REAR-BRAKE-CALIPER/2020_81731-81731/32/0/87633"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "1RC2582W0000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/REAR-BRAKE-CALIPER/2020_81731-81731/32/0/87633"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "3MA251811000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/FRONT-WHEEL/2020_81731-81731/29/0/87633"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BAT843000000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/HEADLIGHT/2020_81731-81731/42/0/87633"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "5GH134406100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2021/MT/MTN690/OIL-FILTER/2020_80451-80451/08/0/86269",
+          "note": {
+            "en": "For 2021 to 2024. In 2023 and 2024 several numbers exist, so ask a dealer to check your VIN.",
+            "de": "Für 2021 bis 2024. Für 2023 und 2024 gibt es mehrere Nummern, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "5GH134408000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2023/MT/MTN690/MAINTENANCE-PARTS/2020_80905-80905/01/0/86645",
+          "note": {
+            "en": "Only for model years 2023 and 2024. Several numbers exist, so ask a dealer to check your VIN.",
+            "de": "Nur für die Modelljahre 2023 und 2024. Es gibt mehrere Nummern, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1WDE34401000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/OIL-FILTER/2020_81731-81731/08/0/87633",
+          "note": {
+            "en": "Only for model year 2024. Several numbers exist, so ask a dealer to check your VIN.",
+            "de": "Nur für Modelljahr 2024. Es gibt mehrere Nummern, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "945824910800",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/MT/MTN690/REAR-WHEEL/2020_81731-81731/31/0/87633",
+          "note": {
+            "en": "For 2021 to 2024. In 2023 and 2024 several numbers exist, so ask a dealer to check your VIN.",
+            "de": "Für 2021 bis 2024. Für 2023 und 2024 gibt es mehrere Nummern, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "94A402110800",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2023/MT/MTN690/REAR-WHEEL/2020_80905-80905/32/0/86645",
+          "note": {
+            "en": "Only for model years 2023 and 2024. Several numbers exist, so ask a dealer to check your VIN.",
+            "de": "Nur für die Modelljahre 2023 und 2024. Es gibt mehrere Nummern, also Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "180/55-17",
+            "de": "180/55-17"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en.pdf"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 298 mm",
+            "de": "2 Scheiben, 298 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 245 mm",
+            "de": "1 Scheibe, 245 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Honda CB 750 Hornet",
+      "years": [
+        2023,
+        2024
+      ],
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "06455-MKP-DN1",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-BRAKE-CALIPER/105158/F12/2/48948"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front right",
+            "de": "Bremsscheibe vorn rechts"
+          },
+          "number": "45251-MKP-DN1",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-WHEEL/105158/F1440/2/48948"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front left",
+            "de": "Bremsscheibe vorn links"
+          },
+          "number": "45351-MKP-DN1",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-WHEEL/105158/F1440/2/48948"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "06435-MGS-D32",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/REAR-BRAKE-CALIPER/105158/F17/2/48948"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "43251-MKP-DN1",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/REAR-WHEEL/105158/F1940/2/48948"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "44301-MLB-D00",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-WHEEL/105158/F1440/2/48948"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle",
+            "de": "Hinterachse"
+          },
+          "number": "42301-MLB-D00",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/REAR-WHEEL/105158/F1940/2/48948"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "33100-MLB-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/HEADLIGHT/105158/F1/2/48948"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "15010-MKR-305",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Engine/OIL-FILTER--OIL-PAN--OIL-PUMP/105158/E14/1/48948"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "44711-MLB-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-WHEEL/105158/F1440/2/48948"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "44711-MKP-J04",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/FRONT-WHEEL/105158/F1440/2/48948"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "42711-MLB-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/REAR-WHEEL/105158/F1940/2/48948"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MLB-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/SWINGARM/105158/F32/2/48948"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MLB-D02",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/750-MOTO/HORNET/2024/CB750AP/Frame/SWINGARM/105158/F32/2/48948"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://www.honda.de/motorcycles/range/street/hornet/specifications-and-price.html"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "160/60-17",
+            "de": "160/60-17"
+          },
+          "source": "https://www.honda.de/motorcycles/range/street/hornet/specifications-and-price.html"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.honda.de/motorcycles/range/street/hornet/specifications-and-price.html"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 296 mm",
+            "de": "2 Scheiben, 296 mm"
+          },
+          "source": "https://www.honda.de/motorcycles/range/street/hornet/specifications-and-price.html"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 240 mm",
+            "de": "1 Scheibe, 240 mm"
+          },
+          "source": "https://www.honda.de/motorcycles/range/street/hornet/specifications-and-price.html"
+        }
+      ]
+    },
+    {
+      "name": "Yamaha Ténéré 700",
+      "years": [
+        2025
+      ],
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "BW3F58050000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2025_82582-82582/32/0/88319"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1WS2581T0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2025_82582-82582/32/0/88319"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "BW3F58060000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/MAINTENANCE-PARTS/2025_82582-82582/01/0/88319"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "BW32582W0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/REAR-BRAKE-CALIPER/2025_82582-82582/34/0/88319"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "BW3251810000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/FRONT-WHEEL/2025_82582-82582/31/0/88319"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BRLH43000100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/HEADLIGHT/2025_82582-82582/46/0/88319"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "5GH134409000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/MAINTENANCE-PARTS/2025_82582-82582/01/0/88319"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "94A402812200",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2025/TENERE/XTZ690/REAR-WHEEL/2025_82582-82582/33/0/88319"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "90/90-21",
+            "de": "90/90-21"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XTZ700/Factsheets/2025-XTZ700_en.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "150/70-18",
+            "de": "150/70-18"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XTZ700/Factsheets/2025-XTZ700_en.pdf"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XTZ700/Factsheets/2025-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 282 mm",
+            "de": "2 Scheiben, 282 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XTZ700/Factsheets/2025-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 245 mm",
+            "de": "1 Scheibe, 245 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XTZ700/Factsheets/2025-XTZ700_en.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yamaha Ténéré 700",
+      "years": [
+        2023,
+        2024
+      ],
+      "otherPicture": true,
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "BW3F58050000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2020_81697-81697/31/0/87622"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1WS2581T0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2020_81697-81697/31/0/87622"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "BW3F58060000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/MAINTENANCE-PARTS/2020_81697-81697/01/0/87622"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "BW32582W0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/REAR-BRAKE-CALIPER/2020_81697-81697/33/0/87622"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "BW3251810000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/FRONT-WHEEL/2020_81697-81697/30/0/87622"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BAGH43000000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/HEADLIGHT/2020_81697-81697/45/0/87622",
+          "note": {
+            "en": "Other versions of this bike have another number, so ask a dealer to check your VIN.",
+            "de": "Andere Ausführungen dieses Motorrads haben eine andere Nummer. Lass deine Fahrgestellnummer beim Händler prüfen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1WDE34401000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/MAINTENANCE-PARTS/2020_81697-81697/01/0/87622",
+          "note": {
+            "en": "For model year 2023. Other versions of this bike have another number, so ask a dealer to check your VIN.",
+            "de": "Für Modelljahr 2023. Andere Ausführungen dieses Motorrads haben eine andere Nummer. Lass deine Fahrgestellnummer beim Händler prüfen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1WDE34402000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/OIL-FILTER/2020_81697-81697/09/0/87622",
+          "note": {
+            "en": "Only for model year 2024. Other versions of this bike have another number, so ask a dealer to check your VIN.",
+            "de": "Nur für Modelljahr 2024. Andere Ausführungen dieses Motorrads haben eine andere Nummer. Lass deine Fahrgestellnummer beim Händler prüfen."
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "9458X1812200",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2024/TENERE/XTZ690/REAR-WHEEL/2020_81697-81697/32/0/87622",
+          "note": {
+            "en": "Other versions of this bike have another number, so ask a dealer to check your VIN.",
+            "de": "Andere Ausführungen dieses Motorrads haben eine andere Nummer. Lass deine Fahrgestellnummer beim Händler prüfen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "90/90-21",
+            "de": "90/90-21"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XTZ700/Factsheets/2024-XTZ700_en.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "150/70-18",
+            "de": "150/70-18"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XTZ700/Factsheets/2024-XTZ700_en.pdf"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XTZ700/Factsheets/2024-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 282 mm",
+            "de": "2 Scheiben, 282 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XTZ700/Factsheets/2024-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 245 mm",
+            "de": "1 Scheibe, 245 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XTZ700/Factsheets/2024-XTZ700_en.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yamaha Ténéré 700",
+      "years": [
+        2021,
+        2022
+      ],
+      "otherPicture": true,
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "BW3F58050000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2020_80706-80706/30/0/86457"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "1WS2581T0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/FRONT-BRAKE-CALIPER/2020_80706-80706/30/0/86457"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "BW3F58060000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/REAR-BRAKE-CALIPER/2020_80706-80706/32/0/86457"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "BW32582W0100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/REAR-BRAKE-CALIPER/2020_80706-80706/32/0/86457"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "BW3251810000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/FRONT-WHEEL/2020_80706-80706/29/0/86457"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "1WDE34401000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/OIL-FILTER/2020_80706-80706/08/0/86457",
+          "note": {
+            "en": "Other versions of this bike have another number, so ask a dealer to check your VIN.",
+            "de": "Andere Ausführungen dieses Motorrads haben eine andere Nummer. Lass deine Fahrgestellnummer beim Händler prüfen."
+          }
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "9411518X0000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/REAR-WHEEL/2020_80706-80706/31/0/86457"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "945824912200",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/REAR-WHEEL/2020_80706-80706/31/0/86457"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BW3H43000000",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2021/TENERE/XTZ690/HEADLIGHT/2020_80456-80456/44/0/86277",
+          "note": {
+            "en": "Only for model year 2021.",
+            "de": "Nur für Modelljahr 2021."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "BW3H43000100",
+          "source": "https://www.bike-parts-yam.com/yamaha-motorcycle/700-MOTO/2022/TENERE/XTZ690/HEADLIGHT/2020_80706-80706/44/0/86457",
+          "note": {
+            "en": "Only for model year 2022.",
+            "de": "Nur für Modelljahr 2022."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "90/90-21",
+            "de": "90/90-21"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/XTZ700/Factsheets/2022-XTZ700_en.pdf"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "150/70-18",
+            "de": "150/70-18"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/XTZ700/Factsheets/2022-XTZ700_en.pdf"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlight",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/XTZ700/Factsheets/2022-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 282 mm",
+            "de": "2 Scheiben, 282 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/XTZ700/Factsheets/2022-XTZ700_en.pdf"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 245 mm",
+            "de": "1 Scheibe, 245 mm"
+          },
+          "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/XTZ700/Factsheets/2022-XTZ700_en.pdf"
+        }
+      ]
+    },
+    {
+      "name": "CFMoto 450 MT",
+      "years": [
+        2026
+      ],
+      "market": "Malaysia",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "6GUV-0811A0-6000",
+          "source": "https://cfmoto.com.my/parts/450mt-x/brake-system"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "6AQV-080001-1000-M1",
+          "source": "https://cfmoto.com.my/parts/450mt-x/brake-system"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "A000-0801D0",
+          "source": "https://cfmoto.com.my/parts/450mt-x/brake-system"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "6NQV-080006-2600",
+          "source": "https://cfmoto.com.my/parts/450mt-x/brake-system"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "6AQV-070003-1001",
+          "source": "https://cfmoto.com.my/parts/450mt-x/front-wheel"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle",
+            "de": "Hinterachse"
+          },
+          "number": "6AQV-110007-6000",
+          "source": "https://cfmoto.com.my/parts/450mt-x/rear-wheel"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle nut",
+            "de": "Mutter der Hinterachse"
+          },
+          "number": "6AQV-060006-1000-M1",
+          "source": "https://cfmoto.com.my/parts/450mt-x/rear-wheel"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "6AQV-160110-6001",
+          "source": "https://cfmoto.com.my/parts/450mt-x/lights"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "0700-070200-00001",
+          "source": "https://cfmoto.com.my/parts/450mt-x/oil-pump"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "SH-30705-2105",
+          "source": "https://cfmoto.com.my/parts/450mt-x/front-wheel"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "SH-30705-1807",
+          "source": "https://cfmoto.com.my/parts/450mt-x/rear-wheel"
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "3120958",
+          "source": "https://cfmoto.com.my/parts/450mt-x/rear-wheel"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "90/90-21",
+            "de": "90/90-21"
+          },
+          "source": "https://cfmoto.eu/motorcycles/450mt/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "140/70-18",
+            "de": "140/70-18"
+          },
+          "source": "https://cfmoto.eu/motorcycles/450mt/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "1 disc, 320 mm",
+            "de": "1 Scheibe, 320 mm"
+          },
+          "source": "https://cfmoto.eu/motorcycles/450mt/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 240 mm",
+            "de": "1 Scheibe, 240 mm"
+          },
+          "source": "https://cfmoto.eu/motorcycles/450mt/"
+        }
+      ]
+    },
+    {
       "name": "VW Golf 8",
       "years": [
         2020,

@@ -1,4 +1,4 @@
-// Finds the picture for the vehicle a rider names. The ten in real-vehicles.ts have a model of their
+// Finds the picture for the vehicle a rider names. The ones in real-vehicles.ts have a model of their
 // own. For any other name we only work out whether it is a motorcycle or a car, and the page says
 // which vehicle the picture shows instead.
 import { findRealVehicle } from "./real-vehicles";

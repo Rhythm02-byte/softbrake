@@ -160,7 +160,7 @@ describe("find_parts", () => {
     expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which vehicle");
     call.tools.set_vehicle({ name: "BMW R 1300 GS" });
     expect(JSON.parse(call.tools.find_parts({ part: "tyre_rear" })).error).toContain("no numbers");
-    call.tools.set_vehicle({ name: "Yamaha MT-07" });
+    call.tools.set_vehicle({ name: "Yamaha MT-09" });
     expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("Never guess");
     expect(JSON.parse(call.tools.find_parts({ part: "wing" })).error).toContain("Unknown part");
     expect(app.onParts).not.toHaveBeenCalled();
