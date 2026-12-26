@@ -1,3 +1,4 @@
+import { answerOrError } from "@/lib/answer";
 import { ticketStore } from "@/lib/tickets";
 
 const MAX_LENGTH = 200;
@@ -10,7 +11,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!vehicle || vehicle.length > MAX_LENGTH) {
     return Response.json({ error: `vehicle must be 1 to ${MAX_LENGTH} characters` }, { status: 400 });
   }
-  return ticketStore().setVehicle(id, vehicle)
-    ? Response.json({ ok: true })
-    : Response.json({ error: "no such ticket" }, { status: 404 });
+  return answerOrError("save the vehicle", () =>
+    ticketStore().setVehicle(id, vehicle)
+      ? Response.json({ ok: true })
+      : Response.json({ error: "no such ticket" }, { status: 404 }),
+  );
 }
