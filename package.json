@@ -11,6 +11,7 @@
     "test": "vitest run",
     "eval": "next build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate.mjs",
     "demo": "next build && node scripts/record_demo.mjs",
+    "demo:video": "next build && node scripts/record_video.mjs",
     "voice:times": "node --env-file-if-exists=.env.local scripts/voice_times.mjs",
     "postinstall": "node scripts/patch_elevenlabs.mjs",
     "agent:setup": "node --env-file=.env.local scripts/setup_agent.mjs"

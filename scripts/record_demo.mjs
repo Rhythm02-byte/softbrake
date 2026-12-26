@@ -13,7 +13,7 @@ const EARLIER = [
   "The map keeps sending me down a road that is closed.",
   "Could you add a dark mode to the app?",
 ];
-const PROBLEM = "My front brake feels soft when I pull the lever.";
+const PROBLEM = "The brake pedal feels soft and goes down too far.";
 const FRAME_MS = 125;
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -32,7 +32,7 @@ async function main() {
 
   const browser = await chromium.launch({ channel: "chrome" });
   cleanups.unshift(() => browser.close());
-  const frames = mkdtempSync(join(tmpdir(), "rider-frames-"));
+  const frames = mkdtempSync(join(tmpdir(), "softbrake-frames-"));
   cleanups.push(() => rmSync(frames, { recursive: true, force: true }));
 
   async function open(path, width) {
@@ -49,7 +49,7 @@ async function main() {
   const support = await open("/dashboard", 1030);
   await rider.locator("canvas").waitFor();
   await support.getByText("Choose a report").waitFor();
-  await pause(2500); // the bike appears
+  await pause(2500); // the picture appears
 
   // Both windows side by side, picture by picture, with the real time between them.
   let recording = true;
@@ -68,8 +68,12 @@ async function main() {
   })();
 
   await pause(1000);
+  await rider.getByRole("button", { name: "Car", exact: true }).click();
+  await rider.getByLabel("Model", { exact: true }).selectOption("golf");
+  await pause(1500);
   await rider.locator("textarea").pressSequentially(PROBLEM, { delay: 35 });
   await rider.locator("button[type=submit]").click();
+  await rider.evaluate(() => scrollTo({ top: 0, behavior: "smooth" })); // back to the picture
   await rider.getByRole("heading", { name: "A person is taking over" }).waitFor({ timeout: 20_000 });
   await support.getByText("1 rider is waiting for a person").waitFor({ timeout: 5000 });
   await pause(2500); // the camera turns to the part

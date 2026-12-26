@@ -6,9 +6,11 @@ Support for motorcycle riders and car drivers who break down and can't type a ti
 
 **Status:** the typed flow, the 3D pictures and the dashboard work, and the typed flow is measured below. The voice agent has filed reports in **three short real calls**, two in English and one in German, all about a motorcycle. The ten planned test calls and a first call about a car are still to do.
 
-![A rider types that the front brake feels soft. Both brakes turn red on the 3D bike, red lines lead to the label "Brakes", and the report appears at the top of the support dashboard.](docs/demo.gif)
+[![A driver picks a VW Golf and types that the brake pedal feels soft. The brakes turn red on the 3D car, red lines lead to the label "Brakes", and the report appears at the top of the support dashboard.](docs/demo.gif)](docs/demo.mp4)
 
-*The real app at real speed, sorted by Llama 3.1 8B on a Mac. The rider's phone is on the left, the support dashboard on the right. Recorded before cars were added.*
+**[Watch the feature tour (video, 1 minute, no sound)](docs/demo.mp4):** the vehicles, the turning view, the parts with their numbers, a typed report and the dashboard.
+
+*Both show the real app at real speed, with reports sorted by Llama 3.1 8B on a Mac. In the animation, the driver's phone is on the left and the support dashboard on the right. The voice agent is not shown.*
 
 ## The problem
 
@@ -76,6 +78,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 | `npm test` | 424 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
+| `npm run demo:video` | Records the feature tour again; needs the same |
 
 ## Privacy and rider safety
 

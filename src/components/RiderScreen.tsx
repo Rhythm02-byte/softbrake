@@ -278,8 +278,9 @@ export function RiderScreen() {
         </footer>
       </div>
 
-      {/* During a call only what the rider asked Nico for: they must not need the screen. */}
-      {list && (!inCall || spot) && (
+      {/* During a call only what the rider asked Nico for: they must not need the screen. After a report
+          too: the full list would push the label of the affected part off a wide screen. */}
+      {list && (spot || (!inCall && state.step !== "done")) && (
         <div className="pt-8 lg:pt-0 lg:pr-8">
           <PartNumbers list={list} year={spoken?.year ?? ""} spot={spot} lang={lang} />
         </div>
