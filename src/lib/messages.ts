@@ -31,7 +31,8 @@ const en = {
   vehicleType: "Model",
   kinds: { bike: "Motorcycle", car: "Car" },
   noPicture: "The 3D picture can't be shown on this device.",
-  emergency: "Someone hurt or in danger? Call 112.",
+  // "\u00a0" keeps the number and its verb on one line.
+  emergency: "Someone hurt or in danger? Call\u00a0112.",
   example: (name: string) => `The picture shows a ${name}.`,
   parts: {
     title: "Pick a part",
@@ -106,7 +107,7 @@ export const MESSAGES: Record<Lang, typeof en> = {
     kinds: { bike: "Motorrad", car: "Auto" },
     noPicture: "Das 3D-Bild kann auf diesem Gerät nicht angezeigt werden.",
     example: (name: string) => `Das Bild zeigt: ${name}.`,
-    emergency: "Jemand ist verletzt oder in Gefahr? Ruf die 112 an.",
+    emergency: "Jemand ist verletzt oder in Gefahr? Ruf die\u00a0112\u00a0an.",
     parts: {
       title: "Wähle ein Teil",
       noList: (name: string) => `Für ${name} haben wir keine Teileliste. Ein Händler findet Teile mit deiner Fahrgestellnummer.`,

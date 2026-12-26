@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   Component,
   Suspense,
+  use,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -30,6 +31,7 @@ import {
 } from "three";
 import { distanceOut, fitCamera } from "@/lib/framing";
 import { messagesFor, type Lang } from "@/lib/messages";
+import { earlyModelFile } from "@/lib/model-file";
 import { SPOT_NAMES, spotOf, type Spot } from "@/lib/vehicle-parts";
 import { describeParts, type Part } from "@/lib/parts";
 import type { Kind, Vehicle } from "@/lib/vehicles";
@@ -217,7 +219,8 @@ function Scene({
   onSpot?: (spot: Spot) => void;
   turn: Ref<Turn>;
 } & Overlay) {
-  const { scene } = useGLTF(vehicle.model, false, false);
+  const early = earlyModelFile(vehicle.model);
+  const { scene } = useGLTF(early ? use(early) : vehicle.model, false, false);
   const { kind, paint } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene, paint), [scene, paint]);
   return (
@@ -673,8 +676,14 @@ export function BikeViewer({
             </Canvas>
           </PictureBoundary>
         </div>
-        {/* Without dragging too: for keyboards, and for hands that can't drag. */}
-        <div className="absolute right-0 bottom-0 z-20 flex items-center bg-background text-note text-quiet">
+        {/* Without dragging too: for keyboards, and for hands that can't drag. The lines of a report run
+            down to a label below the picture, so then the buttons are at the top, out of their way. Behind them the picture fades out softly:
+            a solid background would cut off the shadow. */}
+        <div
+          className={`absolute right-0 isolate z-20 flex items-center text-note text-quiet before:absolute before:inset-x-0 before:inset-y-2 before:-z-10 before:bg-background before:blur-md ${
+            chosen || highlight.length === 0 ? "bottom-0" : beside ? "top-0 lg:top-auto lg:bottom-0" : "top-0"
+          }`}
+        >
           <TurnButton label={t.turnLeft} arrow="M20 12H4m6-6-6 6 6 6" onClick={() => turn.current?.(TURN_STEP)} />
           {marked.length === 0 && <span className="px-2">{t.dragToTurn}</span>}
           <TurnButton label={t.turnRight} arrow="M4 12h16m-6-6 6 6-6 6" onClick={() => turn.current?.(-TURN_STEP)} />
@@ -686,7 +695,11 @@ export function BikeViewer({
       >
         {chosen && (
           <span ref={caption}>
-            <a href="#parts" className="underline decoration-1 underline-offset-4 lg:no-underline">
+            {/* 44px high to tap; the negative margin keeps the text where it was. */}
+            <a
+              href="#parts"
+              className="-my-2 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 lg:no-underline"
+            >
               {SPOT_NAMES[chosen][lang]}
             </a>
           </span>

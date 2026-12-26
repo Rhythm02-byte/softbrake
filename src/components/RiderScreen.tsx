@@ -8,6 +8,7 @@ import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
 import { fittingVersions, partsVehicle, partsVersions, specAt, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
+import { fetchModelEarly } from "@/lib/model-file";
 import { describeParts, type Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
 import { matchVehicle } from "@/lib/vehicle-match";
@@ -19,6 +20,8 @@ const BikeViewer = dynamic(() => import("./BikeViewer").then((module) => module.
   ssr: false,
   loading: () => <div className="mb-10 h-[40svh] min-h-60 lg:mb-0 lg:h-full lg:min-h-120" />,
 });
+
+if (typeof window !== "undefined") fetchModelEarly(DEFAULT_VEHICLE.model);
 
 type State =
   | { step: "typing" | "sending" | "failed" }
@@ -161,12 +164,15 @@ export function RiderScreen() {
       <div className="relative lg:h-[68svh] lg:min-h-120">
         {/* Only before a report: during a call the rider must not need the screen. */}
         {!inCall && (state.step === "typing" || state.step === "failed") && (
-          <div className="absolute inset-x-0 top-0 z-20">
+          // A close-up fills the picture up to its top edge, so there it fades out behind the menu.
+          <div
+            className={`absolute inset-x-0 top-0 z-20 ${spot ? "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-20 before:bg-linear-to-b before:from-background before:from-55% before:to-transparent" : ""}`}
+          >
             <VehiclePicker vehicle={vehicle} lang={lang} onChange={onPick} />
           </div>
         )}
         {spoken && (inCall || state.step === "done") && (
-          <p aria-live="polite" className="absolute inset-x-0 top-0 z-20 text-body font-semibold break-words">
+          <p aria-live="polite" className="absolute inset-x-0 top-0 z-20 pr-24 text-body font-semibold break-words lg:pr-0">
             {[spoken.name, spoken.year].filter(Boolean).join(", ")}
             {spoken.name !== vehicle.name && (
               <span className="block text-note font-normal text-quiet">{t.example(vehicle.name)}</span>
