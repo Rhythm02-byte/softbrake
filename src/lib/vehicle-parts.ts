@@ -91,6 +91,13 @@ export function fittingVersions(spoken: string, year: string): PartsVehicle[] {
 
 export const versionName = (list: PartsVehicle, lang: Lang) => list.version?.[lang] ?? yearsOf(list);
 
+/** The vehicle as support reads it on a report: name, the year the rider said, the version they picked. */
+export function vehicleText(name: string, year = "", version?: PartsVehicle | null): string {
+  // A said year is more exact than the years of a version. A version's own name adds to it.
+  const picked = version && (version.version || !year) ? versionName(version, "en") : "";
+  return [name, year, picked].filter(Boolean).join(", ");
+}
+
 /** A car's wheels sit on hubs, and its engine drives them without a chain. */
 const BIKES_ONLY: readonly Spot[] = ["axle_front", "axle_rear", "chain"];
 

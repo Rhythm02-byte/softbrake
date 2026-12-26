@@ -5,6 +5,9 @@ test("a rider's report arrives and support works through it", async ({ page, isM
   const text = unique("My front brake feels soft");
   await openWithPicture(page);
   await page.getByRole("combobox", { name: "Model", exact: true }).selectOption("Kawasaki Z 900");
+  const other = page.getByRole("group", { name: "Model year" }).locator('[aria-pressed="false"]');
+  const years = (await other.textContent())!;
+  await other.click();
   const saved = page.waitForResponse((response) => response.url().endsWith("/vehicle"));
   await report(page, text);
   await saved;
@@ -13,7 +16,7 @@ test("a rider's report arrives and support works through it", async ({ page, isM
   const row = page.getByRole("button", { name: text });
   await row.click();
   const detail = page.getByRole("article");
-  await expect(detail.getByText("Kawasaki Z 900")).toBeVisible();
+  await expect(detail.getByText(`Kawasaki Z 900, ${years}`)).toBeVisible();
   await expect(detail.getByText("Brakes", { exact: true })).toBeVisible();
 
   await detail.getByRole("button", { name: "Pick up" }).click();

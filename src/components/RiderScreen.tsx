@@ -6,7 +6,7 @@ import { PartNumbers, PartsList } from "./PartsList";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
-import { fittingVersions, partsVehicle, partsVersions, specAt, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
+import { fittingVersions, partsVehicle, partsVersions, specAt, vehicleText, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { fetchModelEarly } from "@/lib/model-file";
 import { describeParts, type Part } from "@/lib/parts";
@@ -79,8 +79,8 @@ export function RiderScreen() {
       const reply = await sendReport(text);
       show(reply);
       // Only a real choice is saved: the picture the page starts with says nothing about the rider.
-      if (picked) {
-        saveVehicle(reply.ticket_id, vehicleName).catch((error) =>
+      if (picked || spoken || version) {
+        saveVehicle(reply.ticket_id, vehicleText(vehicleName, spoken?.year, version)).catch((error) =>
           console.error("Vehicle not saved:", error),
         );
       }

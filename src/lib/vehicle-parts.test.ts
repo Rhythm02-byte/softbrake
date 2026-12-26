@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ebaySearch, fittingVersions, otherYear, partsAt, partsVehicle, PARTS_LISTS, partsVersions, SPOTS, spotOf, spotsOf, yearsOf } from "./vehicle-parts";
+import { ebaySearch, fittingVersions, otherYear, partsAt, partsVehicle, PARTS_LISTS, partsVersions, SPOTS, spotOf, spotsOf, vehicleText, yearsOf } from "./vehicle-parts";
 import { VEHICLES } from "./vehicles";
 
 const kindOf = (name: string) => VEHICLES.find((vehicle) => vehicle.name === name)!.kind;
@@ -141,5 +141,24 @@ describe("the versions of one vehicle", () => {
 
   it("stay possible when the catalogue names no year", () => {
     expect(fittingVersions("BMW R 1300 GS", "2025")).toHaveLength(1);
+  });
+});
+
+describe("the vehicle on a report", () => {
+  const [newest, older] = partsVersions("Kawasaki Z 900");
+
+  it("names the version the rider picked", () => {
+    expect(vehicleText("Kawasaki Z 900", "", older)).toBe("Kawasaki Z 900, 2021–2024");
+    expect(vehicleText("BMW X1", "", partsVersions("BMW X1")[1])).toBe("BMW X1, Old X1 (F48), until August 2022");
+  });
+
+  it("keeps the exact year if the rider said one", () => {
+    expect(vehicleText("Kawasaki Z 900", "2025", newest)).toBe("Kawasaki Z 900, 2025");
+    expect(vehicleText("BMW X1", "2022", partsVersions("BMW X1")[0])).toBe("BMW X1, 2022, New X1 (U11), from autumn 2022");
+  });
+
+  it("adds nothing if neither is known", () => {
+    expect(vehicleText("BMW R 1300 GS")).toBe("BMW R 1300 GS");
+    expect(vehicleText("BMW R 1300 GS", "", null)).toBe("BMW R 1300 GS");
   });
 });
