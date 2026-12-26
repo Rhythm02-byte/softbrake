@@ -22,6 +22,10 @@ export function partsFor(category: Category, safetyTerms: readonly string[] = []
   return fromTerms.length > 0 ? [...new Set(fromTerms)] : byCategory[category];
 }
 
+/** True for the front and the rear one of the same thing, such as the two brakes. */
+export const isOtherEnd = (a: Part, b: Part) =>
+  a !== b && data.pairs.some(({ parts }) => parts.includes(a) && parts.includes(b));
+
 /** Triage can't tell front from rear, so both brakes together read "Brakes", not two findings. */
 export function describeParts(parts: readonly Part[], lang: Lang, kind: Kind = "bike"): string {
   const labels = kind === "car" ? { ...PART_LABELS, ...CAR_LABELS } : PART_LABELS;

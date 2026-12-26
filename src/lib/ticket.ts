@@ -10,9 +10,14 @@ export type TranscriptLine = {
   at?: string;
 };
 
-export type NewTicket = TriageOutcome & { text: string; parts: Part[] };
+export type NewTicket = TriageOutcome & {
+  /** Chosen by the rider's browser, so that a report sent twice is saved once. */
+  id?: string;
+  text: string;
+  parts: Part[];
+};
 
-export type Ticket = NewTicket & {
+export type Ticket = Omit<NewTicket, "id"> & {
   id: string;
   created_at: string;
   status: Status;

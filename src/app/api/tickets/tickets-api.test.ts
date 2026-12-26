@@ -100,3 +100,25 @@ describe("POST /api/tickets/[id]/transcript", () => {
     expect((await transcript(newTicket(), body)).status).toBe(400);
   });
 });
+
+describe("when the database fails", () => {
+  afterEach(() => void vi.restoreAllMocks());
+
+  it.each([
+    ["the list", "list", () => GET()],
+    ["a status change", "move", (id: string) => patch(id, { from: "open", to: "picked_up" })],
+    ["a transcript", "setTranscript", (id: string) => transcript(id, { lines: [] })],
+    ["a vehicle", "setVehicle", (id: string) => saveVehicle(request("POST", { vehicle: "x" }), at(id))],
+  ] as const)("answers %s with a JSON error and logs why", async (_name, method, call) => {
+    const id = newTicket();
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const reason = new Error("database is locked");
+    vi.spyOn(ticketStore(), method).mockImplementation(() => {
+      throw reason;
+    });
+    const response = await call(id);
+    expect(response.status).toBe(500);
+    expect((await response.json()).error).toMatch(/^could not /);
+    expect(log).toHaveBeenCalledWith(expect.any(String), reason);
+  });
+});

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openWithPicture, problemBox, report } from "./helpers";
+import { openWithPicture, problemBox, report, unique } from "./helpers";
 
 const heading = (page: Page, name: string) => page.getByRole("heading", { level: 1, name });
 
@@ -7,11 +7,11 @@ test.describe("choosing", () => {
   test.beforeEach(({ page }) => openWithPicture(page));
 
   test("the language buttons switch every text", async ({ page }) => {
-    await page.getByRole("button", { name: "Deutsch (DE)" }).click();
+    await page.getByRole("button", { name: /Deutsch$/ }).click();
     await expect(heading(page, "Was stimmt mit deinem Motorrad nicht?")).toBeVisible();
     await expect(page.getByRole("button", { name: "Mit Nico sprechen" })).toBeVisible();
     await expect(page.locator("main")).toHaveAttribute("lang", "de");
-    await page.getByRole("button", { name: "English (EN)" }).click();
+    await page.getByRole("button", { name: /English$/ }).click();
     await expect(heading(page, "What's wrong with your bike?")).toBeVisible();
   });
 
@@ -106,11 +106,16 @@ test.describe("typing a report", () => {
   test("a safety problem goes to a person and shows the part", async ({ page }) => {
     await report(page, "My front brake feels soft");
     await expect(heading(page, "A person is taking over")).toBeVisible();
-    await expect(page.getByText("Affected: Brakes").filter({ visible: true })).toHaveCount(1);
+    await expect(page.getByText("Affected: Front brake").filter({ visible: true })).toHaveCount(1);
     await expect(page.getByRole("button", { name: "Talk to Nico" })).toBeHidden();
     await page.getByRole("button", { name: "Report another problem" }).click();
     await expect(heading(page, "What's wrong with your bike?")).toBeVisible();
     await expect(problemBox(page)).toHaveValue("");
+  });
+
+  test("without front or rear both brakes are marked", async ({ page }) => {
+    await report(page, "My brakes feel soft");
+    await expect(page.getByText("Affected: Brakes").filter({ visible: true })).toHaveCount(1);
   });
 
   for (const [text, title] of [
@@ -145,6 +150,18 @@ test.describe("typing a report", () => {
     await expect(problemBox(page)).toHaveValue("I can't change my password");
     await page.getByRole("button", { name: "Send", exact: true }).click();
     await expect(heading(page, "Your report is with support")).toBeVisible();
+  });
+
+  test("a report that was saved, but not answered, is not saved twice", async ({ page }) => {
+    const text = unique("I can't change my password");
+    // The server gets the first report, but its answer never reaches the rider.
+    await page.route("**/api/triage", async (route) => { await route.fetch(); await route.abort(); }, { times: 1 });
+    await report(page, text);
+    await expect(heading(page, "Your report was not sent")).toBeVisible();
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(heading(page, "Your report is with support")).toBeVisible();
+    const { tickets } = await (await page.request.get("/api/tickets")).json();
+    expect(tickets.filter((ticket: { text: string }) => ticket.text === text)).toHaveLength(1);
   });
 
   test("it works with the keyboard alone", async ({ page }) => {
@@ -192,6 +209,19 @@ test.describe("the call button", () => {
     await page.getByRole("button", { name: "End call" }).click();
     await expect(problemBox(page)).toBeVisible();
   });
+});
+
+test("the server takes a report that is sent while the page closes", async ({ page }) => {
+  // A call needs ElevenLabs, so this sends the report in the same way as sendLastReport.
+  const text = unique("My front brake feels soft");
+  await page.goto("/");
+  await page.evaluate((text) => {
+    addEventListener("pagehide", () => {
+      navigator.sendBeacon("/api/triage", new Blob([JSON.stringify({ text })], { type: "application/json" }));
+    });
+  }, text);
+  await page.goto("/dashboard");
+  await expect(page.getByRole("button", { name: text })).toBeVisible();
 });
 
 test.describe("a German browser", () => {

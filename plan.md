@@ -165,12 +165,12 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 
 ## 8. Risks and limits
 
-- **Front or rear is not told apart:** the triage service only reports "brakes" or "tyres", so "my front brake" highlights both brakes.
+- **Front or rear comes from a word list:** the triage service only reports "brakes" or "tyres". The app marks one end if the rider's words clearly name it (`src/lib/which-end.ts`). Misspelled or unusual wording marks both.
 - **Wrong part for unusual wording:** "nothing happens when I pull the front lever" reaches a person, but the app highlights the connection unit, because the sentence never says "brake". On a call the agent can correct it with `show_part`; typed reports can't.
 - **No login on the dashboard:** anyone who can open the app can read and change tickets, including others on the same Wi-Fi. Fine for invented test data on your own machine. Add a login before putting the app online.
 - **Cloud voice:** voice and transcripts leave the machine. Stated in the UI and README; invented test data only.
 - **ElevenLabs costs:** the free plan has 15 call minutes a month; the language model is billed separately from the same credits (checked 2026-12-25). Calls are capped at 3 minutes, 20 a day, one at a time. Use typed mode for most development.
-- **Closing the page during a call:** a report the agent has not filed yet is lost. Hanging up or losing the connection is covered.
+- **Closing the page during a call:** the app sends the rider's words if nothing is filed yet, but without the vehicle or the transcript. Tested without a real call. If the browser crashes or the phone is offline, an unfiled report is lost. Hanging up or losing the connection is covered.
 - **Local model speed:** median 2.5 s per ticket on the triage service. The agent should say a short holding line ("one moment, I'm checking that") while waiting.
 - **Keyword safety net:** misses misspellings and unknown phrasings (documented in `llm-ticket-triage`). The manual voice log should include at least one unusual phrasing.
 - **Not for use while riding:** the app is for use when stopped or through a helmet intercom.

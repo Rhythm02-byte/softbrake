@@ -49,11 +49,13 @@ export class TicketStore {
     }
   }
 
+  /** Saves a report. If its id is already there, the first one stays as it is and is returned. */
   create(ticket: NewTicket): Ticket {
-    const id = randomUUID();
+    const id = ticket.id ?? randomUUID();
     this.db
       .prepare(
-        "INSERT INTO tickets (id, created_at, text, route, parts, triage) VALUES (?, ?, ?, ?, ?, ?)",
+        `INSERT INTO tickets (id, created_at, text, route, parts, triage) VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT (id) DO NOTHING`,
       )
       .run(
         id,

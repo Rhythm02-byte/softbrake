@@ -6,20 +6,27 @@ const PORT = 3210;
 const RUNNING = process.env.BROWSER_TESTS_URL;
 
 // The full Chromium draws 3D on the graphics card. Playwright's default, a smaller one, does not.
-const chromium = { channel: "chromium" };
+// GitHub's machines have none, so there the processor draws it.
+const chromium = {
+  channel: "chromium",
+  ...(process.env.CI && { launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } }),
+};
 
 const SIZED = ["layout.pw.ts", "edges.pw.ts"];
+// The same rules on the same page give the same answer in every browser, so two sizes of Chromium are enough.
+const RULES = ["access.pw.ts"];
 
 // Files end in .pw.ts, so that Vitest does not pick them up.
 export default defineConfig({
   testDir: "browser-tests",
   testMatch: "*.pw.ts",
   fullyParallel: true,
-  workers: 3, // each draws a 3D vehicle; more of them slow each other down
+  workers: process.env.CI ? 2 : 3, // each draws a 3D vehicle; more of them slow each other down
   retries: 0, // a test that fails only sometimes is a problem to look at, not to hide
   forbidOnly: !!process.env.CI,
-  timeout: 45_000,
-  expect: { timeout: 10_000 },
+  // Without a graphics card, one test that shows all vehicles takes over 45 seconds.
+  timeout: process.env.CI ? 180_000 : 45_000,
+  expect: { timeout: process.env.CI ? 30_000 : 10_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: RUNNING || `http://localhost:${PORT}`,
@@ -31,9 +38,9 @@ export default defineConfig({
   // These files set their own widths, so the phones would only repeat them.
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], ...chromium } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
-    { name: "iphone", testIgnore: SIZED, use: { ...devices["iPhone 15"] } },
+    { name: "firefox", testIgnore: RULES, use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", testIgnore: RULES, use: { ...devices["Desktop Safari"] } },
+    { name: "iphone", testIgnore: [...SIZED, ...RULES], use: { ...devices["iPhone 15"] } },
     { name: "pixel", testIgnore: SIZED, use: { ...devices["Pixel 7"], ...chromium } },
   ],
   webServer: RUNNING ? undefined : {

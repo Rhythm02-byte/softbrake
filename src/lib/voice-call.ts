@@ -3,7 +3,7 @@
 // Safety does not depend on the voice agent: tickets, highlights and escalation come from
 // /api/triage, and if a call ends before the agent filed a report, the app files it.
 import { fittingVersions, otherYear, partsAt, PARTS_LISTS, partsVersions, SPOTS, versionName, type Spot } from "./vehicle-parts";
-import { PARTS, type Part } from "./parts";
+import { isOtherEnd, PARTS, type Part } from "./parts";
 import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
 
@@ -17,6 +17,8 @@ export type AskedParts = { spot: Spot };
 
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
+  /** Sends a report while the page closes, without waiting for an answer. */
+  sendLast: (text: string) => void;
   escalate: (ticketId: string) => Promise<unknown>;
   saveTranscript: (ticketId: string, lines: TranscriptLine[]) => Promise<unknown>;
   saveVehicle: (ticketId: string, vehicle: string) => Promise<unknown>;
@@ -43,6 +45,7 @@ const asText = (value: unknown) => (typeof value === "string" ? value.trim() : "
 
 export function createCall({
   send,
+  sendLast,
   escalate,
   saveTranscript,
   saveVehicle,
@@ -58,9 +61,11 @@ export function createCall({
   let saving: Promise<unknown> = Promise.resolve();
   let shown: TriageReply | null = null;
   let named: Part | null = null;
+  let namedSinceReport = false;
   let vehicle: SpokenVehicle | null = null;
   let latestTicket: string | null = null;
   let filing: Promise<unknown> = Promise.resolve();
+  let onItsWay: string | null = null;
   let ended = false;
 
   function show(reply: TriageReply) {
@@ -68,9 +73,12 @@ export function createCall({
     if (shown?.route === "escalate" && reply.route !== "escalate") return;
     shown = reply;
     onReply(reply);
-    // Triage can't tell front from rear, but a rider who said "front brake" can. The ticket
-    // keeps both.
-    if (named && reply.parts.includes(named)) onHighlight([named]);
+    // The report's words may leave both brakes marked although the rider named one, or name the front
+    // one before the rider corrects it to the rear. The ticket keeps the parts from its words.
+    const part = named;
+    if (!part) return;
+    const corrected = namedSinceReport && reply.parts.some((other) => isOtherEnd(part, other));
+    if (corrected || reply.parts.includes(part)) onHighlight([part]);
   }
 
   /** Support reads along during the call, so this runs after every sentence, one at a time. */
@@ -92,6 +100,8 @@ export function createCall({
   }
 
   function file(text: string): Promise<TriageReply> {
+    onItsWay = text;
+    namedSinceReport = false;
     const report = send(text).then((reply) => {
       latestTicket = reply.ticket_id;
       tickets.push(reply.ticket_id);
@@ -100,7 +110,11 @@ export function createCall({
       show(reply);
       return reply;
     });
-    filing = report.catch(() => {});
+    filing = report
+      .catch(() => {})
+      .finally(() => {
+        if (onItsWay === text) onItsWay = null;
+      });
     return report;
   }
 
@@ -133,6 +147,7 @@ export function createCall({
         return answer({ error: `Unknown part. Use one of: ${PARTS.join(", ")}` });
       }
       named = part as Part;
+      namedSinceReport = true;
       onHighlight([named]);
       return answer({ ok: true });
     },
@@ -218,6 +233,11 @@ export function createCall({
       if (role === "user") heard.push(said);
       transcript.push({ role, text: said, at: new Date().toISOString() });
       shareTranscript();
+    },
+    /** Call when the page closes. A report that is on its way is sent again: closing may stop it. */
+    leave() {
+      const words = onItsWay ?? (latestTicket ? "" : heard.join(" "));
+      if (words) sendLast(words);
     },
     /** Call when the call is over, for any reason. Files the rider's words if nothing was filed. */
     async end() {
