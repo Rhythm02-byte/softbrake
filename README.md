@@ -46,9 +46,9 @@ Rider types ──────────────────────�
 
 - **Safety doesn't depend on the voice agent.** The agent only passes on the rider's words. The route comes from `/api/triage`: a safety problem, high urgency or a word like "brake" always means a person.
 - **Failures go to a person.** If sorting is down, slow or returns nonsense, the ticket goes to a person. If a call ends before the agent filed a report, the app files the rider's words itself. If a report can't be saved, the rider is told so.
-- **The picture matches the vehicle.** There are 18 motorcycles and scooters and 15 cars. Five of the motorcycles are specific models, the rest are general types. The rider picks one or names the vehicle in the call: "Kawasaki Z 900" shows that bike, "VW Golf" shows the hatchback. An unknown name changes nothing.
-- **The 3D models are built by code.** Python scripts build them in Blender and name every part. Twenty-five of the 33 are our own designs; the other eight are adapted from free CC0 models, listed in [blender/vehicles.md](blender/vehicles.md). A test checks that each part the app can highlight exists in every model.
-- **Part numbers are looked up, never guessed.** For the five specific motorcycles the rider can click a part, or ask in the call, and see the original part number. Each number is saved with the catalogue page it came from.
+- **The picture matches the vehicle.** There are ten: the five most registered motorcycles and the five most registered cars in Germany in 2026. The rider picks one or names the vehicle in the call: "Kawasaki Z 900" shows that bike, "VW Golf" the Golf. For any other name the app shows a motorcycle or a car and says which one the picture shows.
+- **The 3D models are built by code.** Python scripts build them in Blender and name every part. All ten are our own simplified designs without logos, listed in [blender/vehicles.md](blender/vehicles.md). A test checks that each part the app can highlight exists in every model.
+- **Part numbers are looked up, never guessed.** The rider can click a part of a motorcycle or car, or ask in the call. The picture moves up to the part and shows its main spec and the original part numbers. Each number and spec is saved with the page it came from. Where we found no open source, the app says so.
 - **The voice agent is code too.** Its prompt and settings are in [`agent/`](agent/), and one command sends them to ElevenLabs.
 
 **Built with:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, Blender, ElevenLabs, SQLite (built into Node.js), Vitest and GitHub Actions.
@@ -71,7 +71,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 581 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
+| `npm test` | 416 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
 
@@ -86,7 +86,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 - **Voice is barely tested.** Three short real calls so far, none about a car or a part number, and none since the newest vehicles were added. The ten planned calls are in [eval/voice-log.md](eval/voice-log.md).
 - **Cars have no keyword safety net yet.** The safety words were written for motorcycles, so airbags, seat belts and steering depend on the AI model alone. The 30 test tickets are about motorcycles too.
-- **The picture shows a type, not the exact vehicle.** A VW Golf appears as a neutral hatchback, for example, and most sports bikes still appear as the roadster.
+- **Only ten vehicles have a picture and a parts list of their own.** The models are simplified drawings, not replicas. Part numbers have gaps, most of all for the Mercedes GLC and the BMW X1, where only front brake pads were found.
 - **The test set is small and my own.** 30 short, invented tickets can't predict accuracy with real riders. I also wrote the safety keywords after seeing which of these tickets the models missed.
 - **Unusual wording can highlight the wrong part.** "Nothing happens when I pull the front lever", said in German, reaches a person, but the app highlights the connection unit instead of the brakes.
 - **Front and rear look the same to the sorting,** so "my front brake" highlights both brakes.

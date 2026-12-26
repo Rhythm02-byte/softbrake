@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agent, tools as agentTools } from "../../agent/config.mjs";
 import { MESSAGES } from "./messages";
-import { SPOTS } from "./bike-parts";
+import { SPOTS } from "./vehicle-parts";
 import type { Part } from "./parts";
 import type { TriageReply } from "./triage-reply";
 import { createCall, type CallHandlers } from "./voice-call";
@@ -136,7 +136,7 @@ describe("find_parts", () => {
 
   it("gives no numbers without a known bike and part", () => {
     const { app, call } = setup();
-    expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which bike");
+    expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which vehicle");
     call.tools.set_vehicle({ name: "BMW R 1300 GS" });
     expect(JSON.parse(call.tools.find_parts({ part: "axle_rear" })).error).toContain("no numbers");
     call.tools.set_vehicle({ name: "Yamaha MT-07" });

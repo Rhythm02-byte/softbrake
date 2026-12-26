@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PARTS_BIKES, SPOTS, spotsOf } from "./bike-parts";
+import { PARTS_LISTS, SPOTS, spotsOf } from "./vehicle-parts";
 import data from "./parts.json";
 import { describeParts, PARTS, partsFor } from "./parts";
 import { CATEGORIES } from "./routing";
@@ -30,13 +30,13 @@ describe.each(VEHICLES)("$id", ({ model, kind, name }) => {
 
   it.runIf(kind === "car")("has the covers the app takes off to show brakes and dashboard", () => {
     const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
-    expect(names).toEqual(expect.arrayContaining(["rims_front", "rims_rear", "windows"]));
+    expect(names).toEqual(expect.arrayContaining(["rims_front", "rims_rear", "windows", "body"]));
   });
 
-  const list = PARTS_BIKES.find(({ name: listed }) => listed === name.en);
-  it.runIf(list)("has everything a rider can look up", () => {
+  const list = PARTS_LISTS.find(({ name: listed }) => listed === name);
+  it("has everything a rider can look up", () => {
     const names = vehicle.nodes.filter((node) => node.mesh !== undefined).map((node) => node.name);
-    expect(SPOTS.filter((spot) => names.includes(spot))).toEqual(spotsOf(list!));
+    expect(SPOTS.filter((spot) => names.includes(spot))).toEqual(spotsOf(list!, kind));
   });
 
   it("stays light enough for a phone", () => {

@@ -23,7 +23,7 @@ import {
 } from "three";
 import { fitCamera } from "@/lib/framing";
 import { messagesFor, type Lang } from "@/lib/messages";
-import { SPOT_NAMES, spotOf, type Spot } from "@/lib/bike-parts";
+import { SPOT_NAMES, spotOf, type Spot } from "@/lib/vehicle-parts";
 import { describeParts, type Part } from "@/lib/parts";
 import type { Kind, Vehicle } from "@/lib/vehicles";
 
@@ -61,7 +61,13 @@ const CAR_VIEWS: Partial<Record<Mark, Vector3>> = {
   telematics_unit: new Vector3(-1.3, 1.1, 1.4),
   dashboard: new Vector3(2.2, 1.5, 0.6),
   phone_mount: new Vector3(2.2, 1.5, 0.8),
+  headlight: new Vector3(2.4, 0.5, 1.5),
+  oil_filter: new Vector3(2.4, 0.9, 1.2),
 };
+/** How much of the vehicle stays around a part the rider looks up: 1 would fill the picture with it. */
+const CLOSE_UP = 2.6;
+/** Small parts such as an axle: never nearer than this share of the distance that fits the vehicle. */
+const NEAREST = 0.42;
 // What hides a part. It is taken off while the part is highlighted. Not every bike has all of them.
 const COVERS: Record<Kind, Partial<Record<Mark, string[]>>> = {
   car: {
@@ -72,6 +78,9 @@ const COVERS: Record<Kind, Partial<Record<Mark, string[]>>> = {
   },
   bike: { oil_filter: ["fairing", "headers", "skid_plate"] },
 };
+// What goes see-through instead, because without it nothing would be left to recognise.
+const FADED: Partial<Record<Mark, string[]>> = { oil_filter: ["body", "windows"] };
+const FADED_OPACITY = 0.14;
 // Two parts at once (both tyres, both brakes): the left side, because the exhaust hides the
 // rear brake on the right.
 const SEVERAL_PARTS = new Vector3(0.3, 0.35, -4.3);
@@ -122,6 +131,23 @@ function outline(bike: Object3D): Vector3[] {
   return points;
 }
 
+const isPair = (part: Mark, kind: Kind) => kind === "car" && /^(tyre|brake|headlight)/.test(part);
+
+/** The corners of one part. Of a car's left and right one, only the side we look at. */
+function outlineOf(vehicle: Object3D, part: Mark, kind: Kind, view: Vector3): Vector3[] {
+  const object = vehicle.getObjectByName(part);
+  if (!object) return [];
+  vehicle.updateMatrixWorld(true);
+  const { min, max } = new Box3().setFromObject(object);
+  if (isPair(part, kind)) {
+    if (view.z > 0) min.z = max.z * 0.55;
+    else max.z = min.z * 0.55;
+  }
+  return [min.x, max.x].flatMap((x) =>
+    [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))),
+  );
+}
+
 type Overlay = {
   /** Two groups, a pale edge and the red line, each with one path per highlighted part. It is what the path coordinates are relative to. */
   lines: RefObject<SVGSVGElement | null>;
@@ -132,16 +158,17 @@ function Scene({
   vehicle,
   highlight,
   glow,
+  close,
   onSpot,
   ...overlay
-}: { vehicle: Vehicle; highlight: readonly Mark[]; glow: Color; onSpot?: (spot: Spot) => void } & Overlay) {
+}: { vehicle: Vehicle; highlight: readonly Mark[]; glow: Color; close: boolean; onSpot?: (spot: Spot) => void } & Overlay) {
   const { scene } = useGLTF(vehicle.model, false, false);
   const { kind } = vehicle;
   const bike = useMemo(() => copyWithOwnMaterials(scene), [scene]);
   return (
     <>
       <Bike bike={bike} kind={kind} highlight={highlight} glow={glow} onSpot={onSpot} />
-      <Camera bike={bike} kind={kind} highlight={highlight} lines={overlay.lines} />
+      <Camera bike={bike} kind={kind} highlight={highlight} close={close} lines={overlay.lines} />
       <Lines bike={bike} kind={kind} highlight={highlight} {...overlay} />
     </>
   );
@@ -167,7 +194,18 @@ function Bike({
   useEffect(() => {
     const changed: { material: MeshStandardMaterial; color: Color }[] = [];
     const covers: Object3D[] = [];
+    const faded: { material: MeshStandardMaterial; opacity: number; transparent: boolean; depthWrite: boolean }[] = [];
     for (const part of highlight) {
+      for (const name of (kind === "car" && FADED[part]) || []) {
+        bike.getObjectByName(name)?.traverse((object) => {
+          if (!(object instanceof Mesh && object.material instanceof MeshStandardMaterial)) return;
+          const material = object.material;
+          const { opacity, transparent, depthWrite } = material;
+          faded.push({ material, opacity, transparent, depthWrite });
+          Object.assign(material, { opacity: FADED_OPACITY, transparent: true, depthWrite: false });
+          material.needsUpdate = true;
+        });
+      }
       for (const name of COVERS[kind][part] ?? []) {
         const cover = bike.getObjectByName(name);
         if (!cover) continue;
@@ -200,6 +238,10 @@ function Bike({
     return () => {
       cancelAnimationFrame(frame);
       for (const cover of covers) cover.visible = true;
+      for (const { material, ...before } of faded) {
+        Object.assign(material, before);
+        material.needsUpdate = true;
+      }
       for (const { material, color } of changed) {
         material.color.copy(color);
         material.emissive.set(0);
@@ -208,7 +250,7 @@ function Bike({
     };
   }, [bike, kind, highlight, glow, invalidate]);
 
-  if (!onSpot || kind !== "bike") return <primitive object={bike} />;
+  if (!onSpot) return <primitive object={bike} />;
   // The buttons under the picture do the same, for keyboards and screen readers.
   return (
     <primitive
@@ -231,11 +273,14 @@ function Camera({
   bike,
   kind,
   highlight,
+  close,
   lines,
 }: {
   bike: Object3D;
   kind: Kind;
   highlight: readonly Mark[];
+  /** Go up to the marked part instead of showing the whole vehicle. */
+  close: boolean;
   lines: Overlay["lines"];
 }) {
   const controls = useRef<CameraControls>(null);
@@ -251,7 +296,15 @@ function Camera({
   }, [points, fov, aspect]);
 
   useEffect(() => {
-    const { position, target } = fitCamera(points, viewFrom(highlight, kind), fov, aspect);
+    const view = viewFrom(highlight, kind);
+    const part = close ? outlineOf(bike, highlight[0], kind, view) : [];
+    const near = part.length > 0;
+    const { position, target } = fitCamera(near ? part : points, view, fov, aspect);
+    if (near) {
+      const back = position.distanceTo(target) * CLOSE_UP;
+      const nearest = (maxDistance / MAX_ZOOM_OUT) * NEAREST;
+      position.sub(target).setLength(Math.min(Math.max(back, nearest), maxDistance)).add(target);
+    }
     // Turn smoothly to a new part, but don't drift on load or when the window changes size.
     const isNew = shown.current !== highlight;
     const turn = isNew && shown.current !== null && !prefersReducedMotion();
@@ -284,13 +337,13 @@ function Camera({
       current = false;
       cancelAnimationFrame(wait);
     };
-  }, [points, kind, highlight, fov, aspect, lines, invalidate]);
+  }, [bike, points, kind, highlight, close, fov, aspect, maxDistance, lines, invalidate]);
 
   return (
     <CameraControls
       ref={controls}
       smoothTime={0.18}
-      minDistance={1.2}
+      minDistance={0.4}
       maxDistance={maxDistance}
       maxPolarAngle={Math.PI / 2}
     />
@@ -305,7 +358,7 @@ function anchorOf(bike: Object3D, part: Mark, kind: Kind, view: Vector3): Vector
   const anchor = box.getCenter(new Vector3());
   if (part === "tyre_front" || part === "tyre_rear") anchor.y = box.min.y + 0.05;
   // On a car these are a left and a right one, with nothing in the middle: take the side we see.
-  if (kind === "car" && (part.startsWith("tyre_") || part.startsWith("brake_"))) {
+  if (isPair(part, kind)) {
     anchor.z = view.z > 0 ? box.max.z : box.min.z;
   }
   return anchor;
@@ -396,6 +449,7 @@ export function BikeViewer({
   vehicle,
   highlight,
   chosen = null,
+  spec,
   onSpot,
   lang,
   sideLabel,
@@ -404,7 +458,9 @@ export function BikeViewer({
   highlight: readonly Part[];
   /** The part the rider looks up. It is marked instead of the affected ones, in teal. */
   chosen?: Spot | null;
-  /** The rider clicked a part of a motorcycle. Turns clicking on. */
+  /** The one thing to know about the chosen part, shown under its name. */
+  spec?: string;
+  /** The rider clicked a part. Turns clicking on. */
   onSpot?: (spot: Spot) => void;
   lang: Lang;
   sideLabel?: RefObject<HTMLElement | null>;
@@ -436,6 +492,7 @@ export function BikeViewer({
                 vehicle={vehicle}
                 highlight={marked}
                 glow={chosen ? CHOSEN : ALERT}
+                close={chosen !== null}
                 onSpot={onSpot}
                 lines={lines}
                 labels={labels}
@@ -471,6 +528,7 @@ export function BikeViewer({
             </a>
           </span>
         )}
+        {chosen && spec && <span className="block text-action leading-snug text-foreground">{spec}</span>}
         {!chosen && highlight.length > 0 && (
           <span ref={caption}>{`${t.affected}: ${describeParts(highlight, lang, vehicle.kind)}`}</span>
         )}

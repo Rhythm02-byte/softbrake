@@ -6,7 +6,7 @@ Run from the repo folder, in the background, so an open Blender window is not to
 Each follows the type, proportions and layout of the real bike (engine, drive, exhaust side), in
 our own teal and without logos or badges. They are drawings to point at parts, not replicas.
 Front is +X, up is +Z, left is +Y, units are metres. Besides the parts of parts.json each has the
-parts riders look up: SPOTS, the same names as in src/lib/bike-parts.ts.
+parts riders look up: SPOTS, the same names as in src/lib/vehicle-parts.ts.
 """
 import math
 import sys

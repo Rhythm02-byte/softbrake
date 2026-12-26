@@ -94,23 +94,23 @@ With `prefers-reduced-motion`: the camera jumps, the line appears at once, and t
 
 ## Images and 3D
 
-Style: the existing Blender bike (`public/models/bike.glb`), in its own colors. No stock photos. The other motorcycles and the cars wear the same teal, so they read as one brand.
+Style: our own Blender models (`public/models/`). No stock photos. All wear the same teal, so they read as one brand.
 
-Clicking a part of a motorcycle looks it up. The bike choice, the part choice and the list of numbers sit under the picture, or under the conversation on phones, and do the same as a click. What hides a part (fairing, exhaust pipes) comes off while it is looked up.
+Clicking a part looks it up: the picture moves up to it, with its name and main spec below and the part numbers under the picture. The parts list on the right does the same as a click. On desktop it sits above the question, "What's wrong with your bike?"; on phones it follows the conversation, so that the talk button stays in reach. What hides a part (fairing, exhaust pipes) comes off while it is looked up.
 
-Choosing a vehicle: "Motorcycle" and "Car" as plain underlined words, like the language switch, with the type in a list beside them. They lie over the top of the picture and disappear during a call and once a report is sent.
+Choosing a vehicle: "Motorcycle" and "Car" as plain underlined words, like the language switch, with the model in a list beside them. They lie over the top of the picture and disappear during a call and once a report is sent.
 
-Cars: the rims come off to show the brakes, and the windows to show the dashboard, as in a manual's cutaway drawing.
+Cars: the rims come off to show the brakes, the windows to show the dashboard, and the body fades to show the oil filter, as in a manual's cutaway drawing.
 
 Lighting and camera angle: soft, even studio light with one quiet contact shadow. Starting view is front three-quarter, showing the exhaust side.
 
-The whole bike stays in the picture in every view, on every screen shape (`src/lib/framing.ts` works out the distance).
+The whole vehicle stays in the picture in every view, on every screen shape (`src/lib/framing.ts` works out the distance). The exception is a part the rider looks up, which is shown close up. Zooming out stops when the vehicle is a little under half its normal size.
 
 Highlight: the affected part turns red and the rest of the bike stays as it is. Brakes and tyres get one line each to front and rear, because sorting cannot tell them apart. The label says "Brakes", not "Front brake".
 
 Fallback: a still render of the same view while the model loads, plus the existing text if 3D is unavailable.
 
-Sources: `blender/build_bike.py`. Change the script, not only the `.blend` file.
+Sources: `blender/build_top_bikes.py` and `blender/build_fleet.py`. Change the scripts, not only the models.
 
 ## States to design
 

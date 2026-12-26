@@ -181,3 +181,10 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - ElevenLabs React SDK: https://elevenlabs.io/docs/eleven-agents/libraries/react (checked 2026-11-11)
 - ElevenLabs client tools: https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools
 - Triage service and labelled tickets: `../llm-ticket-triage`
+
+## Real vehicles only (26 December 2026)
+
+- [x] The 28 general types are removed. Ten vehicles are left: the five motorcycles, and the five most registered cars in Germany in 2026 (VW Golf 8, T-Roc, Tiguan, Mercedes GLC, BMW X1)
+- [x] Cars have parts to click too: headlight, brakes, tyres and oil filter
+- [x] A chosen part is shown close up with its main spec. The parts list is on the right, above the question
+- [ ] Missing numbers: all car tyres, Mercedes GLC and BMW X1 (all but front brake pads), T-Roc front brakes, Tiguan headlight
