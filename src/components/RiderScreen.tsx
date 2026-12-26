@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { PartsPanel } from "./PartsPanel";
+import { PartNumbers, PartsList } from "./PartsList";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
-import { partsBike, type PartsBike, type Spot } from "@/lib/bike-parts";
+import { partsVehicle, specAt, type Spot } from "@/lib/vehicle-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
@@ -45,7 +45,10 @@ export function RiderScreen() {
   const [spoken, setSpoken] = useState<SpokenVehicle | null>(null);
   // The part the rider looks up, by clicking or by asking Nico.
   const [spot, setSpot] = useState<Spot | null>(null);
-  const bike = spoken && partsBike(spoken.name);
+  // Every picture is a real vehicle, so its parts are there from the start. A name we have no list
+  // for gets none, never the list of the vehicle in the picture.
+  const vehicleName = spoken?.name ?? vehicle.name;
+  const list = partsVehicle(vehicleName);
   const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
@@ -70,7 +73,7 @@ export function RiderScreen() {
       show(reply);
       // Only a real choice is saved: the picture the page starts with says nothing about the rider.
       if (picked) {
-        saveVehicle(reply.ticket_id, spoken?.name ?? vehicle.name.en).catch((error) =>
+        saveVehicle(reply.ticket_id, vehicleName).catch((error) =>
           console.error("Vehicle not saved:", error),
         );
       }
@@ -88,18 +91,10 @@ export function RiderScreen() {
   }
 
   function onPick(choice: Vehicle) {
-    const known = partsBike(choice.name.en);
     setVehicle(choice);
     setPicked(true);
-    setSpoken(known && { name: known.name, year: "" });
-    setSpot(null);
-  }
-
-  function onBike(choice: PartsBike) {
-    setVehicle((current) => matchVehicle(choice.name, current));
-    setPicked(true);
     setSpoken({ name: choice.name, year: "" });
-    if (spot && choice.without?.includes(spot)) setSpot(null);
+    setSpot(null);
   }
 
   function onAskedParts(asked: AskedParts) {
@@ -108,7 +103,7 @@ export function RiderScreen() {
 
   // The picture changes only for a name we know. Any other name is shown and saved as it is.
   function onVehicleNamed(named: SpokenVehicle) {
-    const known = partsBike(named.name);
+    const known = partsVehicle(named.name);
     setSpoken(known ? { ...named, name: known.name } : named);
     setVehicle((current) => matchVehicle(named.name, current));
   }
@@ -165,13 +160,17 @@ export function RiderScreen() {
         {spoken && (inCall || state.step === "done") && (
           <p aria-live="polite" className="absolute inset-x-0 top-0 z-20 text-body font-semibold break-words">
             {[spoken.name, spoken.year].filter(Boolean).join(", ")}
+            {spoken.name !== vehicle.name && (
+              <span className="block text-note font-normal text-quiet">{t.example(vehicle.name)}</span>
+            )}
           </p>
         )}
         <BikeViewer
           vehicle={vehicle}
           highlight={highlight}
           chosen={spot}
-          onSpot={setSpot}
+          spec={spot && list ? specAt(list, spot)?.text[lang] : undefined}
+          onSpot={list ? setSpot : undefined}
           lang={lang}
           sideLabel={sideLabel}
         />
@@ -257,22 +256,32 @@ export function RiderScreen() {
           )}
         </div>
 
+        {/* On wide screens the parts come first and the question sits below them. On phones the call
+            button must be in reach without scrolling, so there the parts follow it. */}
+        {!inCall && (
+          <div
+            className={`border-t border-line pt-5 ${state.step === "typing" ? "lg:order-first lg:border-t-0 lg:border-b lg:pt-0 lg:pb-3" : ""}`}
+          >
+            <PartsList
+              list={list}
+              name={vehicleName}
+              kind={vehicle.kind}
+              spot={spot}
+              lang={lang}
+              onSpot={setSpot}
+            />
+          </div>
+        )}
+
         <footer className="mt-auto pt-3 lg:mt-0 text-note text-quiet">
           {t.demo}
         </footer>
       </div>
 
       {/* During a call only what the rider asked Nico for: they must not need the screen. */}
-      {vehicle.kind === "bike" && (!inCall || spot) && (
+      {list && (!inCall || spot) && (
         <div className="pt-8 lg:pt-0 lg:pr-8">
-          <PartsPanel
-            bike={bike}
-            year={spoken?.year ?? ""}
-            spot={spot}
-            lang={lang}
-            onBike={onBike}
-            onSpot={setSpot}
-          />
+          <PartNumbers list={list} year={spoken?.year ?? ""} spot={spot} lang={lang} />
         </div>
       )}
     </main>

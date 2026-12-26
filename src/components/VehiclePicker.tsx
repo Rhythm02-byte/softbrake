@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/messages";
 import { MESSAGES } from "@/lib/messages";
 import { KINDS, ofKind, vehicleById, type Vehicle } from "@/lib/vehicles";
 
-/** Motorcycle or car, then which type. It lies over the picture, so it takes no room from the page. */
+/** Motorcycle or car, then which model. It lies over the picture, so it takes no room from the page. */
 export function VehiclePicker({
   vehicle,
   lang,
@@ -14,14 +14,14 @@ export function VehiclePicker({
 }) {
   const t = MESSAGES[lang];
   return (
-    <div role="group" aria-label={t.vehicle} className="flex flex-wrap items-center gap-x-1">
+    <div role="group" aria-label={t.vehicle} className="flex flex-wrap items-center">
       {KINDS.map((kind) => (
         <button
           key={kind}
           type="button"
           aria-pressed={vehicle.kind === kind}
           onClick={() => vehicle.kind !== kind && onChange(ofKind(kind)[0])}
-          className="min-h-11 px-2 text-note text-quiet underline-offset-8 first:-ml-2 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
+          className="min-h-11 bg-background px-2 text-note text-quiet underline-offset-8 first:-ml-2 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
         >
           {t.kinds[kind]}
         </button>
@@ -34,7 +34,7 @@ export function VehiclePicker({
       >
         {ofKind(vehicle.kind).map(({ id, name }) => (
           <option key={id} value={id}>
-            {name[lang]}
+            {name}
           </option>
         ))}
       </select>

@@ -466,6 +466,21 @@ def cabin(s, shell):
 
 # --- a whole car -----------------------------------------------------------
 
+def engine(x, top):
+    """Under the bonnet, seen only when the app fades the body to show the oil filter."""
+    z = top - .34
+    bits = [kit.box("block", (x, 0, z - .1), (.36, .62, .3), "dark_metal", bevel=.03),
+            kit.box("cover", (x - .02, 0, z + .1), (.4, .56, .09), "gloss_black", bevel=.03),
+            kit.box("sump", (x, 0, z - .29), (.3, .5, .1), "steel", bevel=.03),
+            kit.box("gearbox", (x - .02, .42, z - .15), (.3, .24, .26), "steel", bevel=.06)]
+    bits += [kit.rod("intake", (x + .12, y, z + .08), (x + .22, y, z - .02), .028, "gloss_black") for y in (-.21, -.07, .07, .21)]
+    kit.join("engine", *bits)
+    at = Vector((x + .2, -.17, z - .14))
+    kit.join("oil_filter", kit.rod("can", at, at + Vector((.13, 0, -.03)), .052, "alloy", 28),
+             kit.rod("seat", at - Vector((.03, 0, 0)), at + Vector((.012, 0, 0)), .06, "dark_metal", 28),
+             kit.rod("cap", at + Vector((.13, 0, -.03)), at + Vector((.15, 0, -.034)), .04, "steel", 6))
+
+
 def build_car(s):
     """Builds every object except the electronics, which build_vehicles.add_car_parts adds."""
     sh = Shell(s)
@@ -568,16 +583,20 @@ def build_car(s):
         cut(ribbon(rounded([(x - .08, z - .07), (x + .08, z - .07), (x + .08, z + .07), (x - .08, z + .07)], .03), .005, "side", -1.6, -.3, True))
 
     # Lamps, grilles, plates and cladding from the car's own list.
+    lights = []
     for item in s["details"]:
+        # The headlights are an object of their own, so the app can point at them.
+        is_light = item["at"] == "front" and any(strip["mat"] == "lamp" for strip in item.get("strips", ()))
+        group = lights if is_light else parts
         o, reach = item["shape"], item.get("reach", .42)
         end = (sh.front - reach, 3.2) if item["at"] == "front" else (-3.2, sh.rear + reach)
         for shape in (ends(o) if item.get("pair") else (o,)):
             if item.get("hole", True):
                 cut(prism(offset(shape, .002), "end", *end))
-            parts.append(sh.inlay(prism(shape, "end", *end), item["mat"], item.get("out", .002), .014))
+            group.append(sh.inlay(prism(shape, "end", *end), item["mat"], item.get("out", .002), .014))
             for strip in item.get("strips", ()):
                 strip_shape = strip["shape"] if shape is o else mirrored(strip["shape"])
-                parts.append(sh.inlay(prism(strip_shape, "end", *end), strip["mat"], strip.get("out", .004), .008))
+                group.append(sh.inlay(prism(strip_shape, "end", *end), strip["mat"], strip.get("out", .004), .008))
     if s.get("cladding"):
         band = s["cladding"]
         for ax in s["axles"]:
@@ -660,3 +679,5 @@ def build_car(s):
         kit.join(f"brake_{end}", *brakes)
     kit.join("windows", *windows)
     kit.join("body", *parts)
+    kit.join("headlight", *lights)
+    engine(front, float(sh.top(front)))

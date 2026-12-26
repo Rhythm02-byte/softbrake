@@ -50,7 +50,7 @@ export const tools = [
   ),
   clientTool(
     "find_parts",
-    "Looks up which original parts fit the rider's bike and shows their numbers on the screen. Call set_vehicle first. Use it when the rider asks which part, model or number they need.",
+    "Looks up which original parts fit the rider's motorcycle or car and shows their numbers on the screen. Call set_vehicle first. Use it when the rider asks which part, model or number they need.",
     {
       part: {
         type: "string",
