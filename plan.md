@@ -122,7 +122,7 @@ The agent's system prompt lives in the repo as `agent/prompt.md`, versioned with
 - [x] Parts database for the five bikes (`src/lib/bike-parts.json`), shown under the 3D bike, and the voice tool `find_parts`. Every number has its catalogue page. Not covered: BMW rear wheel bolts and tyres, Honda tyres and chain
 - [x] A 3D model for each of the five bikes (`blender/build_top_bikes.py`). Clicking a part on it shows its number and an eBay search
 - [ ] Try a parts question in a real call
-- [x] A full 360° view: the rider turns the vehicle freely, as in Blender, also from below
+- [x] A full 360° view: the rider turns the vehicle freely, as in Blender, but not from below
 - [ ] One more real call that asks for a person. Listen for the goodbye too.
 
 ### Phase 5: support dashboard (half a day)

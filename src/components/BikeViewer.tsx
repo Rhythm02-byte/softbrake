@@ -458,9 +458,9 @@ function Camera({
       smoothTime={0.18}
       minDistance={0.4}
       maxDistance={maxDistance}
-      // From straight above to straight below. Exactly there, "up" has no direction.
+      // From above down to the ground. Exactly above, "up" has no direction.
       minPolarAngle={0.01}
-      maxPolarAngle={Math.PI - 0.01}
+      maxPolarAngle={Math.PI / 2}
       onControl={() => reframe(true)}
     />
   );
