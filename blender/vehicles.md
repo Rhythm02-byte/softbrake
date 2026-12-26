@@ -21,4 +21,6 @@ Besides the parts of `parts.json`, each has the parts a rider can look up, such 
 
 To add one: add it to `build_top_bikes.py` or `fleet_cars.py` and build it, then add it to `src/lib/vehicles.ts`, `src/lib/real-vehicles.ts` and `src/lib/vehicle-parts.json`, with the same name in all three. The tests check that every part is there.
 
+The picture shows one version per vehicle. Other versions built since 2021 have only a parts list, marked `otherPicture` in `vehicle-parts.json`. Give each list its model years. If two lists share a year, both need a `version` name and a `said` pattern.
+
 Until 26 December 2026 there were also 28 general types, such as "Roadster" and "SUV". They are in the git history.

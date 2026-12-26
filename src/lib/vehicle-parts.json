@@ -5,6 +5,9 @@
       "name": "BMW R 1300 GS",
       "years": [],
       "market": "US",
+      "without": [
+        "chain"
+      ],
       "parts": [
         {
           "spot": "brake_front",
@@ -134,9 +137,6 @@
           }
         }
       ],
-      "without": [
-        "chain"
-      ],
       "specs": [
         {
           "spot": "brake_front",
@@ -183,7 +183,8 @@
     {
       "name": "Kawasaki Z 900",
       "years": [
-        2025
+        2025,
+        2026
       ],
       "market": "US",
       "parts": [
@@ -348,6 +349,176 @@
       ]
     },
     {
+      "name": "Kawasaki Z 900",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "market": "US",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "43082-0195",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305320/2024/ZR900FRFNN",
+          "note": {
+            "en": "One set per brake caliper, so two sets.",
+            "de": "Ein Satz pro Bremssattel, also zwei Sätze."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "41080-0710-11I",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305320/2024/ZR900FRFNN",
+          "note": {
+            "en": "Two are fitted, one on each side.",
+            "de": "Zwei sind verbaut, eine pro Seite."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "43082-0151",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305322/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "41080-0668",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305322/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "41068-0618",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305315/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "41009-0859",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305314/2024/ZR900FRFNN",
+          "note": {
+            "en": "120/70 ZR17",
+            "de": "120/70 ZR17"
+          }
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle",
+            "de": "Hinterachse"
+          },
+          "number": "41068-0619",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305316/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle nut",
+            "de": "Mutter der Hinterachse"
+          },
+          "number": "42045-018",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305316/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "41009-0829",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305314/2024/ZR900FRFNN",
+          "note": {
+            "en": "180/55 ZR17",
+            "de": "180/55 ZR17"
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "92057-0672",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305316/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "23001-0048",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305330/2024/ZR900FRFNN"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "49065-0026",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/305299/2024/ZR900FRFNN"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 300 mm, 4-piston calipers",
+            "de": "2 Scheiben, 300 mm, 4-Kolben-Sättel"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z900/2024-z900-abs"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 250 mm, 1-piston caliper",
+            "de": "1 Scheibe, 250 mm, 1-Kolben-Sattel"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z900/2024-z900-abs"
+        },
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z900/2024-z900-abs"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "180/55-17",
+            "de": "180/55-17"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z900/2024-z900-abs"
+        }
+      ]
+    },
+    {
       "name": "Honda CBR 650 R",
       "years": [
         2024,
@@ -496,6 +667,218 @@
           },
           "number": "40540-MJE-D02",
           "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2024/CBR650RAR/Frame/SWING-ARM/109462/F32/2/46234",
+          "note": {
+            "en": "525 chain, 118 links. Two makes fit: this one is from RK.",
+            "de": "525er-Kette, 118 Glieder. Zwei Hersteller passen: Diese ist von RK."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 310 mm",
+            "de": "2 Scheiben, 310 mm"
+          },
+          "source": "https://www.motorradundreisen.de/motorraddatenbank/honda/cbr650r-11261.html"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 240 mm, 1-piston caliper",
+            "de": "1 Scheibe, 240 mm, 1-Kolben-Sattel"
+          },
+          "source": "https://www.motorradundreisen.de/motorraddatenbank/honda/cbr650r-11261.html"
+        },
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://www.motorradundreisen.de/motorraddatenbank/honda/cbr650r-11261.html"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "180/55-17",
+            "de": "180/55-17"
+          },
+          "source": "https://www.motorradundreisen.de/motorraddatenbank/honda/cbr650r-11261.html"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.motorradundreisen.de/motorraddatenbank/honda/cbr650r-11261.html"
+        }
+      ]
+    },
+    {
+      "name": "Honda CBR 650 R",
+      "years": [
+        2021,
+        2022,
+        2023
+      ],
+      "market": "EU",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "06455-MKN-D51",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-BRAKE-CALIPER/109489/F12/2/44280"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front right",
+            "de": "Bremsscheibe vorn rechts"
+          },
+          "number": "45120-MKN-D51",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-WHEEL/109489/F1440/2/44280"
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front left",
+            "de": "Bremsscheibe vorn links"
+          },
+          "number": "45220-MKN-D51",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-WHEEL/109489/F1440/2/44280"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "06435-MGZ-J02",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/REAR-BRAKE-CALIPER/109489/F17/2/44280"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "43251-MKY-D51",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/REAR-WHEEL/109489/F1940/2/44280"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "44301-MKN-D50",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-WHEEL/109489/F1440/2/44280"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle bolt",
+            "de": "Schraube der Vorderachse"
+          },
+          "number": "90112-MKN-D50",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-WHEEL/109489/F1440/2/44280"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle",
+            "de": "Hinterachse"
+          },
+          "number": "42301-MKY-D50",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/REAR-WHEEL/109489/F1940/2/44280"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "33100-MKY-D11",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2021/CBR650RAM/Frame/HEADLIGHT-CBR650RA-/103710/F_1_1/2/42178",
+          "note": {
+            "en": "Only for model year 2021.",
+            "de": "Nur für Modelljahr 2021."
+          }
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "33100-MKN-H11",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2022/CBR650RAN/Frame/HEADLIGHT--CBR650RA-/104460/F_1_1/2/42941",
+          "note": {
+            "en": "Only for model year 2022.",
+            "de": "Nur für Modelljahr 2022."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "15410-MFJ-D02",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Engine/OIL-FILTER--OIL-PAN--OIL-PUMP/109489/E14/1/44280"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "44711-MKN-D52",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/FRONT-WHEEL/109489/F1440/2/44280",
+          "note": {
+            "en": "Dunlop, 120/70 ZR17",
+            "de": "Dunlop, 120/70 ZR17"
+          }
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "42711-MKN-D52",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/REAR-WHEEL/109489/F1940/2/44280",
+          "note": {
+            "en": "Dunlop, 180/55 ZR17",
+            "de": "Dunlop, 180/55 ZR17"
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MJE-D01",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/SWING-ARM/109489/F32/2/44280",
+          "note": {
+            "en": "525 chain, 118 links. Two makes fit: this one is from DID.",
+            "de": "525er-Kette, 118 Glieder. Zwei Hersteller passen: Diese ist von DID."
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "40540-MJE-D02",
+          "source": "https://www.bike-parts-honda.com/honda-motorcycle/650-MOTO/CBR/2023/CBR650RAP/Frame/SWING-ARM/109489/F32/2/44280",
           "note": {
             "en": "525 chain, 118 links. Two makes fit: this one is from RK.",
             "de": "525er-Kette, 118 Glieder. Zwei Hersteller passen: Diese ist von RK."
@@ -710,6 +1093,7 @@
     {
       "name": "Kawasaki Z 650",
       "years": [
+        2023,
         2024,
         2025
       ],
@@ -838,6 +1222,174 @@
           },
           "number": "49065-0708",
           "source": "https://www.kawasaki.com/en-us/owner-center/parts/331358/2025/ER650PSFNL"
+        }
+      ],
+      "specs": [
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "2 discs, 300 mm, 2-piston calipers",
+            "de": "2 Scheiben, 300 mm, 2-Kolben-Sättel"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z650/2026-z650-s-abs"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "1 disc, 220 mm, 1-piston caliper",
+            "de": "1 Scheibe, 220 mm, 1-Kolben-Sattel"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z650/2026-z650-s-abs"
+        },
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "120/70-17",
+            "de": "120/70-17"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z650/2026-z650-s-abs"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "160/60-17",
+            "de": "160/60-17"
+          },
+          "source": "https://www.kawasaki.com/en-us/motorcycle/z/supernaked/z650/2026-z650-s-abs"
+        }
+      ]
+    },
+    {
+      "name": "Kawasaki Z 650",
+      "years": [
+        2021,
+        2022
+      ],
+      "market": "US",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "43082-0165",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263181/2022/ER650KNFNN",
+          "note": {
+            "en": "One set per brake caliper, so two sets.",
+            "de": "Ein Satz pro Bremssattel, also zwei Sätze."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "41080-0666-11I",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263181/2022/ER650KNFNN",
+          "note": {
+            "en": "Two are fitted, one on each side.",
+            "de": "Zwei sind verbaut, eine pro Seite."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "43082-0166",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263183/2022/ER650KNFNN"
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "41080-0667",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263183/2022/ER650KNFNN"
+        },
+        {
+          "spot": "axle_front",
+          "name": {
+            "en": "Front axle",
+            "de": "Vorderachse"
+          },
+          "number": "41068-0616",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263176/2022/ER650KNFNN"
+        },
+        {
+          "spot": "tyre_front",
+          "name": {
+            "en": "Front tyre",
+            "de": "Vorderreifen"
+          },
+          "number": "41009-0832",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263175/2022/ER650KNFNN",
+          "note": {
+            "en": "120/70 ZR17",
+            "de": "120/70 ZR17"
+          }
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle",
+            "de": "Hinterachse"
+          },
+          "number": "41068-0617",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263177/2022/ER650KNFNN"
+        },
+        {
+          "spot": "axle_rear",
+          "name": {
+            "en": "Rear axle nut",
+            "de": "Mutter der Hinterachse"
+          },
+          "number": "42045-018",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263177/2022/ER650KNFNN"
+        },
+        {
+          "spot": "tyre_rear",
+          "name": {
+            "en": "Rear tyre",
+            "de": "Hinterreifen"
+          },
+          "number": "41009-0833",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263175/2022/ER650KNFNN",
+          "note": {
+            "en": "160/60 ZR17",
+            "de": "160/60 ZR17"
+          }
+        },
+        {
+          "spot": "chain",
+          "name": {
+            "en": "Drive chain",
+            "de": "Antriebskette"
+          },
+          "number": "92057-0695",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263177/2022/ER650KNFNN"
+        },
+        {
+          "spot": "headlight",
+          "name": {
+            "en": "Headlight",
+            "de": "Scheinwerfer"
+          },
+          "number": "23004-0414",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263191/2022/ER650KNFNN"
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "49065-0708",
+          "source": "https://www.kawasaki.com/en-us/owner-center/parts/263159/2022/ER650KNFNN"
         }
       ],
       "specs": [
@@ -1062,8 +1614,52 @@
         2024,
         2025
       ],
+      "version": {
+        "en": "First T-Roc, until 2025",
+        "de": "Erster T-Roc, bis 2025"
+      },
+      "said": "troc(1(?!\\d)|i(?!i))|a11",
       "market": "Germany",
       "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8V0698151S",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a1045574",
+          "note": {
+            "en": "For discs of 288 mm, 25 mm thick. Several versions exist, so check your VIN.",
+            "de": "Für Scheiben mit 288 mm, 25 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "5Q0615301F",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1059104",
+          "note": {
+            "en": "312 mm, 25 mm thick. Several versions exist, so check your VIN.",
+            "de": "312 mm, 25 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "5Q0615301G",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1058413",
+          "note": {
+            "en": "340 mm, 30 mm thick. Several versions exist, so check your VIN.",
+            "de": "340 mm, 30 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
         {
           "spot": "brake_rear",
           "name": {
@@ -1213,12 +1809,88 @@
       ]
     },
     {
+      "name": "VW T-Roc",
+      "years": [
+        2025,
+        2026
+      ],
+      "version": {
+        "en": "Second T-Roc, from autumn 2025",
+        "de": "Zweiter T-Roc, ab Herbst 2025"
+      },
+      "said": "troc(2(?!0)|ii)",
+      "otherPicture": true,
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "04E115561H",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a1045362",
+          "note": {
+            "en": "For the 1.5 eTSI petrol engine with 150 hp.",
+            "de": "Für den Benziner 1.5 eTSI mit 150 PS."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/60 R16 (basic wheels)",
+            "de": "225/60 R16 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/t-roc/2generation/343130/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/60 R16 (basic wheels)",
+            "de": "225/60 R16 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/t-roc/2generation/343130/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/t-roc/2generation/343130/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/t-roc/2generation/343130/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/t-roc/2generation/343130/"
+        }
+      ]
+    },
+    {
       "name": "VW Tiguan",
       "years": [
         2024,
         2025,
         2026
       ],
+      "version": {
+        "en": "Tiguan 3, from 2024",
+        "de": "Tiguan 3, ab 2024"
+      },
+      "said": "tiguan(3|iii)|ct1",
       "market": "Germany",
       "parts": [
         {
@@ -1383,6 +2055,235 @@
       ]
     },
     {
+      "name": "VW Tiguan",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "version": {
+        "en": "Tiguan 2, until April 2024",
+        "de": "Tiguan 2, bis April 2024"
+      },
+      "said": "tiguan(2(?!0)|ii(?!i))|ad1",
+      "otherPicture": true,
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8V0698151S",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a1045574",
+          "note": {
+            "en": "For discs of 288 mm, 25 mm thick. Several versions exist, so check your VIN.",
+            "de": "Für Scheiben mit 288 mm, 25 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "8V0698151C",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a3623984",
+          "note": {
+            "en": "For discs of 340 mm, 30 mm thick. Several versions exist, so check your VIN.",
+            "de": "Für Scheiben mit 340 mm, 30 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "5Q0615301F",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1059104",
+          "note": {
+            "en": "312 mm, 25 mm thick. Several versions exist, so check your VIN.",
+            "de": "312 mm, 25 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "5QF615301A",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1059181",
+          "note": {
+            "en": "314 mm, 30 mm thick. Several versions exist, so check your VIN.",
+            "de": "314 mm, 30 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "5Q0615301G",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1058413",
+          "note": {
+            "en": "340 mm, 30 mm thick. Several versions exist, so check your VIN.",
+            "de": "340 mm, 30 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "3Q0698451L",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a5060093",
+          "note": {
+            "en": "For discs of 300 mm, 12 mm thick. Several versions exist, so check your VIN.",
+            "de": "Für Scheiben mit 300 mm, 12 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "3Q0698451AA",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsbelaege-a11172206",
+          "note": {
+            "en": "For discs of 310 mm, 22 mm thick. Several versions exist, so check your VIN.",
+            "de": "Für Scheiben mit 310 mm, 22 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "3Q0615601A",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a3459153",
+          "note": {
+            "en": "300 mm, 12 mm thick. Several versions exist, so check your VIN.",
+            "de": "300 mm, 12 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "5Q0615601E",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1059183",
+          "note": {
+            "en": "310 mm, 22 mm thick. Several versions exist, so check your VIN.",
+            "de": "310 mm, 22 mm dick. Es gibt mehrere Ausführungen, also Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "04E115561H",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a1045362",
+          "note": {
+            "en": "For the petrol engines 1.4 TSI, 1.5 TSI and the plug-in hybrid.",
+            "de": "Für die Benziner 1.4 TSI, 1.5 TSI und den Plug-in-Hybrid."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "06L115562B",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a1045363",
+          "note": {
+            "en": "For the 2.0 TSI petrol engine.",
+            "de": "Für den Benziner 2.0 TSI."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "03N115562B",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a1056733",
+          "note": {
+            "en": "For the 2.0 TDI diesel engine with 150 hp.",
+            "de": "Für den Diesel 2.0 TDI mit 150 PS."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "05L115562A",
+          "source": "https://www.der-ersatzteile-profi.de/artikel/oelfilter-a6485417",
+          "note": {
+            "en": "For the 2.0 TDI diesel engine with 200 hp.",
+            "de": "Für den Diesel 2.0 TDI mit 200 PS."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "215/65 R17 (basic wheels)",
+            "de": "215/65 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/tiguan/ii-facelift/313735/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "215/65 R17 (basic wheels)",
+            "de": "215/65 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/tiguan/ii-facelift/313735/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/tiguan/ii-facelift/313735/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Discs, for example 340 mm",
+            "de": "Scheiben, zum Beispiel 340 mm"
+          },
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a1058413"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Discs, 300 or 310 mm",
+            "de": "Scheiben, 300 oder 310 mm"
+          },
+          "source": "https://www.der-ersatzteile-profi.de/artikel/bremsscheiben-a3459153"
+        }
+      ]
+    },
+    {
       "name": "Mercedes GLC",
       "years": [
         2022,
@@ -1391,8 +2292,26 @@
         2025,
         2026
       ],
+      "version": {
+        "en": "New GLC (X254), from autumn 2022",
+        "de": "Neuer GLC (X254), ab Herbst 2022"
+      },
+      "said": "x254",
       "market": "Germany",
       "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "A0004200204",
+          "source": "https://www.kunzmann.de/shop/en-gb/p/front-brake-pads-set-glc-suv-x254-a0004200204-genuine-mercedes-benz-44259.htm",
+          "note": {
+            "en": "Without the sports brakes (code U29). Not for the 450 d or AMG.",
+            "de": "Ohne Sport-Bremsanlage (Code U29). Nicht für 450 d und AMG."
+          }
+        },
         {
           "spot": "brake_front",
           "name": {
@@ -1417,6 +2336,84 @@
           "note": {
             "en": "Built from about July 2023, only with the sports brakes (code U29).",
             "de": "Gebaut ab etwa Juli 2023, nur mit Sportbremsanlage (Code U29)."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "A2064211400",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-vorne-glc-suv-x254-a2064211400-original-mercedes-benz-44251.htm",
+          "note": {
+            "en": "Without the sports brakes (code U29). Not for the plug-in hybrids, 450 d or AMG.",
+            "de": "Ohne Sport-Bremsanlage (Code U29). Nicht für Plug-in-Hybride, 450 d und AMG."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "A2234214200",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-vorne-glc-suv-x254-a2234214200-original-mercedes-benz-44250.htm",
+          "note": {
+            "en": "With the sports brakes (code U29), and for the plug-in hybrids and the 450 d.",
+            "de": "Mit Sport-Bremsanlage (Code U29), und für Plug-in-Hybride und den 450 d."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "A0004209605",
+          "source": "https://www.kunzmann.de/shop/en-gb/p/rear-brake-pads-set-glc-suv-x254-a0004209605-genuine-mercedes-benz-44282.htm",
+          "note": {
+            "en": "Only for the plug-in hybrids, the 450 d and the AMG 43.",
+            "de": "Nur für Plug-in-Hybride, den 450 d und den AMG 43."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "A2234233300",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-hinten-glc-suv-x254-a2234233300-original-mercedes-benz-44275.htm",
+          "note": {
+            "en": "For the 200, 200 d, 220 d, 300 and 300 d.",
+            "de": "Für 200, 200 d, 220 d, 300 und 300 d."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "A2234233500",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-hinten-glc-suv-x254-a2234233500-original-mercedes-benz-44277.htm",
+          "note": {
+            "en": "For the plug-in hybrids and the 450 d.",
+            "de": "Für Plug-in-Hybride und den 450 d."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "A6541801100",
+          "source": "https://www.kunzmann.de/shop/de-de/p/oelfilter-teilesatz-filtereinsatz-a6541801100-original-mercedes-benz-24305.htm",
+          "note": {
+            "en": "For diesel engines of type OM 654. Check your VIN.",
+            "de": "Für Dieselmotoren vom Typ OM 654. Fahrgestellnummer prüfen lassen."
           }
         }
       ],
@@ -1464,6 +2461,155 @@
       ]
     },
     {
+      "name": "Mercedes GLC",
+      "years": [
+        2021,
+        2022
+      ],
+      "version": {
+        "en": "Old GLC (X253), until August 2022",
+        "de": "Alter GLC (X253), bis August 2022"
+      },
+      "said": "x253",
+      "otherPicture": true,
+      "market": "Germany",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "A0004208503",
+          "source": "https://www.kunzmann.de/shop/en-gb/p/front-brake-pads-set-glc-c253-x253-a0004208503-genuine-mercedes-benz-38428.htm",
+          "note": {
+            "en": "Without the AMG Line or sports brakes (codes P31, U29). Not for the 300 e, 400 d or AMG.",
+            "de": "Ohne AMG Line oder Sport-Bremsanlage (Codes P31, U29). Nicht für 300 e, 400 d und AMG."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "A0004208403",
+          "source": "https://www.kunzmann.de/shop/en-gb/p/front-brake-pads-set-glc-c253-x253-a0004208403-genuine-mercedes-benz-38429.htm",
+          "note": {
+            "en": "With the AMG Line or sports brakes (code P31 or U29), and for the 300 e and 400 d.",
+            "de": "Mit AMG Line oder Sport-Bremsanlage (Code P31 oder U29), und für 300 e und 400 d."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "A0004212812",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-vorne-glc-c253-x253-a0004212812-original-mercedes-benz-38427.htm",
+          "note": {
+            "en": "Without the AMG Line or sports brakes (codes P31, U29). Not for the 300 e, 400 d or AMG.",
+            "de": "Ohne AMG Line oder Sport-Bremsanlage (Codes P31, U29). Nicht für 300 e, 400 d und AMG."
+          }
+        },
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake disc, front",
+            "de": "Bremsscheibe vorn"
+          },
+          "number": "A0004212312",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-vorne-glc-c253-x253-a0004212312-original-mercedes-benz-38426.htm",
+          "note": {
+            "en": "With the AMG Line or sports brakes (code P31 or U29), and for the 300 e and 400 d.",
+            "de": "Mit AMG Line oder Sport-Bremsanlage (Code P31 oder U29), und für 300 e und 400 d."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "A0004207803",
+          "source": "https://www.kunzmann.de/shop/en-gb/p/rear-brake-pads-set-glc-c253-x253-a0004207803-genuine-mercedes-benz-38436.htm",
+          "note": {
+            "en": "Not for the AMG 63.",
+            "de": "Nicht für den AMG 63."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake disc, rear",
+            "de": "Bremsscheibe hinten"
+          },
+          "number": "A0004230712",
+          "source": "https://www.kunzmann.de/shop/de-de/p/bremsscheiben-satz-hinten-glc-c253-x253-a0004230712-original-mercedes-benz-38435.htm",
+          "note": {
+            "en": "Not for the AMG 63.",
+            "de": "Nicht für den AMG 63."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "A6541801100",
+          "source": "https://www.kunzmann.de/shop/de-de/p/oelfilter-teilesatz-filtereinsatz-a6541801100-original-mercedes-benz-24305.htm",
+          "note": {
+            "en": "For diesel engines of type OM 654. Check your VIN.",
+            "de": "Für Dieselmotoren vom Typ OM 654. Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "235/65 R17 (basic wheels)",
+            "de": "235/65 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/253-facelift/298856/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "235/65 R17 (basic wheels)",
+            "de": "235/65 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/253-facelift/298856/"
+        },
+        {
+          "spot": "headlight",
+          "text": {
+            "en": "LED headlights",
+            "de": "LED-Scheinwerfer"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/253-facelift/298856/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/253-facelift/298856/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/253-facelift/298856/"
+        }
+      ]
+    },
+    {
       "name": "BMW X1",
       "years": [
         2022,
@@ -1472,6 +2618,11 @@
         2025,
         2026
       ],
+      "version": {
+        "en": "New X1 (U11), from autumn 2022",
+        "de": "Neuer X1 (U11), ab Herbst 2022"
+      },
+      "said": "u11",
       "market": "UK",
       "parts": [
         {
@@ -1482,6 +2633,19 @@
           },
           "number": "34108842391",
           "source": "https://r44performance.com/products/genuine-bmw-front-brake-pads-f70-f74-u11-u10-34108842391",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34208843737",
+          "source": "https://r44performance.com/products/genuine-bmw-rear-brake-pads-f70-f74-u11-u10-34208843737",
           "note": {
             "en": "Several versions exist, depending on the brake system. Check your VIN.",
             "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
@@ -1528,6 +2692,95 @@
             "de": "Scheibenbremsen"
           },
           "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/324963/"
+        }
+      ]
+    },
+    {
+      "name": "BMW X1",
+      "years": [
+        2021,
+        2022
+      ],
+      "version": {
+        "en": "Old X1 (F48), until August 2022",
+        "de": "Alter X1 (F48), bis August 2022"
+      },
+      "said": "f48",
+      "otherPicture": true,
+      "market": "UK",
+      "parts": [
+        {
+          "spot": "brake_front",
+          "name": {
+            "en": "Brake pads, front",
+            "de": "Bremsbeläge vorn"
+          },
+          "number": "34106889266",
+          "source": "https://r44performance.com/products/genuine-bmw-f40-f44-f48-f39-front-brake-pads-34106889266",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "brake_rear",
+          "name": {
+            "en": "Brake pads, rear",
+            "de": "Bremsbeläge hinten"
+          },
+          "number": "34206885600",
+          "source": "https://r44performance.com/products/genuine-bmw-f40-f44-f48-f39-rear-brake-pads-34206885600",
+          "note": {
+            "en": "Several versions exist, depending on the brake system. Check your VIN.",
+            "de": "Es gibt mehrere Ausführungen, je nach Bremssystem. Fahrgestellnummer prüfen lassen."
+          }
+        },
+        {
+          "spot": "oil_filter",
+          "name": {
+            "en": "Oil filter",
+            "de": "Ölfilter"
+          },
+          "number": "11428593186",
+          "source": "https://r44performance.com/products/genuine-bmw-oem-oil-filter-kit-b48-b46-b36-b47-b37-11428593186",
+          "note": {
+            "en": "Depends on the engine. Check your VIN.",
+            "de": "Hängt vom Motor ab. Fahrgestellnummer prüfen lassen."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "spot": "tyre_front",
+          "text": {
+            "en": "225/55 R17 (basic wheels)",
+            "de": "225/55 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/f48-facelift/300064/"
+        },
+        {
+          "spot": "tyre_rear",
+          "text": {
+            "en": "225/55 R17 (basic wheels)",
+            "de": "225/55 R17 (Grundbereifung)"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/f48-facelift/300064/"
+        },
+        {
+          "spot": "brake_front",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/f48-facelift/300064/"
+        },
+        {
+          "spot": "brake_rear",
+          "text": {
+            "en": "Disc brakes",
+            "de": "Scheibenbremsen"
+          },
+          "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/f48-facelift/300064/"
         }
       ]
     }

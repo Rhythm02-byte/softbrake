@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ebaySearch, otherYear, partsAt, partsVehicle, PARTS_LISTS, SPOTS, spotOf, spotsOf, yearsOf } from "./vehicle-parts";
+import { ebaySearch, fittingVersions, otherYear, partsAt, partsVehicle, PARTS_LISTS, partsVersions, SPOTS, spotOf, spotsOf, yearsOf } from "./vehicle-parts";
 import { VEHICLES } from "./vehicles";
 
 const kindOf = (name: string) => VEHICLES.find((vehicle) => vehicle.name === name)!.kind;
 
-describe.each(PARTS_LISTS)("$name", (bike) => {
-  it("is found by its own name", () => expect(partsVehicle(bike.name)).toBe(bike));
+describe.each(PARTS_LISTS)("$name, $years", (bike) => {
+  it("is found by its own name", () => expect(partsVersions(bike.name)).toContain(bike));
 
   it("has a full number, a source page and a place on the bike for every part", () => {
     const numbers = bike.parts.map((part) => part.number);
@@ -66,6 +66,57 @@ it("searches eBay for the make and the number", () => {
 
 it("writes several model years as a range", () => {
   expect(yearsOf(partsVehicle("VW Golf 8")!)).toBe("2020–2026");
-  expect(yearsOf(partsVehicle("Kawasaki Z 900")!)).toBe("2025");
+  expect(yearsOf(partsVehicle("Kawasaki Z 900")!)).toBe("2025–2026");
   expect(yearsOf(partsVehicle("CFMoto 675 SR-R")!)).toBe("");
+});
+
+describe("the versions of one vehicle", () => {
+  const numbers = (spoken: string, year: string) =>
+    fittingVersions(spoken, year).flatMap((list) => partsAt(list, "brake_front")).map(({ number }) => number);
+  const versions = (spoken: string, year: string) => fittingVersions(spoken, year).map(({ version }) => version?.en);
+
+  it("come with the one in the picture first, and only one is in the picture", () => {
+    for (const { name } of PARTS_LISTS) {
+      expect(partsVersions(name).map((list) => Boolean(list.otherPicture)).indexOf(true)).not.toBe(0);
+      expect(partsVehicle(name)!.otherPicture).toBeFalsy();
+    }
+  });
+
+  it("have a name wherever a year fits two of them", () => {
+    for (const { name } of PARTS_LISTS) {
+      for (let year = 2015; year <= 2030; year++) {
+        const lists = fittingVersions(name, String(year));
+        if (lists.length > 1) expect(new Set(lists.map((list) => list.version?.en)).size).toBe(lists.length);
+        if (lists.length > 1) expect(lists.every((list) => list.version && list.said)).toBe(true);
+      }
+    }
+  });
+
+  it("are chosen by the model year", () => {
+    expect(numbers("Kawasaki Z 900", "2024")).toContain("43082-0195");
+    expect(numbers("Kawasaki Z 900", "2025")).toContain("43082-0222");
+    expect(numbers("Kawasaki Z 900", "2024")).not.toContain("43082-0222");
+  });
+
+  it("are never swapped for another year", () => {
+    expect(fittingVersions("Kawasaki Z 900", "2019")).toEqual([]);
+    expect(fittingVersions("Honda CBR 650 R", "2026")).toEqual([]);
+  });
+
+  it("both stay when the year fits two, until the rider says which", () => {
+    expect(versions("VW Tiguan", "2024")).toEqual(["Tiguan 3, from 2024", "Tiguan 2, until April 2024"]);
+    expect(versions("VW Tiguan 2", "2024")).toEqual(["Tiguan 2, until April 2024"]);
+    expect(versions("Tiguan III", "")).toEqual(["Tiguan 3, from 2024"]);
+    expect(versions("Tiguan II", "")).toEqual(["Tiguan 2, until April 2024"]);
+    expect(versions("VW Tiguan 2", "2026")).toEqual([]);
+    expect(versions("Tiguan 2.0 TDI", "2022")).toEqual(["Tiguan 2, until April 2024"]);
+    expect(versions("Tiguan 2.0 TDI", "2025")).toEqual(["Tiguan 3, from 2024"]);
+    expect(versions("BMW X1 F48", "2022")).toEqual(["Old X1 (F48), until August 2022"]);
+    expect(versions("Mercedes GLC", "2022")).toHaveLength(2);
+    expect(versions("VW T-Roc 2", "")).toEqual(["Second T-Roc, from autumn 2025"]);
+  });
+
+  it("stay possible when the catalogue names no year", () => {
+    expect(fittingVersions("BMW R 1300 GS", "2025")).toHaveLength(1);
+  });
 });

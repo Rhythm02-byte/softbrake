@@ -54,7 +54,7 @@ Rider (voice) ──► ElevenLabs agent (cloud) ──client tools──► Rid
 - `src/lib/vehicles.ts`: the motorcycles and cars the picture can show, chosen in `VehiclePicker.tsx`. Sources, licences and how to add one: `blender/vehicles.md`.
 - `src/lib/vehicle-match.ts`: which of them to show for a real name the rider says, such as "VW Golf". After adding a model, add its name to `src/lib/real-vehicles.ts`.
 
-- `src/lib/vehicle-parts.json`: original part numbers and main specs for the ten vehicles, shown by `PartsList.tsx`, by clicking the model, and by the voice tool `find_parts`. Read every number and spec from an open catalogue page and save that page as its `source`. Never guess one, and don't read shops that block automated access.
+- `src/lib/vehicle-parts.json`: original part numbers and main specs for the ten vehicles, one list per version since 2021 (the one in the picture first), shown by `PartsList.tsx`, by clicking the model, and by the voice tool `find_parts`. Read every number and spec from an open catalogue page and save that page as its `source`. Never guess one, and don't read shops that block automated access.
 - `scripts/patch_elevenlabs.mjs`: fixes an error in the ElevenLabs library after every `npm install`.
 
 ## Working with Blender

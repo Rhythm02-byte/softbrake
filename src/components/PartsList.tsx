@@ -3,9 +3,11 @@ import {
   otherYear,
   partsAt,
   PARTS_CHECKED,
+  fittingVersions,
   specAt,
   SPOT_NAMES,
   spotsOf,
+  versionName,
   yearsOf,
   type PartsVehicle,
   type Spot,
@@ -59,33 +61,62 @@ export function PartsList({
   );
 }
 
-/** Under the picture: the numbers of the chosen part, or of all parts. */
+/** Under the picture: the numbers of the chosen part, or of all parts, for one version of the vehicle. */
 export function PartNumbers({
+  versions,
   list,
   year,
   spot,
   lang,
+  onVersion,
 }: {
-  list: PartsVehicle;
+  versions: PartsVehicle[];
+  /** Null if the rider's year fits none of the versions, or two of them. */
+  list: PartsVehicle | null;
   /** The rider's model year if they said it, otherwise empty. */
   year: string;
   spot: Spot | null;
   lang: Lang;
+  onVersion: (list: PartsVehicle) => void;
 }) {
   const t = MESSAGES[lang].parts;
-  const parts = partsAt(list, spot);
-  const spec = spot && specAt(list, spot);
+  const parts = list ? partsAt(list, spot) : [];
+  const spec = list && spot && specAt(list, spot);
+  const { name } = versions[0];
   return (
     <section id="parts" aria-labelledby="numbers-title" className="flex flex-col gap-3 border-t border-line pt-5">
       <h2 id="numbers-title" className="font-display text-[1.75rem] leading-tight font-semibold">
-        {t.numbers}: {list.name}
+        {t.numbers}: {name}
         {spot && `, ${SPOT_NAMES[spot][lang]}`}
       </h2>
+      {(versions.length > 1 || !list) && (
+        <div role="group" aria-label={t.version} className="flex flex-wrap items-baseline gap-x-6">
+          <span className="text-note text-quiet">{t.version}</span>
+          {[...versions]
+            .sort((a, b) => a.years[0] - b.years[0])
+            .map((version) => (
+              <button
+                key={version.years[0]}
+                type="button"
+                aria-pressed={version === list}
+                onClick={() => onVersion(version)}
+                className="min-h-11 text-left text-note text-quiet underline-offset-8 hover:text-foreground aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:underline aria-pressed:decoration-2"
+              >
+                {versionName(version, lang)}
+              </button>
+            ))}
+        </div>
+      )}
       <div aria-live="polite" className="flex flex-col gap-3">
+        {!list && (
+          <p className="text-body">
+            {fittingVersions(name, year).length > 1 ? t.whichVersion(year) : t.noYear(name, year)}
+          </p>
+        )}
+        {list?.otherPicture && <p className="text-note text-quiet">{t.otherPicture}</p>}
         {spot?.startsWith("axle") && <p className="text-note text-quiet">{t.axle}</p>}
-        {parts.length === 0 ? (
-          <p className="text-body">{t.missing}</p>
-        ) : (
+        {list && parts.length === 0 && <p className="text-body">{t.missing}</p>}
+        {list && parts.length > 0 && (
           <ul className="border-t border-line">
             {parts.map((part) => (
               <li
@@ -135,10 +166,12 @@ export function PartNumbers({
           </p>
         )}
       </div>
-      <p className="max-w-[70ch] text-note">
-        {year && otherYear(list, year) && `${t.otherYear} `}
-        {t.catalogue(list.market, yearsOf(list))} {t.check}
-      </p>
+      {list && (
+        <p className="max-w-[70ch] text-note">
+          {year && otherYear(list, year) && `${t.otherYear} `}
+          {t.catalogue(list.market, yearsOf(list))} {t.check}
+        </p>
+      )}
       <p className="max-w-[70ch] text-note text-quiet">{t.independent(PARTS_CHECKED)}</p>
     </section>
   );

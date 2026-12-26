@@ -134,6 +134,27 @@ describe("find_parts", () => {
     );
   });
 
+  it("gives only the numbers for the rider's year", () => {
+    const { app, call } = setup();
+    const ask = () => JSON.parse(call.tools.find_parts({ part: "brake_front" }));
+    call.tools.set_vehicle({ name: "Kawasaki Z 900" });
+    expect(ask().error).toContain("Ask for it");
+    call.tools.set_vehicle({ name: "Kawasaki Z 900", year: "2018" });
+    expect(ask().error).toContain("no numbers for this vehicle from 2018");
+    expect(app.onParts).not.toHaveBeenCalled();
+    call.tools.set_vehicle({ name: "Kawasaki Z 900", year: "2023" });
+    expect(ask().parts.map((part: { number: string }) => part.number)).toEqual(["43082-0195", "41080-0710-11I"]);
+    expect(ask().instructions).not.toContain("another model year");
+  });
+
+  it("asks which version it is when two were sold in that year", () => {
+    const { call } = setup();
+    call.tools.set_vehicle({ name: "VW Tiguan", year: "2024" });
+    const result = JSON.parse(call.tools.find_parts({ part: "brake_front" }));
+    expect(result.instructions).toContain("First ask which one");
+    expect(result.parts.every((part: { version: unknown }) => part.version)).toBe(true);
+  });
+
   it("gives no numbers without a known bike and part", () => {
     const { app, call } = setup();
     expect(JSON.parse(call.tools.find_parts({ part: "headlight" })).error).toContain("which vehicle");

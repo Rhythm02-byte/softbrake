@@ -6,7 +6,7 @@ import { PartNumbers, PartsList } from "./PartsList";
 import { VehiclePicker } from "./VehiclePicker";
 import { VoiceCall } from "./VoiceCall";
 import { saveVehicle, sendReport } from "@/lib/client-api";
-import { partsVehicle, specAt, type Spot } from "@/lib/vehicle-parts";
+import { fittingVersions, partsVehicle, partsVersions, specAt, type PartsVehicle, type Spot } from "@/lib/vehicle-parts";
 import { messagesFor, type Lang } from "@/lib/messages";
 import { describeParts, type Part } from "@/lib/parts";
 import type { TriageReply } from "@/lib/triage-reply";
@@ -48,7 +48,11 @@ export function RiderScreen() {
   // Every picture is a real vehicle, so its parts are there from the start. A name we have no list
   // for gets none, never the list of the vehicle in the picture.
   const vehicleName = spoken?.name ?? vehicle.name;
-  const list = partsVehicle(vehicleName);
+  const versions = partsVersions(vehicleName);
+  // Undefined until the rider says a year or picks a version: then the version in the picture.
+  // Null if their year fits none of the versions, or two of them: then no numbers are shown.
+  const [version, setVersion] = useState<PartsVehicle | null>();
+  const list = version === undefined ? (versions[0] ?? null) : version;
   const t = messagesFor(lang, vehicle.kind);
 
   const [text, setText] = useState("");
@@ -94,6 +98,7 @@ export function RiderScreen() {
     setVehicle(choice);
     setPicked(true);
     setSpoken({ name: choice.name, year: "" });
+    setVersion(undefined);
     setSpot(null);
   }
 
@@ -105,6 +110,8 @@ export function RiderScreen() {
   function onVehicleNamed(named: SpokenVehicle) {
     const known = partsVehicle(named.name);
     setSpoken(known ? { ...named, name: known.name } : named);
+    const fitting = fittingVersions(named.name, named.year);
+    setVersion(fitting.length === 1 ? fitting[0] : named.year && known ? null : undefined);
     setVehicle((current) => matchVehicle(named.name, current));
   }
 
@@ -112,6 +119,7 @@ export function RiderScreen() {
     if (active) {
       startAgain();
       setSpoken(null);
+      setVersion(undefined);
     }
     setInCall(active);
   }
@@ -170,7 +178,7 @@ export function RiderScreen() {
           highlight={highlight}
           chosen={spot}
           spec={spot && list ? specAt(list, spot)?.text[lang] : undefined}
-          onSpot={list ? setSpot : undefined}
+          onSpot={versions.length > 0 ? setSpot : undefined}
           lang={lang}
           sideLabel={sideLabel}
         />
@@ -263,7 +271,7 @@ export function RiderScreen() {
             className={`border-t border-line pt-5 ${state.step === "typing" ? "lg:order-first lg:border-t-0 lg:border-b lg:pt-0 lg:pb-3" : ""}`}
           >
             <PartsList
-              list={list}
+              list={versions[0] ?? null}
               name={vehicleName}
               kind={vehicle.kind}
               spot={spot}
@@ -280,9 +288,16 @@ export function RiderScreen() {
 
       {/* During a call only what the rider asked Nico for: they must not need the screen. After a report
           too: the full list would push the label of the affected part off a wide screen. */}
-      {list && (spot || (!inCall && state.step !== "done")) && (
+      {versions.length > 0 && (spot || (!inCall && state.step !== "done")) && (
         <div className="pt-8 lg:pt-0 lg:pr-8">
-          <PartNumbers list={list} year={spoken?.year ?? ""} spot={spot} lang={lang} />
+          <PartNumbers
+            versions={versions}
+            list={list}
+            year={spoken?.year ?? ""}
+            spot={spot}
+            lang={lang}
+            onVersion={setVersion}
+          />
         </div>
       )}
     </main>

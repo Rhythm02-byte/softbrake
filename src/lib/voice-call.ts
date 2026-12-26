@@ -2,7 +2,7 @@
 //
 // Safety does not depend on the voice agent: tickets, highlights and escalation come from
 // /api/triage, and if a call ends before the agent filed a report, the app files it.
-import { otherYear, partsAt, partsVehicle, PARTS_LISTS, SPOTS, type PartsVehicle, type Spot } from "./vehicle-parts";
+import { fittingVersions, otherYear, partsAt, PARTS_LISTS, partsVersions, SPOTS, versionName, type Spot } from "./vehicle-parts";
 import { PARTS, type Part } from "./parts";
 import type { TranscriptLine } from "./ticket";
 import type { TriageReply } from "./triage-reply";
@@ -12,8 +12,8 @@ type Params = Record<string, unknown>;
 /** What the rider said, not checked against any list. The year is empty if they did not know it. */
 export type SpokenVehicle = { name: string; year: string };
 
-/** The parts list the rider asked for. */
-export type AskedParts = { bike: PartsVehicle; spot: Spot };
+/** The part the rider asked about. */
+export type AskedParts = { spot: Spot };
 
 export type CallHandlers = {
   send: (text: string) => Promise<TriageReply>;
@@ -143,26 +143,43 @@ export function createCall({
         return answer({ error: `Unknown part. Use one of: ${SPOTS.join(", ")}` });
       }
       if (!vehicle) return answer({ error: "Ask which vehicle it is, call set_vehicle, then try again." });
-      const bike = partsVehicle(vehicle.name);
-      if (!bike) {
+      const known = partsVersions(vehicle.name);
+      if (known.length === 0) {
         return answer({
-          error: `No parts list for this vehicle, only for: ${PARTS_LISTS.map(({ name }) => name).join(", ")}. Say so and name a dealer as the place to ask. Never guess a part or a number.`,
+          error: `No parts list for this vehicle, only for: ${[...new Set(PARTS_LISTS.map(({ name }) => name))].join(", ")}. Say so and name a dealer as the place to ask. Never guess a part or a number.`,
+        });
+      }
+      const { name, year } = vehicle;
+      const versions = fittingVersions(name, year);
+      if (versions.length === 0) {
+        return answer({
+          error: `We have no numbers for this vehicle from ${year}, only for: ${known.map((list) => versionName(list, "en")).join("; ")}. Say so and name a dealer as the place to ask. Never offer numbers from another year.`,
+        });
+      }
+      if (!year && versions.length > 1) {
+        return answer({
+          error: "The numbers depend on the model year. Ask for it, call set_vehicle again with the year, then try again. If the rider doesn't know the year, say a dealer can look the part up with the VIN.",
         });
       }
       const spot = part as Spot;
-      const parts = partsAt(bike, spot);
+      const parts = versions.flatMap((list) =>
+        partsAt(list, spot).map(({ name, number, note }) => ({ version: list.version, name, number, note })),
+      );
       if (parts.length === 0) {
         return answer({
           error: "We have no numbers for this part of this vehicle yet. Say so and name a dealer as the place to ask. Never guess.",
         });
       }
-      onParts({ bike, spot });
+      onParts({ spot });
       return answer({
-        bike: bike.name,
-        parts: parts.map(({ name, number, note }) => ({ name, number, note })),
+        bike: known[0].name,
+        parts,
         instructions:
           "Name the parts in one sentence and say the numbers are on the screen. Read a number out only if asked. " +
-          (otherYear(bike, vehicle.year)
+          (versions.length > 1
+            ? `Two versions were sold in ${year}: ${versions.map((list) => versionName(list, "en")).join("; ")}. First ask which one the rider has, and name only its parts. `
+            : "") +
+          (year && otherYear(versions[0], year)
             ? "Say the list may be for another model year. "
             : "") +
           "Say a dealer should check the number with the VIN before buying, and a workshop should fit brake and wheel parts.",
