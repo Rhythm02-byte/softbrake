@@ -1,4 +1,6 @@
-# Rider Voice Support
+# Softbrake
+
+**Voice support for motorcycles and cars.**
 
 Support for motorcycle riders and car drivers who break down and can't type a ticket. They describe the problem in German or English, by voice or by typing. The app sorts it, shows the affected part on a 3D motorcycle or car and passes anything about safety to a person. Support staff see the report on a live dashboard.
 
@@ -71,7 +73,7 @@ Open http://localhost:3000 for the rider's screen, `/dashboard` for support and 
 
 | Command | What it does |
 |---|---|
-| `npm test` | 416 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
+| `npm test` | 424 unit and API tests, many of them one check repeated for each vehicle; no model or key needed |
 | `npm run eval` | Repeats the evaluation, about 3 minutes; needs sorting |
 | `npm run demo` | Records the animation above again; needs sorting, Google Chrome and ffmpeg |
 

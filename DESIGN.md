@@ -14,7 +14,7 @@ Who it is for: riders who have stopped with a problem, and recruiters watching t
 
 The one action: **Talk to support**. Typing is the fallback and looks quieter.
 
-Brand name: `[NEEDS COPY]`. Must be invented. Until then, show no logo or placeholder name.
+Name: **Softbrake**, chosen 2026-12-26, after the first problem a caller reported: a soft front brake. Always one word with a capital S. There is no logo.
 
 ## References
 

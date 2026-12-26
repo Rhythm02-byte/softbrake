@@ -1,4 +1,6 @@
-# Rider Voice Support
+# Softbrake
+
+Voice support for motorcycles and cars. Called Rider Voice Support until 2026-12-26.
 
 A hands-free voice support agent for motorcycle riders. The rider speaks a problem (German or English); a voice agent sorts it and escalates safety issues to a person within seconds. The app highlights the affected part on a 3D motorcycle while the rider talks. Support staff see a live ticket dashboard.
 

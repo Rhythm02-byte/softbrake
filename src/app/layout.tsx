@@ -11,8 +11,8 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Rider Voice Support",
-  description: "Hands-free voice support for motorcycle riders",
+  title: "Softbrake",
+  description: "Voice support for motorcycles and cars",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

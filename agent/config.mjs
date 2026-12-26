@@ -80,7 +80,7 @@ const systemTool = (name, params = {}) => ({
 });
 
 export const agent = (toolIds) => ({
-  name: "Rider Voice Support",
+  name: "Softbrake",
   conversation_config: {
     agent: {
       language: "en",
